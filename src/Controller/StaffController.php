@@ -11,7 +11,7 @@ use App\Kernel;
 use App\Model\Enum\Role;
 
 /**
- * Personel hesapları (yalnız yönetici): oluşturma, aktif/pasif yapma ve kapasite. Aktif yapma ya da kapasite
+ * Personel hesapları (yalnız yönetici): oluşturma, aktif/askıya alma ve kapasite. Aktif yapma ya da kapasite
  * artışı personelde yer açar; o anda havuzda bekleyen talepler uygun personele atanır.
  */
 final class StaffController
@@ -68,6 +68,15 @@ final class StaffController
             $message .= SettingsController::poolMessage($this->kernel->ticketService()->fillFromPool());
         }
         $this->kernel->session()->flash('success', $message);
+
+        return Response::redirect('/yonetici/personel');
+    }
+
+    public function delete(Request $request, int $id): Response
+    {
+        $admin = $this->kernel->requireRole(Role::Admin);
+        $this->kernel->staffService()->delete($admin, $id);
+        $this->kernel->session()->flash('success', 'Personel pasifleştirildi.');
 
         return Response::redirect('/yonetici/personel');
     }

@@ -25,7 +25,6 @@ $ticketList = static function (array $tickets): string {
 ?>
 <section class="card">
     <div class="card-head">
-        <h1>Özet Rapor</h1>
         <span class="muted">Aşama 2 · tüm zamanlar · <?= e($summary['total']) ?> talep</span>
     </div>
     <div class="stats">
@@ -78,7 +77,7 @@ $ticketList = static function (array $tickets): string {
 <section class="card">
     <h2>Personel İş Yükü</h2>
     <table class="table">
-        <thead><tr><th>Personel</th><th>Aktif talep (Alındı + İnceleniyor)</th></tr></thead>
+        <thead><tr><th>Personel</th><th>Aktif talep</th></tr></thead>
         <tbody>
         <?php foreach ($summary['workload'] as $row): ?>
             <tr><td data-label="Personel"><?= e($row['agent']->fullName()) ?></td><td data-label="Aktif"><?= e($row['active']) ?></td></tr>
@@ -89,11 +88,11 @@ $ticketList = static function (array $tickets): string {
 
 <div class="grid-2">
     <section class="card">
-        <h2>SLA Aşılmış Talepler</h2>
+        <h2>Süresi Geçmiş Talepler</h2>
         <?= $ticketList($summary['breached']) ?>
     </section>
     <section class="card">
-        <h2>SLA Uyarısındaki Talepler</h2>
+        <h2>Süre Uyarısındaki Talepler</h2>
         <?= $ticketList($summary['warning']) ?>
     </section>
 </div>

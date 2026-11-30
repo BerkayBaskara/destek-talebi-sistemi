@@ -31,11 +31,11 @@ final class CatalogController
     {
         $admin = $this->kernel->requireRole(Role::Admin);
         $name = $request->string('name');
-        $parent = (int) $request->string('parent_id');
+        $active = $request->string('active') === '1';
         try {
-            $this->kernel->catalogService()->createCategory($admin, $name, $parent > 0 ? $parent : null);
+            $this->kernel->catalogService()->createCategory($admin, $name, null, $active);
         } catch (ValidationException $e) {
-            return $this->categoriesView(['new' => ['name' => $name, 'parent_id' => (string) $parent]], ['new' => $e->errors()], 422);
+            return $this->categoriesView(['new' => ['name' => $name, 'active' => $active ? '1' : '0']], ['new' => $e->errors()], 422);
         }
 
         return $this->saved('/yonetici/kategoriler');
@@ -50,6 +50,18 @@ final class CatalogController
             $this->kernel->catalogService()->updateCategory($admin, $id, $name, $active);
         } catch (ValidationException $e) {
             return $this->categoriesView([(string) $id => ['name' => $name, 'active' => $active ? '1' : '']], [(string) $id => $e->errors()], 422);
+        }
+
+        return $this->saved('/yonetici/kategoriler');
+    }
+
+    public function deleteCategory(Request $request, int $id): Response
+    {
+        $admin = $this->kernel->requireRole(Role::Admin);
+        try {
+            $this->kernel->catalogService()->deleteCategory($admin, $id);
+        } catch (ValidationException $e) {
+            return $this->categoriesView([], [], 422);
         }
 
         return $this->saved('/yonetici/kategoriler');
@@ -103,6 +115,18 @@ final class CatalogController
             $this->kernel->priorityService()->update($admin, $id, $data);
         } catch (ValidationException $e) {
             return $this->prioritiesView([(string) $id => $data], [(string) $id => $e->errors()], 422);
+        }
+
+        return $this->saved('/yonetici/oncelikler');
+    }
+
+    public function deletePriority(Request $request, int $id): Response
+    {
+        $admin = $this->kernel->requireRole(Role::Admin);
+        try {
+            $this->kernel->priorityService()->delete($admin, $id);
+        } catch (ValidationException $e) {
+            return $this->prioritiesView([], [], 422);
         }
 
         return $this->saved('/yonetici/oncelikler');

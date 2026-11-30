@@ -12,12 +12,12 @@ $fieldError = static fn (string $f): string => isset($errors[$f]) ? '<div class=
 <p><a href="/yonetici/ayarlar">← Sistem Yapılandırması</a></p>
 <section class="card">
     <h1>Personel</h1>
-    <p class="muted">Pasif personel giriş yapamaz ve yeni talep almaz. Kapasite boş bırakılırsa varsayılan (<?= e($defaultCapacity) ?>) uygulanır.</p>
+    <p class="muted"></p>
     <?php if ($rows === []): ?>
         <p class="muted">Henüz personel yok.</p>
     <?php else: ?>
-        <div class="table-wrap">
-            <table class="table">
+        <div class="table-wrap priority-table-wrap">
+            <table class="table priority-table">
                 <thead><tr><th>Numara</th><th>Ad Soyad</th><th>Durum</th><th>Aktif talep / kapasite</th><th>Kapasite ve durum</th><th><span class="sr-only">Kaydet</span></th></tr></thead>
                 <tbody>
                 <?php foreach ($rows as $row): ?>
@@ -52,7 +52,12 @@ $fieldError = static fn (string $f): string => isset($errors[$f]) ? '<div class=
                                 <?php foreach ($rowErrors as $message): ?><div class="field-error"><?= e($message) ?></div><?php endforeach; ?>
                             <?php endif; ?>
                         </td>
-                        <td><button type="submit" class="btn btn-light" form="<?= e($form) ?>">Kaydet</button></td>
+                        <td><button type="submit" class="btn btn-light" form="<?= e($form) ?>">Kaydet</button>
+                            <form method="post" action="/yonetici/personel/<?= e($agent->id) ?>/sil" class="inline-form" style="display:inline" data-confirm="Bu personeli silmek istediğinizden emin misiniz?">
+                                <?= $csrfField() ?>
+                                <button type="submit" class="btn btn-light">Sil</button>
+                            </form>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
@@ -62,7 +67,7 @@ $fieldError = static fn (string $f): string => isset($errors[$f]) ? '<div class=
 </section>
 <section class="card narrow-wide">
     <h2>Yeni personel</h2>
-    <p class="muted">Personel numarası (P ile başlayan) otomatik verilir ve kaydedildikten sonra gösterilir.</p>
+    <p class="muted"></p>
     <form method="post" action="/yonetici/personel" novalidate>
         <?= $csrfField() ?>
         <div class="grid-2">
@@ -78,11 +83,10 @@ $fieldError = static fn (string $f): string => isset($errors[$f]) ? '<div class=
             </div>
         </div>
         <div class="form-row">
-            <label for="password">Geçici şifre</label>
+            <label for="password">Geçici Şifre<span class="req-star" tabindex="0" aria-label="Şifre gereksinimleri" data-tooltip="En az 8 karakter; en az bir harf, rakam ve noktalama işareti">*</span></label>
             <input type="password" id="password" name="password" autocomplete="new-password" required>
             <?= $fieldError('password') ?>
         </div>
-        <?php require __DIR__ . '/../../partials/password_rules.php'; ?>
         <button type="submit" class="btn">Personel oluştur</button>
     </form>
 </section>

@@ -49,4 +49,9 @@ final class JsonPriorityRepository implements PriorityRepositoryInterface
 
         return $priority;
     }
+
+    public function delete(int $id): void
+    {
+        $this->store->delete(self::TABLE, $id);
+    }
 }

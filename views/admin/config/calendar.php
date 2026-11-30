@@ -16,7 +16,7 @@ $fields = ['start' => 'Başlangıç', 'end' => 'Bitiş', 'break_start' => 'Öğl
 <p><a href="/yonetici/ayarlar">← Sistem Yapılandırması</a></p>
 <section class="card">
     <h1>Çalışma Takvimi</h1>
-    <p class="muted">SLA süreleri yalnız çalışma saatlerinde ilerler. Değişiklik yeni taleplere uygulanır.</p>
+    <p class="muted"></p>
     <?php if (isset($errors['days'])): ?>
         <div class="alert alert-error" role="alert"><?= e($errors['days']) ?> Takvim değiştirilmedi.</div>
     <?php endif; ?>
@@ -86,8 +86,8 @@ $fields = ['start' => 'Başlangıç', 'end' => 'Bitiş', 'break_start' => 'Öğl
     </form>
 </section>
 <section class="card">
-    <h2>Özel günler (yarım gün, telafi günü)</h2>
-    <p class="muted">Belirli bir tarihte haftalık mesai yerine bu saatler geçerli olur. Ör. arife günü 09:00–13:00 ya da cumartesi telafi günü.</p>
+    <h2>Özel günler</h2>
+    <p class="muted"></p>
     <?php if ($specialDays !== []): ?>
         <div class="table-wrap">
             <table class="table">

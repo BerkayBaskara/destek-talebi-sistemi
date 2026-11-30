@@ -72,7 +72,12 @@ final class PriorityService
         return $priority;
     }
 
-    /** @param array<string, mixed> $data */
+    public function delete(User $admin, int $id): void
+    {
+        $current = $this->repo->findById($id) ?? throw new NotFoundException('Öncelik bulunamadı.');
+        $this->repo->delete($id);
+        $this->audit->record($admin, 'delete', 'priority', $id, $current->toArray(), null);
+    }
     private function build(?int $id, array $data): Priority
     {
         $name = trim((string) ($data['name'] ?? ''));

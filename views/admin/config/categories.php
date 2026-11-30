@@ -11,9 +11,9 @@ $fieldError = static fn (string $row, string $f): string => isset($errors[$row][
 <p><a href="/yonetici/ayarlar">← Sistem Yapılandırması</a></p>
 <section class="card">
     <h1>Kategoriler</h1>
-    <p class="muted">Kategoriler silinmez; pasif yapılan kategori yeni talep formunda görünmez, eski talepler etkilenmez.</p>
-    <div class="table-wrap">
-        <table class="table">
+    <p class="muted"></p>
+    <div class="table-wrap priority-table-wrap">
+        <table class="table priority-table">
             <thead><tr><th>No</th><th>Ad</th><th>Durum</th><th><span class="sr-only">Kaydet</span></th></tr></thead>
             <tbody>
             <?php foreach ($categories as $category): ?>
@@ -34,7 +34,12 @@ $fieldError = static fn (string $row, string $f): string => isset($errors[$row][
                         <label><input type="checkbox" name="active" value="1" form="<?= e($form) ?>"<?= $active ? ' checked' : '' ?>> Aktif</label>
                         <?= $fieldError($row, 'active') ?>
                     </td>
-                    <td><button type="submit" class="btn btn-light" form="<?= e($form) ?>">Kaydet</button></td>
+                    <td><button type="submit" class="btn btn-light" form="<?= e($form) ?>">Kaydet</button>
+                        <form method="post" action="/yonetici/kategoriler/<?= e($row) ?>/sil" class="inline-form" style="display:inline" data-confirm="Bu kategoriyi silmek istediğinize emin misiniz?">
+                            <?= $csrfField() ?>
+                            <button type="submit" class="btn btn-light">Sil</button>
+                        </form>
+                    </td>
                 </tr>
             <?php endforeach; ?>
             </tbody>
@@ -51,23 +56,14 @@ $fieldError = static fn (string $row, string $f): string => isset($errors[$row][
             <?= $fieldError('new', 'name') ?>
         </div>
         <div class="form-row">
-            <label for="new-parent">Ana kategori (alt kategori eklemek için seçin)</label>
-            <select id="new-parent" name="parent_id">
-                <option value="">Yok (ana kategori)</option>
-                <?php foreach ($categories as $parent): ?>
-                    <?php if ($parent->parentId === null): ?>
-                        <option value="<?= e($parent->id) ?>"<?= ($old['new']['parent_id'] ?? '') === (string) $parent->id ? ' selected' : '' ?>><?= e($parent->name) ?></option>
-                    <?php endif; ?>
-                <?php endforeach; ?>
-            </select>
-            <?= $fieldError('new', 'parent_id') ?>
+            <label><input type="checkbox" name="active" value="1"<?= (isset($old['new']['active']) ? $old['new']['active'] === '1' : true) ? ' checked' : '' ?>> Aktif olarak eklensin</label>
         </div>
         <button type="submit" class="btn">Ekle</button>
     </form>
 </section>
 <section class="card">
     <h2>Kategoriye özel ek alanlar</h2>
-    <p class="muted">Seçilen kategoride talep formunda ek alanlar gösterilir (ör. cihaz seri numarası). Zorunlu alan boş bırakılırsa talep açılmaz.</p>
+    <p class="muted"></p>
     <?php foreach ($categories as $category): ?>
         <?php $c = (int) $category->id; $fe = $errors['field-' . $c] ?? []; ?>
         <div class="field-block">

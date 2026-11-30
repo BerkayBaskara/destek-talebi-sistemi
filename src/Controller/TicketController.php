@@ -51,15 +51,7 @@ final class TicketController
     public function store(Request $request): Response
     {
         $user = $this->kernel->requireRole(Role::Customer, Role::Admin);
-        // Yönetici kendi adına ya da seçtiği müşteri adına talep açabilir (FR-16, US-39).
         $customer = $user;
-        if ($user->role === Role::Admin && (int) $request->string('customer_id') > 0) {
-            $chosen = $this->kernel->userRepository()->findById((int) $request->string('customer_id'));
-            if ($chosen === null || $chosen->role !== Role::Customer) {
-                throw new \App\Exception\NotFoundException('Müşteri bulunamadı.');
-            }
-            $customer = $chosen;
-        }
         $old = [
             'category_id' => $request->string('category_id'),
             'priority' => $request->string('priority'),
@@ -75,7 +67,7 @@ final class TicketController
             $files = $attachments->validateMany(AttachmentService::normalizeFiles($request->files['ekler'] ?? null));
             $ticket = $this->tickets->createTicket($customer, $old + ['extra' => $extra]);
         } catch (ValidationException $e) {
-            return $this->kernel->render('tickets/create', $this->formData($old + ['customer_id' => $request->string('customer_id')], $e->errors(), $extra), 422);
+            return $this->kernel->render('tickets/create', $this->formData($old, $e->errors(), $extra), 422);
         }
 
         foreach ($files as $file) {

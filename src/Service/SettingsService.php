@@ -111,7 +111,7 @@ final class SettingsService
             'auth.max_attempts' => self::intIn($value, 3, 20) ? null : 'Deneme sınırı 3 ile 20 arasında olmalı.',
             'auth.lock_minutes' => self::intIn($value, 1, 120) ? null : 'Engel süresi 1 ile 120 dakika arasında olmalı.',
             'auth.idle_minutes' => self::intIn($value, 5, 480) ? null : 'Oturum süresi 5 ile 480 dakika arasında olmalı.',
-            'staff.inactivity_days' => self::intIn($value, 0, 365) ? null : 'Hareketsizlik süresi 0 ile 365 gün arasında olmalı (0 = kapalı).',
+            'staff.inactivity_days' => self::intIn($value, 0, 365) ? null : 'Hareketsizlik süresi 0 ile 365 gün arasında olmalı.',
             'notify.disabled' => array_diff(array_filter(explode(',', $value)), array_keys(NotificationService::TYPES)) === [] ? null : 'Bilinmeyen bildirim türü.',
             'tickets.max_questions' => self::intIn($value, 0, 10) ? null : 'Soru sınırı 0 ile 10 arasında olmalı.',
             'tickets.question_reply_hours' => self::intIn($value, 1, 168) ? null : 'Soru yanıt süresi 1 ile 168 saat arasında olmalı.',

@@ -117,11 +117,13 @@ return static function (Router $router, Kernel $kernel): void {
     $router->add('GET', '/yonetici/kategoriler', static fn (Request $r, array $p): Response => $catalog->categories());
     $router->add('POST', '/yonetici/kategoriler', static fn (Request $r, array $p): Response => $catalog->createCategory($r));
     $router->add('POST', '/yonetici/kategoriler/{id}', static fn (Request $r, array $p): Response => $catalog->updateCategory($r, (int) $p['id']));
+    $router->add('POST', '/yonetici/kategoriler/{id}/sil', static fn (Request $r, array $p): Response => $catalog->deleteCategory($r, (int) $p['id']));
     $router->add('POST', '/yonetici/kategoriler/{id}/alanlar', static fn (Request $r, array $p): Response => $catalog->addField($r, (int) $p['id']));
     $router->add('POST', '/yonetici/kategoriler/alanlar/{id}/sil', static fn (Request $r, array $p): Response => $catalog->removeField((int) $p['id']));
     $router->add('GET', '/yonetici/oncelikler', static fn (Request $r, array $p): Response => $catalog->priorities());
     $router->add('POST', '/yonetici/oncelikler', static fn (Request $r, array $p): Response => $catalog->createPriority($r));
     $router->add('POST', '/yonetici/oncelikler/{id}', static fn (Request $r, array $p): Response => $catalog->updatePriority($r, (int) $p['id']));
+    $router->add('POST', '/yonetici/oncelikler/{id}/sil', static fn (Request $r, array $p): Response => $catalog->deletePriority($r, (int) $p['id']));
     $router->add('GET', '/yonetici/sla', static fn (Request $r, array $p): Response => $catalog->sla());
     $router->add('POST', '/yonetici/sla', static fn (Request $r, array $p): Response => $catalog->saveSla($r));
     $router->add('POST', '/yonetici/sla/kurallar', static fn (Request $r, array $p): Response => $catalog->saveSlaRules($r));
@@ -147,8 +149,10 @@ return static function (Router $router, Kernel $kernel): void {
     $router->add('GET', '/yonetici/personel', static fn (Request $r, array $p): Response => $staff->index());
     $router->add('POST', '/yonetici/personel', static fn (Request $r, array $p): Response => $staff->create($r));
     $router->add('POST', '/yonetici/personel/{id}', static fn (Request $r, array $p): Response => $staff->update($r, (int) $p['id']));
+    $router->add('POST', '/yonetici/personel/{id}/sil', static fn (Request $r, array $p): Response => $staff->delete($r, (int) $p['id']));
 
     $customers = new CustomerController($kernel);
     $router->add('GET', '/yonetici/musteriler', static fn (Request $r, array $p): Response => $customers->index($r));
     $router->add('POST', '/yonetici/musteriler/{id}/durum', static fn (Request $r, array $p): Response => $customers->setActive($r, (int) $p['id']));
+    $router->add('POST', '/yonetici/musteriler/{id}/sil', static fn (Request $r, array $p): Response => $customers->delete($r, (int) $p['id']));
 };

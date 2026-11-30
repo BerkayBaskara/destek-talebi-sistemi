@@ -49,7 +49,7 @@ interface TicketRepositoryInterface
     /** @return list<Ticket> */
     public function findAll(): array;
 
-    /** @return array<int, int> personel id => aktif (Alındı + İnceleniyor) talep sayısı */
+    /** @return array<int, int> personel id => aktif talep sayısı */
     public function countActiveByAgent(): array;
 
     /**

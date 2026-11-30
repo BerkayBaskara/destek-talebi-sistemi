@@ -57,6 +57,8 @@ final class AdminController
                 'personel' => $agentId > 0 ? (string) $agentId : '',
                 'q' => $query,
             ],
+            'summary' => $this->reports->summary(),
+            'format' => fn (int $minutes): string => $this->kernel->slaStatusService()->formatMinutes($minutes),
         ]);
     }
 

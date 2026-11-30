@@ -19,7 +19,7 @@
             '<h2 id="modal-title">Onay</h2>' +
             '<p id="modal-text"></p>' +
             '<div class="modal-actions">' +
-            '<button type="button" class="btn btn-light" data-modal-cancel>Vazgeç</button>' +
+            '<button type="button" class="btn btn-light" data-modal-cancel>İptal Et</button>' +
             '<button type="button" class="btn" data-modal-confirm>Onayla</button>' +
             '</div></div>';
         document.body.appendChild(wrap);

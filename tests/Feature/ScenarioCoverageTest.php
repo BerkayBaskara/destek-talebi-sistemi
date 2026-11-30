@@ -228,7 +228,7 @@ final class ScenarioCoverageTest extends FeatureTestCase
         self::assertStringNotContainsString('Yazıcı arızası', $page);
 
         $none = $this->get('/yonetici/rapor?baslangic=2026-11-15&bitis=2026-11-30&kategori=1')->body;
-        self::assertStringContainsString('Bu süzgece uyan talep yok.', $none);
+        self::assertStringContainsString('Bu filtreye uyan talep yok.', $none);
     }
 
     /** AUTH-022 */

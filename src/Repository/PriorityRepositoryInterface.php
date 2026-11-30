@@ -19,4 +19,6 @@ interface PriorityRepositoryInterface
 
     /** id yoksa ekler (verilen id varsa onu korur), varsa günceller. */
     public function save(Priority $priority): Priority;
+
+    public function delete(int $id): void;
 }

@@ -21,19 +21,8 @@ $fieldError = static fn (string $f): string => isset($errors[$f]) ? '<div class=
     <?php endif; ?>
     <form method="post" action="/talepler" enctype="multipart/form-data" novalidate>
         <?= $csrfField() ?>
-        <?php if ($customers !== []): ?>
-            <div class="form-row">
-                <label for="customer_id">Müşteri adına (boş bırakılırsa talep kendi hesabınızla açılır)</label>
-                <select id="customer_id" name="customer_id">
-                    <option value="">Kendi adıma / işletme adına</option>
-                    <?php foreach ($customers as $c): ?>
-                        <option value="<?= e($c->id) ?>"<?= $oldCustomer === (string) $c->id ? ' selected' : '' ?>><?= e($c->fullName() . ' (' . $c->customerNo . ')') ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-        <?php endif; ?>
         <div class="form-row">
-            <label for="category_id">Kategori</label>
+            <label for="category_id">Kategori*</label>
             <select id="category_id" name="category_id" required>
                 <option value="">Seçiniz</option>
                 <?php foreach ($categories as $category): ?>
@@ -43,7 +32,7 @@ $fieldError = static fn (string $f): string => isset($errors[$f]) ? '<div class=
             <?= $fieldError('category_id') ?>
         </div>
         <div class="form-row">
-            <label for="priority">Öncelik seviyesi</label>
+            <label for="priority">Öncelik seviyesi*</label>
             <select id="priority" name="priority" required>
                 <?php foreach ($priorities as $priority): ?>
                     <option value="<?= e($priority->id) ?>"<?= ($old['priority'] ?? '2') === (string) $priority->id ? ' selected' : '' ?>><?= e($priority->name) ?></option>
@@ -66,7 +55,7 @@ $fieldError = static fn (string $f): string => isset($errors[$f]) ? '<div class=
             $value = $oldExtra[$fid] ?? $oldExtra[(string) $fid] ?? '';
             ?>
             <div class="form-row extra-field" data-category="<?= e($field['category_id']) ?>">
-                <label for="extra-<?= e($fid) ?>"><?= e($field['label']) ?><?= $field['required'] ? '' : ' (isteğe bağlı)' ?> <span class="muted extra-field-category">· <?= e($categoryName) ?></span></label>
+                <label for="extra-<?= e($fid) ?>"><?= e($field['label']) ?><?= $field['required'] ? '*' : '' ?></label>
                 <?php if ($field['type'] === 'select'): ?>
                     <select id="extra-<?= e($fid) ?>" name="extra[<?= e($fid) ?>]">
                         <option value="">Seçiniz</option>
@@ -81,19 +70,19 @@ $fieldError = static fn (string $f): string => isset($errors[$f]) ? '<div class=
             </div>
         <?php endforeach; ?>
         <div class="form-row">
-            <label for="title">Konu başlığı</label>
+            <label for="title">Konu başlığı*</label>
             <input type="text" id="title" name="title" maxlength="150" value="<?= e($old['title'] ?? '') ?>" required>
             <?= $fieldError('title') ?>
         </div>
         <div class="form-row">
-            <label for="description">Detaylı açıklama</label>
+            <label for="description">Detaylı açıklama*</label>
             <textarea id="description" name="description" placeholder="Lütfen yaşadığınız sorunu detaylıca açıklayın..." required><?= e($old['description'] ?? '') ?></textarea>
             <?= $fieldError('description') ?>
         </div>
         <div class="form-row">
-            <label for="ekler">Ek dosya (en fazla <?= e($maxFiles) ?> dosya; görsel/PDF <?= e($maxImageMb) ?> MB, video <?= e($maxVideoMb) ?> MB)</label>
-            <input type="file" id="ekler" name="ekler[]" multiple accept=".jpg,.jpeg,.png,.pdf,.mp4,.webm,image/jpeg,image/png,application/pdf,video/mp4,video/webm">
-            <div class="muted">İzinli türler: JPG, PNG, PDF, MP4, WebM</div>
+            <label for="ekler">Ek dosya (en fazla <?= e($maxFiles) ?> dosya; görsel/PDF <?= e($maxImageMb) ?> MB, video <?= e($maxVideoMb) ?> MB)*</label>
+            <input type="file" id="ekler" name="ekler[]" multiple accept=".jpg,.jpeg,.png,.mp4,.webm,image/jpeg,image/png,video/mp4,video/webm">
+            <div class="muted">İzinli türler: JPG, PNG, MP4, WebM</div>
             <?= $fieldError('ekler') ?>
         </div>
         <button type="submit" class="btn">Talebi Gönder</button>

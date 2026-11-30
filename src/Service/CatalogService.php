@@ -96,27 +96,30 @@ final class CatalogService
     }
 
     /** @throws ValidationException */
-    public function createCategory(User $admin, string $name, ?int $parentId = null): Category
+    public function createCategory(User $admin, string $name, ?int $parentId = null, bool $active = true): Category
     {
         $name = $this->validName(null, $name);
-        if ($parentId !== null) {
-            $parent = $this->categories->findById($parentId);
-            if ($parent === null || $parent->parentId !== null) {
-                throw new ValidationException(['parent_id' => 'Alt kategori yalnız ana kategorinin altına eklenebilir.']);
-            }
-        }
-        $category = $this->categories->save(new Category(null, $name, true, $parentId));
+        $category = $this->categories->save(new Category(null, $name, $active, null));
         $this->audit->record($admin, 'create', 'category', $category->id, null, $category->toArray());
 
         return $category;
     }
 
+    public function deleteCategory(User $admin, int $id): void
+    {
+        $current = $this->categories->findById($id) ?? throw new \App\Exception\NotFoundException('Kategori bulunamadı.');
+        foreach ($this->fields?->forCategory($id) ?? [] as $field) {
+            $this->fields?->remove($field['id']);
+        }
+        $this->categories->delete($id);
+        $this->audit->record($admin, 'delete', 'category', $id, $current->toArray(), null);
+    }
+
     /** @throws ValidationException */
     public function updateCategory(User $admin, int $id, string $name, bool $active): Category
     {
-        $current = $this->categories->findById($id) ?? throw new NotFoundException('Kategori bulunamadı.');
+        $current = $this->categories->findById($id) ?? throw new \App\Exception\NotFoundException('Kategori bulunamadı.');
         $name = $this->validName($id, $name);
-
         if ($current->active && !$active) {
             $othersActive = array_filter($this->categories->findActive(), static fn (Category $c): bool => $c->id !== $id);
             if ($othersActive === []) {

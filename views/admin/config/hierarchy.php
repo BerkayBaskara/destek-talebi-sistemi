@@ -11,7 +11,7 @@
 <p><a href="/yonetici/ayarlar">← Sistem Yapılandırması</a></p>
 <section class="card">
     <h1>Personel Hiyerarşisi</h1>
-    <p class="muted">Her kategoride personelin seviyesini girin: 1 ilk basamaktır, sayı büyüdükçe kıdem artar. Yeni talep en alt seviyedeki uygun personele atanır; SLA aşımında talep bir üst seviyeye aktarılır. Boş bırakılan personel o kategoride çalışmaz. Hiç seviye girilmemiş kategoride tüm personel adaydır.</p>
+    <p class="muted"></p>
 </section>
 <?php if ($agents === []): ?>
     <section class="card"><p class="muted">Henüz personel yok.</p></section>

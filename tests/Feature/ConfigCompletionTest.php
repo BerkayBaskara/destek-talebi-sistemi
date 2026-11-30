@@ -101,18 +101,11 @@ final class ConfigCompletionTest extends FeatureTestCase
         $customer = $this->kernel->userRepository()->findByCustomerNo($customerNo);
         self::assertNotNull($customer);
         $this->loginAs($this->admin->customerNo, self::PASSWORD);
-        self::assertStringContainsString('Müşteri adına', $this->get('/talepler/yeni')->body);
+        self::assertStringNotContainsString('Müşteri adına', $this->get('/talepler/yeni')->body);
 
-        $onBehalf = $this->post('/talepler', ['category_id' => '1', 'priority' => '2', 'title' => 'Telefonla bildirilen arıza', 'description' => 'Müşteri telefonla aradı.', 'customer_id' => (string) $customer->id]);
-        self::assertSame('/talepler/1', $onBehalf->headers['Location'] ?? null);
-        self::assertSame($customer->id, $this->kernel->ticketRepository()->findById(1)?->creatorId);
-
-        $this->post('/talepler', ['category_id' => '1', 'priority' => '2', 'title' => 'Ofis yazıcısı', 'description' => 'İşletme içi sorun bildirimi.', 'customer_id' => '']);
-        self::assertSame($this->admin->id, $this->kernel->ticketRepository()->findById(2)?->creatorId);
+        $this->post('/talepler', ['category_id' => '1', 'priority' => '2', 'title' => 'Telefonla bildirilen arıza', 'description' => 'Müşteri telefonla aradı.', 'customer_id' => (string) $customer->id]);
+        self::assertSame($this->admin->id, $this->kernel->ticketRepository()->findById(1)?->creatorId);
         $this->post('/cikis');
-
-        $this->loginAs($customerNo, self::PASSWORD);
-        self::assertStringContainsString('Telefonla bildirilen arıza', $this->get('/talepler')->body);
     }
 
     public function test_agent_cannot_open_ticket(): void
