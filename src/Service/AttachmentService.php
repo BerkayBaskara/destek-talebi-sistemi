@@ -23,7 +23,6 @@ final class AttachmentService
     public const ALLOWED = [
         'image/jpeg' => 'jpg',
         'image/png' => 'png',
-        'application/pdf' => 'pdf',
         'video/mp4' => 'mp4',
         'video/webm' => 'webm',
     ];
@@ -122,7 +121,7 @@ final class AttachmentService
         $mime = (string) (new \finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
         $extension = self::ALLOWED[$mime] ?? null;
         if ($extension === null) {
-            throw new ValidationException(['ekler' => 'Yalnız JPG, PNG, PDF, MP4 ve WebM dosyaları yüklenebilir.']);
+            throw new ValidationException(['ekler' => 'Yalnız JPG, PNG, MP4 ve WebM dosyaları yüklenebilir.']);
         }
 
         $isVideo = str_starts_with($mime, 'video/');

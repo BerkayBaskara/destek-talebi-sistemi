@@ -11,7 +11,7 @@ use App\Model\User;
 use App\Repository\UserRepositoryInterface;
 
 /**
- * Yöneticinin personel yönetimi: personel hesabı oluşturma, aktif/pasif yapma, görev kapasitesi.
+ * Yöneticinin personel yönetimi: personel hesabı oluşturma, aktif/askıya alma, görev kapasitesi.
  * Pasif personel giriş yapamaz ve otomatik atamaya girmez. Yönetici hesabı burada oluşturulmaz
  * (yalnız sunucuda `php bin/create-admin.php`).
  */
@@ -182,5 +182,12 @@ final class StaffService
         }
 
         return $user;
+    }
+
+    /** @throws ValidationException */
+    public function delete(User $admin, int $userId): void
+    {
+        // Güvenli pasifleştirme: ilişkili talepler korunur.
+        $this->setActive($admin, $userId, false);
     }
 }

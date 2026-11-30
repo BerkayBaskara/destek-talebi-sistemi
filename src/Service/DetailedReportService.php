@@ -13,8 +13,8 @@ use App\Repository\UserRepositoryInterface;
 use DateTimeImmutable;
 
 /**
- * Ayrıntılı rapor (FR-12): tarih, durum, öncelik, kategori ve personele göre süzülmüş talepler, personel bazında
- * SLA uyum oranı ve ortalama çözüm süresi; aynı süzgeçle CSV dışa aktarımı.
+ * Ayrıntılı rapor (FR-12): tarih, durum, öncelik, kategori ve personele göre filtrelenmiş talepler, personel bazında
+ * SLA uyum oranı ve ortalama çözüm süresi; aynı filtreleme ile CSV dışa aktarımı.
  */
 final class DetailedReportService
 {

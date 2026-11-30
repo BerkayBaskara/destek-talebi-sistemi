@@ -5,7 +5,7 @@
 ?>
 <section class="card">
     <h1>Görev Havuzu</h1>
-    <p class="muted">Henüz hiçbir personele atanmamış talepler. Üzerinize aldığınız talep size atanır; aynı talebi iki kişi alamaz.</p>
+    <p class="muted"></p>
     <?php if ($rows === []): ?>
         <p class="muted">Havuzda bekleyen talep yok.</p>
     <?php else: ?>

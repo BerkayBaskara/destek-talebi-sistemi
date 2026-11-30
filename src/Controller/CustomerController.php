@@ -12,7 +12,7 @@ use App\Model\Enum\Role;
 use App\Model\User;
 use App\Service\TicketService;
 
-/** Müşteri hesapları (yalnız yönetici, FR-33): listeleme, arama ve aktif/pasif yapma. Sayfa başına 50 kayıt (NFR-33). */
+/** Müşteri hesapları (yalnız yönetici, FR-33): listeleme, arama ve aktif/askıya alma. Sayfa başına 50 kayıt (NFR-33). */
 final class CustomerController
 {
     public const PER_PAGE = 50;
@@ -40,6 +40,14 @@ final class CustomerController
             'result' => $result,
             'query' => $query,
         ]);
+    }
+    public function delete(Request $request, int $id): Response
+    {
+        $admin = $this->kernel->requireRole(Role::Admin);
+        $user = $this->kernel->staffService()->setCustomerActive($admin, $id, false);
+        $this->kernel->session()->flash('success', $user->customerNo . ' numaralı müşteri silindi.');
+
+        return Response::redirect('/yonetici/musteriler');
     }
 
     public function setActive(Request $request, int $id): Response

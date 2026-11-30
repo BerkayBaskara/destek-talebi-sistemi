@@ -124,7 +124,7 @@ OWASP ZAP ve Burp Suite ile otomatik tarama yapılmadı.
 | Modül | Derinlemesine sınanan kurallar |
 |---|---|
 | Kimlik doğrulama | Kayıt, giriş, M/P/Y numaraları, gizli soruyla sıfırlama (Türkçe harf duyarsız), deneme sınırı, pasif hesap, oturum süresi |
-| Talep yönetimi | State geçişleri (izinli 6, izinsiz 8), iptal, arama ve süzgeç, talep kodu, öncelik anahtar kelimesi |
+| Talep yönetimi | State geçişleri (izinli 6, izinsiz 8), iptal, arama ve filtreleme, talep kodu, öncelik anahtar kelimesi |
 | Dinamik formlar | Zorunlu alan, sayı, tarih, seçim, e-posta, en çok uzunluk, aynı adlı alan, silinen alanın eski talepteki değeri |
 | Atama ve hiyerarşi | En az iş yükü, eşitlikte en küçük kimlik, kapasite, izin (bugün, yarın, bitmiş), hiyerarşi seviyesi, eşzamanlı alma |
 | SLA hesabı | 12 vakalık tablo (öğle arası, gün devri, hafta sonu, tatil), yıl değişimi, artık yıl, saat dilimi, bozuk takvim, 5 yıllık tatil, özel gün, soru duraklaması |
@@ -132,7 +132,7 @@ OWASP ZAP ve Burp Suite ile otomatik tarama yapılmadı.
 | Çözüm ve otomatik kapanış | İşe yaradı, aynı personelle devam, başka personel, 3. retten sonra eskalasyon, 3 iş günü sonra otomatik tamamlama, itirazda durma, çift çalışmada tek kapanış |
 | Ek dosyalar | Biçim, boyut, sayı, 1920×1080 küçültme, yetkili indirme |
 | Bildirimler | Atama, yanıt, çözüm, %80 uyarı (bir kez), eskalasyon, yönetici müdahalesi, okundu/okunmadı, kapatılan bildirim türü |
-| Raporlama | Durum ve öncelik dağılımı, SLA uyumu (ilk bitişe göre, duraklama düşülür), puan, süzgeçler, CSV (Türkçe karakter, formül koruması), eskalasyon kayıtları, sayfalama |
+| Raporlama | Durum ve öncelik dağılımı, SLA uyumu (ilk bitişe göre, duraklama düşülür), puan, filtreler, CSV (Türkçe karakter, formül koruması), eskalasyon kayıtları, sayfalama |
 | Veri katmanı | Ekleme, güncelleme, silme, bozuk dosya, karşılaştır-yaz, kilitli işlem (MySQL Aşama 3) |
 | Yedek ve geri yükleme | Zip indirme, geri yükleme, otomatik ön yedek, bozuk, eksik ya da tehlikeli yedeğin reddi |
 

@@ -124,7 +124,7 @@ final class ReportController
     ];
 
     /**
-     * RPT-011: süzülen taleplerin eskalasyon (devir) kayıtları, en yeni önce.
+     * RPT-011: filtrelenen taleplerin eskalasyon (devir) kayıtları, en yeni önce.
      *
      * @param list<Ticket> $tickets
      * @return list<array{at: string, code: string, ticketId: int, transfer: string, reason: string, note: string}>

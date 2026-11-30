@@ -84,7 +84,7 @@ $fieldError = static fn (string $f): string => isset($errors[$f]) ? '<div class=
 </section>
 <section class="card narrow-wide">
     <h2>Güvenlik soruları</h2>
-    <p class="muted">Kayıtta seçilebilen sorular, her satıra bir soru. Kullanıcı isterse kendi sorusunu da yazabilir. Değişiklik mevcut kullanıcıların sorusunu değiştirmez.</p>
+    <p class="muted"></p>
     <form method="post" action="/yonetici/ayarlar/sorular" novalidate>
         <?= $csrfField() ?>
         <div class="form-row">

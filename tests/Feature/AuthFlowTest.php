@@ -152,11 +152,11 @@ final class AuthFlowTest extends FeatureTestCase
         self::assertSame(200, $step1->status);
         self::assertStringContainsString(e(AuthService::SECRET_QUESTIONS[0]), $step1->body);
 
-        $wrong = $this->post('/sifre-sifirla/yeni', ['customer_no' => $number, 'secret_answer' => 'Tekir', 'password' => 'yeniSifre99!']);
+        $wrong = $this->post('/sifre-sifirla/yeni', ['customer_no' => $number, 'secret_answer' => 'Tekir', 'password' => 'yeniSifre99!', 'password_confirm' => 'yeniSifre99!']);
         self::assertSame(422, $wrong->status);
         self::assertStringContainsString('Gizli sorunun cevabı hatalı.', $wrong->body);
 
-        $ok = $this->post('/sifre-sifirla/yeni', ['customer_no' => $number, 'secret_answer' => 'pamuk', 'password' => 'yeniSifre99!']);
+        $ok = $this->post('/sifre-sifirla/yeni', ['customer_no' => $number, 'secret_answer' => 'pamuk', 'password' => 'yeniSifre99!', 'password_confirm' => 'yeniSifre99!']);
         self::assertSame('/giris', $ok->headers['Location'] ?? null);
         self::assertSame(302, $this->post('/giris', ['customer_no' => $number, 'password' => 'yeniSifre99!'])->status);
     }
@@ -227,12 +227,10 @@ final class AuthFlowTest extends FeatureTestCase
         self::assertTrue(\canCreateAdminFrom('cli'));
     }
 
-    public function test_register_page_shows_live_password_rules(): void
+    public function test_register_page_no_longer_shows_live_password_rules(): void
     {
         $body = $this->get('/kayit')->body;
 
-        self::assertStringContainsString('data-password-rules', $body);
-        self::assertStringContainsString('En az bir noktalama işareti', $body);
-        self::assertStringContainsString('/assets/password.js', $body);
+        self::assertStringNotContainsString('data-password-rules', $body);
     }
 }

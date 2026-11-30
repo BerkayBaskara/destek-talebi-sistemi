@@ -431,7 +431,7 @@ Toplam 344 senaryo.
 | PERF-009 | Video yükleme sonrası işleme: 50 MB video | ≤ 1600 ms | `AttachmentServiceTest::test_large_video_is_stored_quickly` | ✅ |
 | PERF-010 | Oturum zaman aşımı: 30 dakika hareketsizlik | Oturum sonlandırılmalı | `AuthFlowTest::test_idle_30_minutes_logs_out` | ✅ |
 | PERF-011 | Responsive tasarım: 375–1920 px | Yatay kaydırma olmamalı | Tarayıcıda 375, 768 ve 1920 piksel genişlikte bütün ekranlar açıldı; yatay kaydırma çubuğu çıkmadı | 👁 |
-| PERF-012 | Raporlama: 10.000 talep | Performans ölçülmeli | `PerformanceScenarioTest::test_report_with_ten_thousand_tickets` (10.000 talepte süzme ve personel istatistiği 5 saniyenin altında) | ✅ |
+| PERF-012 | Raporlama: 10.000 talep | Performans ölçülmeli | `PerformanceScenarioTest::test_report_with_ten_thousand_tickets` (10.000 talepte filtreleme ve personel istatistiği 5 saniyenin altında) | ✅ |
 | PERF-013 | Eş zamanlı kullanıcı: 100 kullanıcı | Hata oranı ölçülmeli | `PerformanceScenarioTest::test_hundred_requests_without_errors` (ayrıca k6 ile 100 eşzamanlı kullanıcı: 35.464 istek, hata %0, p95 110 ms (`docs/test-raporu.md`)) | ✅ |
 | PERF-014 | Eş zamanlı kullanıcı: 500 kullanıcı | Sistem davranışı ölçülmeli | k6 ile 500 eşzamanlı kullanıcı (`tests/Load/k6-yuk-testi.js`): 36.032 istek, hata %0, p95 2,63 sn; işlem hızı yaklaşık 500 istek/sn'de doyuma ulaştı (`docs/test-raporu.md`) | 👁 |
 | PERF-015 | Eş zamanlı kullanıcı: 1.000 kullanıcı | Darboğazlar belirlenmeli | k6 ile 1000 eşzamanlı kullanıcı: 35.968 istek, hata %0, p95 5,62 sn; darboğaz giriş (şifre doğrulama) ve JSON tablolarının tamamının okunması (`docs/test-raporu.md`) | 👁 |

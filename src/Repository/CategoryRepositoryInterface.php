@@ -17,4 +17,6 @@ interface CategoryRepositoryInterface
     public function findById(int $id): ?Category;
 
     public function save(Category $category): Category;
+
+    public function delete(int $id): void;
 }

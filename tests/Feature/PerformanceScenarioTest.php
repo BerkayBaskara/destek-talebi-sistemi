@@ -85,7 +85,7 @@ final class PerformanceScenarioTest extends FeatureTestCase
         self::assertLessThan(100, $elapsed);
     }
 
-    /** PERF-012: 10.000 talepte rapor süzme ve personel istatistiği ölçülür (5 sn sınırı). */
+    /** PERF-012: 10.000 talepte rapor filtreleme ve personel istatistiği ölçülür (5 sn sınırı). */
     public function test_report_with_ten_thousand_tickets(): void
     {
         $repo = $this->kernel->ticketRepository();

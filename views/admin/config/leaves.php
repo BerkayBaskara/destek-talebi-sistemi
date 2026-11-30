@@ -10,7 +10,7 @@ $day = static fn (string $d): string => implode('.', array_reverse(explode('-', 
 <p><a href="/yonetici/ayarlar">← Sistem Yapılandırması</a></p>
 <section class="card">
     <h1>Personel İzinleri</h1>
-    <p class="muted">İzinli personel izin günlerinde yeni talep almaz. Elindeki talepler onda kalır.</p>
+    <p class="muted"></p>
     <?php if ($leaves === []): ?>
         <p class="muted">Kayıtlı izin yok.</p>
     <?php else: ?>

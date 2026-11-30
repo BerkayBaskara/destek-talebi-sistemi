@@ -51,14 +51,14 @@ final class SecurityAndLimitsTest extends FeatureTestCase
         $register = $this->get('/kayit')->body;
         self::assertStringContainsString('En sevdiğiniz renk nedir?', $register);
         self::assertStringNotContainsString('Doğduğunuz şehir neresidir?', $register);
-        self::assertStringContainsString('Kendi sorumu yazacağım', $register);
+        self::assertStringContainsString('Kendi Sorumu Oluşturacağım', $register);
     }
 
     public function test_customer_registers_with_own_question_and_reset_shows_it(): void
     {
         $response = $this->post('/kayit', [
             'name' => 'Ayşe', 'surname' => 'Demir', 'password' => self::PASSWORD, 'password_confirm' => self::PASSWORD,
-            'secret_question' => '__custom', 'custom_question' => 'Babaannemin köyü neresidir?', 'secret_answer' => 'Akçaabat',
+             'question_type' => 'custom', 'custom_question' => 'Babaannemin köyü neresidir?', 'secret_answer' => 'Akçaabat',
         ]);
         self::assertSame('/kayit/tamam', $response->headers['Location'] ?? null);
         preg_match('/M\d{6}/', $this->get('/kayit/tamam')->body, $m);
@@ -68,7 +68,7 @@ final class SecurityAndLimitsTest extends FeatureTestCase
 
         $short = $this->post('/kayit', [
             'name' => 'Can', 'surname' => 'Koç', 'password' => self::PASSWORD, 'password_confirm' => self::PASSWORD,
-            'secret_question' => '__custom', 'custom_question' => 'Ne?', 'secret_answer' => 'Akçaabat',
+             'question_type' => 'custom', 'custom_question' => 'Ne?', 'secret_answer' => 'Akçaabat',
         ]);
         self::assertSame(422, $short->status);
         self::assertStringContainsString('Kendi sorunuz 5-150 karakter olmalı.', $short->body);
@@ -78,16 +78,16 @@ final class SecurityAndLimitsTest extends FeatureTestCase
     {
         $customerNo = $this->registerCustomer(); // cevap: Pamuk
         for ($i = 0; $i < 5; $i++) {
-            $wrong = $this->post('/sifre-sifirla/yeni', ['customer_no' => $customerNo, 'secret_answer' => 'yanlış', 'password' => 'YeniSifre1!']);
+            $wrong = $this->post('/sifre-sifirla/yeni', ['customer_no' => $customerNo, 'secret_answer' => 'yanlış', 'password' => 'YeniSifre1!', 'password_confirm' => 'YeniSifre1!']);
             self::assertStringContainsString('Gizli sorunun cevabı hatalı.', $wrong->body);
         }
 
-        $blocked = $this->post('/sifre-sifirla/yeni', ['customer_no' => $customerNo, 'secret_answer' => 'Pamuk', 'password' => 'YeniSifre1!']);
+        $blocked = $this->post('/sifre-sifirla/yeni', ['customer_no' => $customerNo, 'secret_answer' => 'Pamuk', 'password' => 'YeniSifre1!', 'password_confirm' => 'YeniSifre1!']);
         self::assertSame(422, $blocked->status);
         self::assertStringContainsString('Çok fazla hatalı deneme yapıldı. 5 dakika sonra tekrar deneyin.', $blocked->body);
 
         $this->clock->advance('+6 minutes');
-        $ok = $this->post('/sifre-sifirla/yeni', ['customer_no' => $customerNo, 'secret_answer' => 'Pamuk', 'password' => 'YeniSifre1!']);
+        $ok = $this->post('/sifre-sifirla/yeni', ['customer_no' => $customerNo, 'secret_answer' => 'Pamuk', 'password' => 'YeniSifre1!', 'password_confirm' => 'YeniSifre1!']);
         self::assertSame('/giris', $ok->headers['Location'] ?? null);
     }
 }

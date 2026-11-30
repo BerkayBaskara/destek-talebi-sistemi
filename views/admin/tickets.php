@@ -9,10 +9,11 @@
 use App\Model\Enum\TicketStatus;
 
 ?>
+<?= $view->partial('admin/summary', ['summary' => $summary, 'format' => $format]) ?>
+
 <section class="card">
     <div class="card-head">
         <h1>Tüm Talepler</h1>
-        <a class="btn btn-light" href="/yonetici/ozet">Özet rapor</a>
     </div>
 
     <form class="filters" method="get" action="/yonetici">

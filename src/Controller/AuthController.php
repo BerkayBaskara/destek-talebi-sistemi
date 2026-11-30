@@ -67,8 +67,9 @@ final class AuthController
             'secret_question' => $request->string('secret_question'),
             'secret_answer' => $request->string('secret_answer'),
             'custom_question' => $request->string('custom_question'),
+            'question_type' => $request->string('question_type'),
         ];
-        $own = $old['secret_question'] === '__custom';
+        $own = $old['question_type'] === 'custom';
         $password = (string) $request->input('password', '');
 
         if ($password !== (string) $request->input('password_confirm', '')) {
@@ -128,15 +129,22 @@ final class AuthController
         }
 
         $errors = [];
-        try {
-            if ($this->auth->resetPassword($customerNo, $request->string('secret_answer'), (string) $request->input('password', ''))) {
-                $this->kernel->session()->flash('success', 'Şifreniz değiştirildi. Yeni şifrenizle giriş yapabilirsiniz.');
+        $password = (string) $request->input('password', '');
+        $passwordConfirm = (string) $request->input('password_confirm', '');
+        if ($password !== $passwordConfirm) {
+            $errors['password_confirm'] = 'Şifreler birbiriyle eşleşmiyor.';
+        }
+        if ($errors === []) {
+            try {
+                if ($this->auth->resetPassword($customerNo, $request->string('secret_answer'), $password)) {
+                    $this->kernel->session()->flash('success', 'Şifreniz değiştirildi. Yeni şifrenizle giriş yapabilirsiniz.');
 
-                return Response::redirect('/giris');
+                    return Response::redirect('/giris');
+                }
+                $errors['secret_answer'] = 'Gizli sorunun cevabı hatalı.';
+            } catch (ValidationException $e) {
+                $errors = $e->errors();
             }
-            $errors['secret_answer'] = 'Gizli sorunun cevabı hatalı.';
-        } catch (ValidationException $e) {
-            $errors = $e->errors();
         }
 
         return $this->kernel->render('auth/reset', ['title' => 'Yeni şifre', 'customerNo' => $customerNo, 'question' => $question, 'errors' => $errors], 422);

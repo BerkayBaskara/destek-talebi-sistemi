@@ -139,16 +139,16 @@ php vendor/bin/phpstan analyse
 Yönetici menüsündeki **Sistem Yapılandırması** ekranından:
 
 - **Site Ayarları:** site başlığı, logo (PNG/JPG, en fazla 1 MB), herkese açık ana sayfanın başlığı, metni ve görseli, gönderilecek bildirim türleri, personelin varsayılan kapasitesi.
-- **Kategoriler** ve **Öncelikler:** ekleme, ad değiştirme, aktif/pasif yapma (silme yok; eski talepler bozulmaz). Önceliklerin sırası, varsayılan SLA süresi ve anahtar kelimeleri buradan düzenlenir.
+- **Kategoriler** ve **Öncelikler:** ekleme, ad değiştirme, aktif/askıya alma (silme yok; eski talepler bozulmaz). Önceliklerin sırası, varsayılan SLA süresi ve anahtar kelimeleri buradan düzenlenir.
 - **SLA Süreleri:** kategori × öncelik tablosu (iş saati). Boş hücrede önceliğin varsayılan süresi kullanılır.
 - **Çalışma Takvimi:** çalışma günleri, mesai ve öğle arası saatleri, resmi tatiller, özel günler (yarım gün ya da hafta sonu çalışma günü gibi o güne özel mesai saatleri; kapalı gün tatil olarak eklenir), aylık görünüm, JSON takvim dosyası yükleme; değişikliğin açık taleplere uygulanıp uygulanmayacağı seçilir.
 - **Güvenlik ve Oturum:** hatalı giriş deneme sınırı, engel süresi, hareketsizlikte oturum kapanma süresi, uzun süre giriş yapmayan personelin pasif yapılması.
-- **Personel:** personel hesabı açma, ad soyad düzeltme, aktif/pasif yapma ve kapasite.
-- **Müşteriler:** müşteri arama, aktif/pasif yapma (pasif müşteri giriş yapamaz).
+- **Personel:** personel hesabı açma, ad soyad düzeltme, aktif/askıya alma ve kapasite.
+- **Müşteriler:** müşteri arama, aktif/askıya alma (pasif müşteri giriş yapamaz).
 - **Personel Hiyerarşisi** ve **Personel İzinleri:** her kategoride personelin seviyesi (1 ilk basamak); izinli personel yeni talep almaz.
 - **SLA Süreleri** sayfasındaki kurallar: müşteri kararı için bekleme (varsayılan 1 iş günü; 0 = hemen eskalasyon), ek SLA oranı (varsayılan %33), çözüm onayı için otomatik tamamlama süresi (varsayılan 3 iş günü), personelin soru sınırı (varsayılan 2) ve müşterinin soruya yanıt süresi.
 - **Site Ayarları** sayfasındaki dosya sınırları ve güvenlik soruları; **Veri Yedeği** (zip indirme ve geri yükleme; geri yüklemeden önce otomatik yedek alınır).
-- **Kategoriler** sayfasında kategoriye özel ek talep alanları. Yönetici menüsünde **Ayrıntılı Rapor** (süzgeç + CSV).
+- **Kategoriler** sayfasında kategoriye özel ek talep alanları. Yönetici menüsünde **Ayrıntılı Rapor** (filtre + CSV).
 - **Denetim Kaydı:** yöneticilerin yaptığı son 100 değişiklik (eski ve yeni değerleriyle).
 
 Yapılan değişiklikler yeni taleplere uygulanır. Takvim değişikliğinin açık taleplerin SLA bitişine de uygulanması Çalışma Takvimi ekranından seçilir.

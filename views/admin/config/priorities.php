@@ -9,9 +9,9 @@ $value = static fn (string $row, string $field, string $current): string => $old
 <p><a href="/yonetici/ayarlar">← Sistem Yapılandırması</a></p>
 <section class="card">
     <h1>Öncelikler</h1>
-    <p class="muted">Sıra numarası büyüdükçe öncelik yükselir. Anahtar kelimeler virgülle ayrılır; talep metninde geçerse öncelik en az o seviyeye yükseltilir. Öncelikler silinmez, pasif yapılır.</p>
-    <div class="table-wrap">
-        <table class="table">
+    <p class="muted"></p>
+    <div class="table-wrap priority-table-wrap">
+        <table class="table priority-table">
             <thead><tr><th>Ad</th><th>Sıra</th><th>Varsayılan SLA (iş saati)</th><th>Anahtar kelimeler</th><th>Durum</th><th><span class="sr-only">Kaydet</span></th></tr></thead>
             <tbody>
             <?php foreach ($priorities as $priority): ?>
@@ -45,7 +45,12 @@ $value = static fn (string $row, string $field, string $current): string => $old
                         <label><input type="checkbox" name="active" value="1" form="<?= e($form) ?>"<?= $active ? ' checked' : '' ?>> Aktif</label>
                         <?= $fieldError($row, 'active') ?>
                     </td>
-                    <td><button type="submit" class="btn btn-light" form="<?= e($form) ?>">Kaydet</button></td>
+                    <td><button type="submit" class="btn btn-light" form="<?= e($form) ?>">Kaydet</button>
+                        <form method="post" action="/yonetici/oncelikler/<?= e($row) ?>/sil" class="inline-form" style="display:inline" data-confirm="Bu önceliği silmek istediğinizden emin misiniz?">
+                            <?= $csrfField() ?>
+                            <button type="submit" class="btn btn-light">Sil</button>
+                        </form>
+                    </td>
                 </tr>
             <?php endforeach; ?>
             </tbody>

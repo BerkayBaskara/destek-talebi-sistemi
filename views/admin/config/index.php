@@ -17,7 +17,7 @@ $sections = [
 ?>
 <section class="card">
     <h1>Sistem Yapılandırması</h1>
-    <p class="muted">Değişiklikler yeni taleplere uygulanır. Takvim değişikliğinin açık taleplere de uygulanması Çalışma Takvimi ekranından seçilir.</p>
+    <p class="muted"></p>
     <div class="config-grid">
         <?php foreach ($sections as [$url, $name, $text]): ?>
             <a class="config-card" href="<?= e($url) ?>">

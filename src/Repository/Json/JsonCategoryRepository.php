@@ -46,4 +46,9 @@ final class JsonCategoryRepository implements CategoryRepositoryInterface
 
         return $category;
     }
+
+    public function delete(int $id): void
+    {
+        $this->store->delete(self::TABLE, $id);
+    }
 }

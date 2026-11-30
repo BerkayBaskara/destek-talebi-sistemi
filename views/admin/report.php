@@ -23,7 +23,7 @@ $f = static fn (string $key): string => is_string($filters[$key] ?? null) ? $fil
 <section class="card">
     <div class="card-head">
         <h1>Ayrıntılı Rapor</h1>
-        <a class="btn btn-light" href="/yonetici/rapor.csv<?= $query !== '' ? '?' . e($query) : '' ?>">CSV indir</a>
+        <a class="btn btn-light" href="/yonetici/rapor.csv<?= $query !== '' ? '?' . e($query) : '' ?>">indir (.csv)</a>
     </div>
     <form class="filters" method="get" action="/yonetici/rapor">
         <div><label for="baslangic">Başlangıç</label><input type="date" id="baslangic" name="baslangic" value="<?= e($f('baslangic')) ?>"></div>
@@ -60,7 +60,7 @@ $f = static fn (string $key): string => is_string($filters[$key] ?? null) ? $fil
                 <?php endforeach; ?>
             </select>
         </div>
-        <div><button type="submit" class="btn btn-light">Süz</button></div>
+        <div><button type="submit" class="btn btn-light">Filtrele</button></div>
     </form>
     <div class="stats">
         <div class="stat"><div class="muted">Toplam</div><div class="stat-value"><?= e($total) ?></div></div>
@@ -90,9 +90,9 @@ $f = static fn (string $key): string => is_string($filters[$key] ?? null) ? $fil
     </div>
 </section>
 <section class="card">
-    <h2>Talepler <span class="muted">(sayfa başına 50; tamamı CSV'de)</span></h2>
+    <h2>Talepler <span class="muted"></span></h2>
     <?php if ($tickets === []): ?>
-        <p class="muted">Bu süzgece uyan talep yok.</p>
+        <p class="muted">Bu filtreye uyan talep yok.</p>
     <?php else: ?>
         <div class="table-wrap">
             <table class="table">
@@ -117,7 +117,7 @@ $f = static fn (string $key): string => is_string($filters[$key] ?? null) ? $fil
 <section class="card">
     <h2>Eskalasyon Kayıtları</h2>
     <?php if ($escalations === []): ?>
-        <p class="muted">Bu süzgece uyan eskalasyon yok.</p>
+        <p class="muted">Bu filtreye uyan eskalasyon yok.</p>
     <?php else: ?>
         <div class="table-wrap">
             <table class="table">
