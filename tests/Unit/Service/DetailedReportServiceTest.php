@@ -9,13 +9,8 @@ use App\Model\Enum\TicketStatus;
 use App\Model\Ticket;
 use App\Model\User;
 use App\Repository\Json\JsonCalendarRepository;
-<<<<<<< HEAD
 use App\Repository\Mysql\MysqlTicketRepository;
 use App\Repository\Mysql\MysqlUserRepository;
-=======
-use App\Repository\Json\JsonTicketRepository;
-use App\Repository\Json\JsonUserRepository;
->>>>>>> origin/main
 use App\Service\DetailedReportService;
 use App\Service\SlaCalculatorService;
 use DateTimeImmutable;
@@ -31,13 +26,8 @@ final class DetailedReportServiceTest extends TestCase
     public function test_sla_compliance_uses_first_deadline(): void
     {
         $store = $this->makeStore();
-<<<<<<< HEAD
         $users = new MysqlUserRepository($store);
         $tickets = new MysqlTicketRepository($store);
-=======
-        $users = new JsonUserRepository($store);
-        $tickets = new JsonTicketRepository($store);
->>>>>>> origin/main
         $agent = $users->save(new User(null, 'P000001', 'x', Role::Agent, 'Zeynep', 'Kaya', 'S', 'C'));
         $tz = new DateTimeZone('Europe/Istanbul');
         $created = new DateTimeImmutable('2026-11-09 10:00', $tz);

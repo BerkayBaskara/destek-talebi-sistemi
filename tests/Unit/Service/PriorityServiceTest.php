@@ -8,13 +8,8 @@ use App\Core\Clock\FixedClock;
 use App\Exception\ValidationException;
 use App\Model\Enum\Role;
 use App\Model\User;
-<<<<<<< HEAD
 use App\Repository\Mysql\MysqlAuditLogRepository;
 use App\Repository\Mysql\MysqlPriorityRepository;
-=======
-use App\Repository\Json\JsonAuditLogRepository;
-use App\Repository\Json\JsonPriorityRepository;
->>>>>>> origin/main
 use App\Service\AuditLogger;
 use App\Service\PriorityService;
 use DateTimeImmutable;
@@ -26,26 +21,16 @@ final class PriorityServiceTest extends TestCase
 {
     use TempStoreTrait;
 
-<<<<<<< HEAD
     private MysqlPriorityRepository $repo;
     private MysqlAuditLogRepository $audit;
-=======
-    private JsonPriorityRepository $repo;
-    private JsonAuditLogRepository $audit;
->>>>>>> origin/main
     private PriorityService $service;
     private User $admin;
 
     protected function setUp(): void
     {
         $store = $this->makeStore();
-<<<<<<< HEAD
         $this->repo = new MysqlPriorityRepository($store);
         $this->audit = new MysqlAuditLogRepository($store);
-=======
-        $this->repo = new JsonPriorityRepository($store);
-        $this->audit = new JsonAuditLogRepository($store);
->>>>>>> origin/main
         $this->service = new PriorityService($this->repo, new AuditLogger($this->audit, new FixedClock(new DateTimeImmutable('2026-11-24 10:00'))));
         $this->admin = new User(1, 'Y000001', 'x', Role::Admin, 'Selin', 'Arslan', 'S?', 'x');
         foreach (PriorityService::defaults() as $priority) {

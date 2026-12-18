@@ -8,13 +8,8 @@ use App\Model\Enum\Role;
 use App\Model\User;
 
 /**
-<<<<<<< HEAD
  * NFR-04, NFR-26, SEC-025: gerçek eşzamanlılık. Ayrı PHP süreçleri aynı anda (ortak başlama anında) aynı veritabanına
  * (destek_talebi_test) yazar; işlem kilidi (SELECT ... FOR UPDATE) ve koşullu güncelleme çift atamayı ve kapasite aşımını önlemelidir.
-=======
- * NFR-04, NFR-26, SEC-025: gerçek eşzamanlılık. Ayrı PHP süreçleri aynı anda (ortak başlama anında) aynı veri
- * klasörüne yazar; dosya kilidi ve karşılaştır-yaz kuralı çift atamayı ve kapasite aşımını önlemelidir.
->>>>>>> origin/main
  */
 final class ConcurrencyTest extends FeatureTestCase
 {
@@ -30,12 +25,8 @@ final class ConcurrencyTest extends FeatureTestCase
         foreach ($jobs as [$ticketId, $agentId]) {
             $cmd = [PHP_BINARY, $worker, $this->root, (string) $ticketId, (string) $agentId, sprintf('%.4F', $startAt)];
             $pipes = [];
-<<<<<<< HEAD
             $env = array_merge(getenv(), ['DB_NAME' => 'destek_talebi_test']); // işçiler canlı veritabanına değil test veritabanına bağlanır
             $proc = proc_open($cmd, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, $env);
-=======
-            $proc = proc_open($cmd, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
->>>>>>> origin/main
             self::assertIsResource($proc);
             $procs[] = [$proc, $pipes];
         }

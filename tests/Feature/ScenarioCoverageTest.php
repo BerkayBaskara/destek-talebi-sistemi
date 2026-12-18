@@ -283,11 +283,7 @@ final class ScenarioCoverageTest extends FeatureTestCase
         $this->openTicket();
         $this->clock->set(new DateTimeImmutable('2026-11-11 11:00', new DateTimeZone('Europe/Istanbul'))); // SLA bitişi 11 Kasım 10:00
         // İzleme bu dakika için çalışmış sayılır; aşım henüz işlenmeden personelin gördüğü ekran sınanır.
-<<<<<<< HEAD
         (new \App\Repository\Mysql\MysqlRuntimeStateRepository($this->kernel->store()))->claim('sla_monitor', $this->clock->now()->getTimestamp(), 60);
-=======
-        (new \App\Repository\Json\JsonRuntimeStateRepository($this->kernel->store()))->claim('sla_monitor', $this->clock->now()->getTimestamp(), 60);
->>>>>>> origin/main
         $this->as($this->agent->customerNo);
 
         $page = $this->get('/talepler/1')->body;

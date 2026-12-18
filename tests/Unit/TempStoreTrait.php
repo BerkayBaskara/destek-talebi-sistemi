@@ -4,22 +4,15 @@ declare(strict_types=1);
 
 namespace Tests\Unit;
 
-<<<<<<< HEAD
 use App\Core\Storage\PdoStore;
 use PHPUnit\Framework\Attributes\Before;
 use Tests\Support\TestDatabase;
 
 /** Her test için boş tablolarla temiz test veritabanı (destek_talebi_test); dosya gerektiren testler için geçici klasör. */
-=======
-use App\Core\Storage\JsonStore;
-
-/** Her test için boş, geçici bir JSON veri klasörü. */
->>>>>>> origin/main
 trait TempStoreTrait
 {
     private string $tempDir;
 
-<<<<<<< HEAD
     #[Before]
     protected function resetTestDatabase(): void
     {
@@ -32,13 +25,6 @@ trait TempStoreTrait
         mkdir($this->tempDir, 0775, true);
 
         return TestDatabase::connect();
-=======
-    private function makeStore(): JsonStore
-    {
-        $this->tempDir = sys_get_temp_dir() . '/ts_' . bin2hex(random_bytes(4));
-
-        return new JsonStore($this->tempDir);
->>>>>>> origin/main
     }
 
     protected function tearDown(): void

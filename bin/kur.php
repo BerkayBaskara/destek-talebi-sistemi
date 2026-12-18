@@ -34,6 +34,6 @@ try {
     }
     echo "\nBaşlatmak için:  php -S localhost:8000 -t public public/index.php\n";
 } catch (Throwable $e) {
-    fwrite(STDERR, "HATA: " . $e->getMessage() . "\nMySQL/MariaDB çalışıyor mu? (XAMPP'ta MySQL 'Start')\n");
+    fwrite(STDERR, "HATA: " . $e->getMessage() . "\nMySQL/MariaDB çalışıyor mu? (WAMP simgesi yeşil mi? XAMPP'ta MySQL 'Start'.) Port 3306 değilse DB_PORT ile verin; Windows'ta baslat.bat portu kendisi bulur.\n");
     exit(1);
 }

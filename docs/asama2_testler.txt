@@ -1,0 +1,440 @@
+Test seviyesi                       Amacı
+
+Unit Test                           Her sınıfın ve fonksiyonun tek başına doğruluğu
+Integration Test                    Birbiriyle haberleşen sınıfların doğruluğu
+API / Controller Test               HTTP istekleri ve cevapları
+Functional Test                     Kullanıcı senaryolarının baştan sona çalışması
+Security Test                       Yetkisiz erişim ve saldırı senaryoları
+Database Test                       Veri bütünlüğü ve transaction kontrolü
+Performance Test                    Hız, yük ve eş zamanlılık
+UI / Responsive Test                Arayüz ve cihaz uyumluluğu
+Regression Test                     Yeni geliştirmelerin eski özellikleri bozmaması
+Acceptance Test                     Gereksinimlerin karşılanması
+
+Kullanacağım araçlar:
+
+Araç                                Kullanım
+
+PHPUnit 11                          Unit ve Integration
+PHPStan 2                           Statik kod analizi
+PHP-CS-Fixer / PHP_CodeSniffer      PSR-12
+Postman                             API ve HTTP testleri
+OWASP ZAP                           Web güvenlik testleri
+Burp Suite                          Güvenlik ve istek manipülasyonu
+JMeter / k6                         Yük ve performans
+Selenium / Playwright               Tarayıcı otomasyonu
+MySQL                               Veritabanı ve transaction
+GitHub Actions                      Otomatik test ve CI/CD
+
+1. Kimlik doğrulama ve kullanıcı yönetimi testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+AUTH-001    AuthController.php                  Geçerli kullanıcı ile giriş                     Giriş başarılı                                                              Geçti – giriş yapıldı, Taleplerim açıldı
+AUTH-002    AuthController.php                  Yanlış parola ile giriş                         Giriş reddedilmeli                                                          Geçti – reddedildi, numara formda korundu
+AUTH-003    AuthController.php                  Kayıtlı olmayan kullanıcı                       Giriş reddedilmeli                                                          Geçti – reddedildi, oturum açılmadı
+AUTH-004    AuthController.php                  Boş giriş alanları                              Validasyon hatası                                                           Geçti – 422, "Müşteri numarası veya şifre hatalı."
+AUTH-005    AuthController.php                  Geçersiz müşteri numarası                       Giriş reddedilmeli                                                          Geçti – reddedildi
+AUTH-006    AuthController.php                  Çıkış işlemi                                    Oturum sonlandırılmalı                                                      Geçti – oturum kapandı
+AUTH-007    AuthController.php                  Çıkış sonrası korumalı sayfaya erişim           Giriş sayfasına yönlendirilmeli                                             Geçti – 302 → /giris
+AUTH-008    AuthController.php                  Parola kurtarma isteği                          Güvenli kurtarma akışı başlamalı                                            Geçti – gizli soru soruldu, doğru cevapla şifre değişti
+AUTH-009    AuthController.php                  Geçersiz parola sıfırlama bilgisi               İşlem reddedilmeli                                                          Geçti – yanlış cevap ve bilinmeyen numara reddedildi
+AUTH-010    AuthService.php                     Kullanıcı kaydı                                 Kullanıcı doğru kaydedilmeli                                                Geçti – M + 6 haneli numara verildi, şifre hash ile saklandı
+AUTH-011    AuthService.php                     Aynı müşteri numarasıyla kayıt                  Çakışma engellenmeli                                                        Geçti – 30 kayıtta 30 farklı numara (numarayı sistem üretir)
+AUTH-012    AuthService.php                     Personel hesabı oluşturma                       Personel rolü doğru atanmalı                                                Geçti – P + 6 haneli numara, rol: Personel
+AUTH-013    AuthService.php                     Müşteri numarası üretimi                        Benzersiz numara üretilmeli                                                 Geçti – 30/30 benzersiz, biçim M000000
+AUTH-014    AuthService.php                     Güvenlik cevabını normalize etme                Büyük/küçük harf ve boşluk kuralları uygulanmalı                            Geçti – "PAMUK", " pamuk ", I/ı/İ farkı kabul edildi
+AUTH-015    NativeSession.php                   Oturum verisi kaydetme                          Veri doğru saklanmalı                                                       Geçti – yazılan değer saklandı
+AUTH-016    NativeSession.php                   Oturum verisi okuma                             Doğru veri dönmeli                                                          Geçti – aynı değer okundu
+AUTH-017    NativeSession.php                   Oturum yenileme                                 Session ID yenilenmeli                                                      Geçti – oturum kimliği değişti
+AUTH-018    NativeSession.php                   Oturum sonlandırma                              Oturum verileri temizlenmeli                                                Geçti – oturum verisi silindi
+AUTH-019    CreateAdminCommand.php              CLI üzerinden yönetici oluşturma                Yönetici oluşturulmalı                                                      Elle – komut satırında Y958017 numaralı yönetici oluştu
+AUTH-020    CreateAdminCommand.php              Web üzerinden CLI komutuna erişim               Erişim mümkün olmamalı                                                      Geçti – web üzerinden çalıştırma reddedildi
+AUTH-021    UserService.php                     Kullanıcı bilgisi güncelleme                    Bilgiler güncellenmeli                                                      Geçti – ad soyad güncellendi
+AUTH-022    UserService.php                     Olmayan kullanıcıyı güncelleme                  Kontrollü hata dönmeli                                                      Geçti – 404 döndü
+AUTH-023    Role.php                            Müşteri rol öneki                               Doğru önek dönmeli                                                          Geçti – "M" döndü
+AUTH-024    Role.php                            Personel rol öneki                              Doğru önek dönmeli                                                          Geçti – "P" döndü
+AUTH-025    Role.php                            Yönetici rol öneki                              Doğru önek dönmeli                                                          Geçti – "Y" döndü
+AUTH-026    UserIdGenerator.php                 Müşteri ID üretimi                              Doğru format                                                                Geçti – M + 6 hane (ör. M100001)
+AUTH-027    UserIdGenerator.php                 Personel ID üretimi                             Doğru format                                                                Geçti – P + 6 hane (ör. P000001)
+AUTH-028    UserIdGenerator.php                 Eş zamanlı ID üretimi                           Tekrarlanan ID oluşmamalı                                                   Geçti – 30 numarada tekrar: 0
+AUTH-029    SecurityQuestionService.php         Güvenlik sorusu listeleme                       Tanımlı sorular dönmeli                                                     Geçti – yönetici listesi kayıt formunda göründü
+AUTH-030    SecurityQuestionService.php         Pasif güvenlik sorusu                           Yeni kayıtta kullanılamamalı                                                Geçti – listeden çıkarılan soru formda yok
+AUTH-031    SecurityQuestionController.php      Yönetici soru ekleme                            Soru oluşturulmalı                                                          Geçti – soru eklendi, kayıt formunda göründü
+AUTH-032    SecurityQuestionController.php      Yetkisiz soru ekleme                            403 dönmeli                                                                 Geçti – 403
+AUTH-033    SecurityAnswerHasher.php            Güvenlik cevabı hashleme                        Düz metin saklanmamalı                                                      Geçti – cevap password_hash ile saklandı, düz metin yok
+AUTH-034    SecurityAnswerHasher.php            Doğru cevap doğrulama                           Doğrulama başarılı                                                          Geçti – doğru cevapla şifre sıfırlandı
+AUTH-035    SecurityAnswerHasher.php            Yanlış cevap doğrulama                          Doğrulama başarısız                                                         Geçti – false döndü, şifre değişmedi
+AUTH-036    QuestionSimilarityMatcher.php       Aynı anlamdaki benzer soru                      Benzerlik tespit edilmeli                                                   Uygulanmadı – soru ekranda gösteriliyor (FR-29)
+AUTH-037    QuestionSimilarityMatcher.php       Birbirinden farklı sorular                      Yanlış eşleşme yapılmamalı                                                  Uygulanmadı – soru ekranda gösteriliyor (FR-29)
+AUTH-038    RateLimiter.php                     İzin verilen kurtarma denemeleri                İstekler kabul edilmeli                                                     Geçti – sınıra kadar denemeler işlendi
+AUTH-039    RateLimiter.php                     Deneme sınırını aşma                            Yeni istekler engellenmeli                                                  Geçti – 5 hatalı denemeden sonra 5 dk engel (ayarlanabilir)
+AUTH-040    UserStatusService.php               Kullanıcıyı pasifleştirme                       Kullanıcı giriş yapamamalı                                                  Geçti – giriş reddedildi: "Hesabınız pasif durumda"
+AUTH-041    UserStatusService.php               Pasif kullanıcıyı aktifleştirme                 Kullanıcı yeniden erişebilmeli                                              Geçti – yeniden aktif, giriş yapıldı
+
+
+2. Talep (Ticket) yönetimi testleri
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+TKT-001     TicketController.php                Yeni talep oluşturma                            Talep kaydedilmeli                                                          Geçti – talep kaydedildi, başarı sayfasına gidildi
+TKT-002     TicketController.php                Zorunlu alanları boş gönderme                   Validasyon hatası                                                           Geçti – 422, girilen değerler korundu
+TKT-003     TicketController.php                Talep listeleme                                 Yetkili talepler listelenmeli                                               Geçti – yalnız kendi talepleri listelendi
+TKT-004     TicketController.php                Talep detayına erişme                           Doğru detay açılmalı                                                        Geçti – detay, mesajlar ve SLA göründü
+TKT-005     TicketController.php                Başka müşterinin talebini açma                  403 / 404                                                                   Geçti – 403, içerik gösterilmedi
+TKT-006     TicketController.php                Talebe yanıt gönderme                           Yanıt kaydedilmeli                                                          Geçti – yanıt kaydedildi, karşı tarafa bildirim gitti
+TKT-007     TicketController.php                Yetkisiz yanıt gönderme                         İşlem reddedilmeli                                                          Geçti – başka personelin yanıtı reddedildi (403)
+TKT-008     TicketService.php                   Talep oluşturma                                 Kayıt doğru oluşmalı                                                        Geçti – kayıt + SLA bitişi kurala göre hesaplandı
+TKT-009     TicketService.php                   Otomatik atama başlatma                         Atama mekanizması çalışmalı                                                 Geçti – en az yüklü personele atandı, günlüğe yazıldı
+TKT-010     TicketService.php                   Durum değiştirme                                Geçerli geçiş uygulanmalı                                                   Geçti – 6 izinli geçişin 6'sı uygulandı
+TKT-011     TicketService.php                   Geçersiz durum geçişi                           İşlem engellenmeli                                                          Geçti – 8 izinsiz geçişin 8'i hata verdi
+TKT-012     TicketService.php                   Talep yanıtı ekleme                             Yanıt geçmişe eklenmeli                                                     Geçti – yanıt işlem geçmişine eklendi
+TKT-013     TicketService.php                   Kanban üzerinden taşıma                         Durum güncellenmeli                                                         Geçti – Atandı → İnceleniyor, 200 JSON
+TKT-014     TicketService.php                   Görünürlük kontrolü                             Sadece yetkili kullanıcı görmeli                                            Geçti – sahip/atanan/yönetici görür, diğerleri 403
+TKT-015     TicketService.php                   Talep arama                                     İlgili kayıtlar bulunmalı                                                   Geçti – durum + metin araması, I/ı farkı yok, sayfalı
+TKT-016     TicketService.php                   Çoklu filtre uygulama                           Filtrelerin kesişimi doğru olmalı                                           Geçti – durum + öncelik + personel + metin kesişimi doğru
+TKT-017     TicketPermissionService.php         Yetkili kullanıcının silmesi                    İzin verilen işlem yapılmalı                                                Uygulanmadı – talep silinmez (iptal / "çözülemedi")
+TKT-018     TicketPermissionService.php         Müşterinin başka talebi silmesi                 Engellenmeli                                                                Geçti – başka müşterinin talebine işlem reddedildi
+TKT-019     TicketPermissionService.php         Yetkisiz talep iptali                           Engellenmeli                                                                Geçti – başkasının talebini iptal reddedildi
+TKT-020     TicketCodeGenerator.php             Talep kodu oluşturma                            Benzersiz kod üretilmeli                                                    Geçti – 6 karakter, karışan harf yok (0/O, 1/I)
+TKT-021     TicketCodeGenerator.php             Eş zamanlı talep oluşturma                      Kod çakışmamalı                                                             Geçti – kodlar benzersiz, kodla arama çalıştı
+TKT-022     TicketStatus.php                    Durum türleri                                   Bütün durumlar doğru tanımlanmalı                                           Geçti – 6 durum doğru etiketli
+TKT-023     TicketStatus.php                    Son durum kontrolü                              Kapalı durumlar doğru algılanmalı                                           Geçti – Kapalı ve İptal son durum
+TKT-024     TicketState.php                     Durum geçiş kuralları                           Kurallara uyulmalı                                                          Geçti – 6 izinli / 8 izinsiz geçiş doğru
+TKT-025     PendingState.php                    Bekleyen talebi iptal etme                      İptal başarılı                                                              Geçti – İptal Edildi
+TKT-026     PendingState.php                    Bekleyen talebi alma                            Yetkili personel alabilmeli                                                 Geçti – havuzdan alındı → Atandı
+TKT-027     TakenState.php                      Alınmış talebi incelemeye geçirme               Geçiş başarılı                                                              Geçti – Atandı → İnceleniyor
+TKT-028     InReviewState.php                   İncelenen talebi çözme                          Geçiş başarılı                                                              Geçti – İnceleniyor → Çözüldü, çözüm zamanı kaydedildi
+TKT-029     ResolvedState.php                   Çözüldü durumunda müşteri onayı                 Onay akışı çalışmalı                                                        Geçti – ret → İnceleniyor, onay → Kapalı
+TKT-030     ClosedState.php                     Kapalı talebi yeniden açma                      Engellenmeli                                                                Geçti – hata verdi, durum değişmedi
+TKT-031     CancelledState.php                  İptal edilmiş talebi işleme alma                Engellenmeli                                                                Geçti – hata verdi, talep canlanmadı
+TKT-032     Priority.php                        Öncelik türleri                                 Tanımlı öncelikler dönmeli                                                  Geçti – 5 öncelik seviyesi
+TKT-033     Priority.php                        Varsayılan SLA süreleri                         Doğru süre dönmeli                                                          Geçti – seviye başına varsayılan SLA doğru
+TKT-034     PriorityDetector.php                Kritik kelime içeren mesaj                      Belirlenen öncelik tespit edilmeli                                          Geçti – "acil" kelimesi önceliği yükseltti
+TKT-035     PriorityDetector.php                Büyük/küçük harf farklılığı                     Tespit tutarlı olmalı                                                       Geçti – "ACİL" ve "ACIL" de tespit edildi
+TKT-036     PriorityDetector.php                Anahtar kelime içermeyen mesaj                  Varsayılan öncelik uygulanmalı                                              Geçti – seçilen öncelik korundu
+TKT-037     CategoryService.php                 Kategori oluşturma                              Kategori kaydedilmeli                                                       Geçti – kaydedildi; boş ve aynı ad reddedildi
+TKT-038     CategoryService.php                 Pasif kategoride talep oluşturma                Belirlenen kurala göre engellenmeli                                         Geçti – pasif kategori formda yok, talep reddedildi
+TKT-039     TicketDetailService.php             Talep detaylarını hazırlama                     İlişkili veriler doğru dönmeli                                              Geçti – kategori, öncelik, tarihler, SLA iki sütunda
+TKT-040     TicketLogObserver.php               Durum değişikliğinde log                        Log oluşturulmalı                                                           Geçti – her durum değişikliği günlüğe yazıldı
+TKT-041     TicketLogObserver.php               Yanıt gönderildiğinde log                       Olay kaydedilmeli                                                           Geçti – atama ve yanıt işlem geçmişinde
+TKT-042     TicketHistoryController.php         Talep geçmişini görüntüleme                     Kronolojik geçmiş gösterilmeli                                              Geçti – kod ve kronolojik günlük göründü
+TKT-043     AgentController.php                 Ortak havuzu görüntüleme                        Personel havuzu görebilmeli                                                 Geçti – atanmamış talepler, en eskisi önce
+TKT-044     AgentController.php                 Görev alma                                      Talep personelin üzerine geçmeli                                            Geçti – talep personelin üzerine geçti
+TKT-045     AdminController.php                 Yönetici bütün talepleri görüntüleme            Yetkili tüm kayıtları görebilmeli                                           Geçti – bütün talepler, süzgeçler çalıştı
+TKT-046     AdminController.php                 Yönetici talep özeti                            Sayısal değerler doğru olmalı                                               Geçti – durum sayıları ve ortalama süre doğru
+TKT-047     KanbanController.php                Kanban panosu görüntüleme                       Sütunlar doğru yüklenmeli                                                   Geçti – 3 sütun: Atandı, İnceleniyor, Çözüldü
+TKT-048     KanbanController.php                Sürükle bırak ile durum değiştirme              Geçerli geçiş uygulanmalı                                                   Geçti – 200 JSON; geçersiz taşıma 422
+TKT-049     KanbanController.php                Yetkisiz Kanban değişikliği                     Engellenmeli                                                                Geçti – başkasının kartı 403, CSRF'siz 403
+TKT-050     KanbanController.php                SLA bilgisini gösterme                          Süre doğru gösterilmeli                                                     Geçti – yalnız görülebilen taleplerin SLA rengi döndü
+
+3. Dinamik talep formları testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+FRM-001     FormBuilderService.php              Yeni form oluşturma                             Form kaydedilmeli                                                           Geçti – kategoriye ek alan eklendi, formda göründü
+FRM-002     FormBuilderService.php              Aynı formu tekrar oluşturma                     Benzersizlik kuralları uygulanmalı                                          Geçti – aynı adlı alan reddedildi
+FRM-003     FormBuilderService.php              Boş form oluşturma                              Gerekli alan kontrol edilmeli                                               Geçti – ek alan yoksa standart form çalıştı
+FRM-004     FormFieldService.php                Form alanı ekleme                               Alan eklenmeli                                                              Geçti – alan eklendi
+FRM-005     FormFieldService.php                Form alanı silme                                Alan silinmeli                                                              Geçti – alan silindi, eski talepteki değer korundu
+FRM-006     FormFieldService.php                Alan sıralamasını değiştirme                    Yeni sıra korunmalı                                                         Uygulanmadı – alanlar eklenme sırasıyla gösterilir
+FRM-007     FormFieldService.php                Aynı alanı iki kez ekleme                       Kural uygulanmalı                                                           Geçti – "Bu kategoride aynı adlı bir alan zaten var."
+FRM-008     FormFieldType.php                   Metin alanı                                     Doğru tür gösterilmeli                                                      Geçti – metin alanı gösterildi, değer kaydedildi
+FRM-009     FormFieldType.php                   Sayısal alan                                    Sayısal doğrulama yapılmalı                                                 Geçti – "üç" girildi → 422 "Adet alanı sayı olmalı."
+FRM-010     FormFieldType.php                   Tarih alanı                                     Geçerli tarih kabul edilmeli                                                Kısmen – tarih seçici var, sunucu biçim testi yok
+FRM-011     FormFieldType.php                   Seçim alanı                                     Seçenekler doğru gösterilmeli                                               Geçti – seçenek dışı değer reddedildi
+FRM-012     FormBuilderController.php           Form oluşturma ekranı                           Yönetici erişebilmeli                                                       Geçti – yönetici sayfası 200
+FRM-013     FormBuilderController.php           Yetkisiz form düzenleme                         403 dönmeli                                                                 Geçti – personel ve müşteri 403
+FRM-014     CategoryFormService.php             Kategoriye uygun form bulma                     Doğru form dönmeli                                                          Geçti – seçilen kategorinin alanları gösterildi
+FRM-015     CategoryFormService.php             Formu olmayan kategori                          Kontrollü varsayılan davranış                                               Geçti – standart form: kategori, öncelik, başlık, açıklama
+FRM-016     DynamicFormController.php           Müşterinin formu açması                         Form görüntülenmeli                                                         Geçti – kategoriler ve öncelikler listelendi
+FRM-017     DynamicFormController.php           Formu gönderme                                  Cevaplar kaydedilmeli                                                       Geçti – cevaplar talebe kaydedildi
+FRM-018     DynamicFormValidator.php            Zorunlu alanı boş bırakma                       Reddedilmeli                                                                Geçti – boş zorunlu alan reddedildi
+FRM-019     DynamicFormValidator.php            Geçersiz e-posta                                Reddedilmeli                                                                Geçti – geçersiz e-posta reddedildi
+FRM-020     DynamicFormValidator.php            Beklenmeyen veri türü                           Reddedilmeli                                                                Geçti – sayı alanına metin → 422
+FRM-021     DynamicFormValidator.php            Çok uzun metin                                  Limit uygulanmalı                                                           Geçti – en çok uzunluğu aşan metin reddedildi
+FRM-022     FormResponseService.php             Cevapları saklama                               Veriler doğru kaydedilmeli                                                  Geçti – değerler etiketleriyle talepte saklandı
+FRM-023     FormResponseService.php             Başka kullanıcının cevabını okuma               Engellenmeli                                                                Geçti – başka müşteri 403
+FRM-024     FormVersionService.php              Form düzenleme                                  Yeni sürüm oluşmalı                                                         Kısmen – sürüm no yok, talep kendi alanlarıyla saklanır
+FRM-025     FormVersionService.php              Eski talebin formunu açma                       Eski form sürümü korunmalı                                                  Geçti – silinen alanın eski talepteki değeri korundu
+
+
+4. Otomatik görev atama ve personel hiyerarşisi testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+ASN-001     AssignmentService.php               En az iş yüküne sahip personeli seçme           Doğru personel seçilmeli                                                    Geçti – en az yüklü personel seçildi
+ASN-002     AssignmentService.php               Eşit iş yükü                                    Tanımlı eşitlik bozma kuralı uygulanmalı                                    Geçti – eşitlikte en küçük kimlik seçildi
+ASN-003     AssignmentService.php               ktif personel yok                               Talep havuzda kalmalı                                                       Geçti – kimse seçilmedi, talep havuzda kaldı
+ASN-004     AssignmentService.php               İzinli personel                                 Atamaya dahil edilmemeli                                                    Geçti – izinli personel atlandı
+ASN-005     AssignmentService.php               Kapasitesi dolmuş personel                      Atanmamalı                                                                  Geçti – dolu personel atlandı; herkes doluysa havuz
+ASN-006     StaffHierarchyService.php           Kategori hiyerarşisi oluşturma                  Doğru sıra oluşmalı                                                         Geçti – önce seviye 1, dolunca seviye 2
+ASN-007     StaffHierarchyService.php           ngüsel hiyerarşi                                Engellenmeli                                                                Geçti – geçersiz seviye reddedildi; döngü kurulamaz
+ASN-008     StaffHierarchyController.php        Hiyerarşi düzenleme                             Yetkili yönetici düzenleyebilmeli                                           Geçti – yönetici düzenledi, diğerleri 403
+ASN-009     StaffSkillService.php               Personel yetkinliği ekleme                      Kaydedilmeli                                                                Geçti – personel kategori hiyerarşisine eklendi
+ASN-010     StaffSkillService.php               Yetkinliği olmayan personel                     İlgili kategoriye atanmamalı                                                Geçti – hiyerarşide olmayan personele atanmadı
+ASN-011     StaffCategoryService.php            Kategori yetkisi ekleme                         Yetki tanımlanmalı                                                          Geçti – kategori-seviye kaydedildi
+ASN-012     StaffCategoryService.php            Yetkisiz kategoriden görev alma                 Engellenmeli                                                                Geçti – hiyerarşi dışı personel havuzdan alamadı
+ASN-013     StaffCapacityService.php            Kapasite belirleme                              Kapasite kaydedilmeli                                                       Geçti – kapasite kaydedildi; 0, negatif, metin reddedildi
+ASN-014     StaffCapacityService.php            Kapasiteyi aşan atama                           Engellenmeli veya istisna uygulanmalı                                       Geçti – kapasite 3: 10 eşzamanlı denemede tam 3 atandı
+ASN-015     StaffWorkloadService.php            Aktif görev sayısı                              Doğru hesaplanmalı                                                          Geçti – personel başına aktif talep sayısı doğru
+ASN-016     StaffWorkloadService.php            Kapalı görevleri sayma                          Aktif iş yüküne dahil edilmemeli                                            Geçti – Çözüldü ve Kapalı talepler sayılmadı
+ASN-017     StaffAvailabilityService.php        Bugün izinli personel                           Atamadan çıkarılmalı                                                        Geçti – bugün izinli personel talep almadı
+ASN-018     StaffAvailabilityService.php        Yarın izinli personel                           Gereksinimdeki kurala göre çıkarılmalı                                      Geçti – yarın başlayan izin bugünkü atamayı engellemedi
+ASN-019     StaffAvailabilityService.php        İzin tarihi bitmiş personel                     Yeniden uygun olmalı                                                        Geçti – izni bitmiş personel talep aldı
+ASN-020     StaffActivityService.php            Aktif personel                                  Atama havuzunda bulunmalı                                                   Geçti – aktif personel atandı
+ASN-021     StaffActivityService.php            Pasif personel                                  Atama havuzunda bulunmamalı                                                 Geçti – pasif personel atlandı
+ASN-022     StaffInactivityJob.php              Uzun süre aktif olmayan personel                Otomatik pasifleştirilmeli                                                  Geçti – 30 gün giriş yapmayan personel pasif yapıldı
+ASN-023     StaffInactivityJob.php              Aktif işlem yapan personel                      Yanlışlıkla pasifleştirilmemeli                                             Geçti – 25 gün önce giriş yapan aktif kaldı (sınır 30)
+ASN-024     StaffDeactivationService.php        İşten ayrılan personel                          Pasifleştirilmeli                                                           Geçti – pasif yapıldı, yeni talep almadı
+ASN-025     StaffDeactivationService.php        Üzerinde açık görev bulunan personel            Görevler kaybolmamalı                                                       Geçti – açık talepler korundu, uyarı gösterildi
+ASN-026     ManualAssignmentService.php         Yönetici manuel atama                           Atama yapılmalı                                                             Geçti – yönetici atadı
+ASN-027     ManualAssignmentService.php         Yetkisiz manuel atama                           Engellenmeli                                                                Geçti – personel ve müşteri 403
+ASN-028     AssignmentOverrideService.php       Kapasite istisnası                              İstisna kaydedilmeli                                                        Geçti – dolu personele gerekçeyle atandı, gerekçe kaydedildi
+ASN-029     AssignmentOverrideService.php       İstisna yetkisi olmayan kullanıcı               İşlem engellenmeli                                                          Geçti – 403
+
+
+5. SLA ve eskalasyon testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+SLA-001     SlaCalculatorService.php            Mesai içinde talep açma                         SLA doğru hesaplanmalı                                                      Geçti – Pzt 10:00 + 2 sa → 12:00
+SLA-002     SlaCalculatorService.php            Mesai dışında talep açma                        Sonraki çalışma aralığı esas alınmalı                                       Geçti – Pzt 20:00 + 1 sa → Sal 10:00
+SLA-003     SlaCalculatorService.php            Hafta sonu talep açma                           Çalışma takvimi uygulanmalı                                                 Geçti – Cmt 10:00 + 1 sa → Pzt 10:00
+SLA-004     SlaCalculatorService.php            Resmi tatilde talep açma                        Tatil hesaba katılmamalı                                                    Geçti – 29 Eki (tatil) 11:00 + 1 sa → 30 Eki 10:00
+SLA-005     SlaCalculatorService.php            Birden fazla tatil                              Süreler doğru atlanmalı                                                     Geçti – 31 Ara 17:00 + 2 sa → 4 Oca 10:00 (tatil + hafta sonu)
+SLA-006     SlaCalculatorService.php            Mesai ortasında SLA bitişi                      Doğru bitiş hesaplanmalı                                                    Geçti – Pzt 11:00 + 2 sa → 14:00 (öğle arası atlandı)
+SLA-007     SlaCalculatorService.php            SLA bir sonraki güne taşınıyor                  Doğru gün ve saat bulunmalı                                                 Geçti – Pzt 17:00 + 2 sa → Sal 10:00
+SLA-008     SlaCalculatorService.php            Yıl değişimi                                    Takvim doğru ilerlemeli                                                     Geçti – 31.12.2026 17:00 + 2 sa → 04.01.2027 10:00
+SLA-009     SlaCalculatorService.php            Artık yıl                                       29 Şubat doğru işlenmeli                                                    Geçti – 28.02.2028 17:00 + 2 sa → 29.02.2028 10:00
+SLA-010     SlaCalculatorService.php            Saat dilimi farklılığı                          UTC / yerel saat tutarlı olmalı                                             Geçti – 07:00 UTC ve 10:00 TSİ aynı bitiş: 12:00 (hata düzeltildi)
+SLA-011     SlaCalculatorService.php            Bozuk JSON takvimi                              Varsayılan takvime geçilmeli                                                Geçti – bozuk takvimde 11:00 + 2 sa → 14:00 (varsayılan)
+SLA-012     SlaCalculatorService.php            5 yıllık tatil verisi                           Sonuç doğru ve 500 ms altında olmalı                                        Geçti – 5 yıl tatille 1000 hesap < 500 ms
+SLA-013     SlaStatusService.php                SLA %0                                          Başlangıç durumu doğru olmalı                                               Geçti – %0 → normal
+SLA-014     SlaStatusService.php                SLA %79                                         Normal durum                                                                Geçti – %79 → normal
+SLA-015     SlaStatusService.php                SLA %80                                         Sarı uyarı                                                                  Geçti – tam %80 → sarı
+SLA-016     SlaStatusService.php                SLA %99                                         Sarı uyarı                                                                  Geçti – %80-99 → sarı
+SLA-017     SlaStatusService.php                SLA %100                                        Kırmızı ihlal                                                               Geçti – bitiş anında → kırmızı
+SLA-018     SlaStatusService.php                SLA %110                                        İhlal durumu korunmalı                                                      Geçti – bitişten sonra kırmızı kaldı
+SLA-019     SlaService.php                      SLA başlatma                                    Başlangıç tarihi kaydedilmeli                                               Geçti – açılış anı kaydedildi
+SLA-020     SlaService.php                      SLA bitişi                                      Bitiş tarihi kaydedilmeli                                                   Geçti – bitiş kurala göre kaydedildi
+SLA-021     SlaConfigurationService.php         Kategoriye özel SLA                             Doğru kural uygulanmalı                                                     Geçti – kategori × öncelik kuralı yeni talebe uygulandı
+SLA-022     SlaConfigurationService.php         Olmayan kategori ayarı                          Tanımlı varsayılan davranış                                                 Geçti – kural yoksa önceliğin varsayılan süresi
+SLA-023     SlaMonitoringJob.php                Süresi dolmayan talep                           Eskalasyon yapılmamalı                                                      Geçti – bitişten önce izleme işlem yapmadı
+SLA-024     SlaMonitoringJob.php                Süresi dolan talep                              Eskalasyon kontrolü yapılmalı                                               Geçti – aşımda beklemeye alındı, müşteriye soruldu
+SLA-025     EscalationService.php               Otomatik eskalasyon                             Üst yetkiliye devredilmeli                                                  Geçti – yanıt yoksa 1 iş günü sonra üst seviye + ek SLA
+SLA-026     EscalationService.php               Aynı talebin tekrar eskalasyonu                 Tekrarlı kayıt oluşmamalı                                                   Geçti – aynı aşım 1 kez işlendi
+SLA-027     ManualEscalationService.php         Manuel eskalasyon                               Yetkili yönetici yapabilmeli                                                Geçti – gerekçeli manuel eskalasyon yapıldı
+SLA-028     ManualEscalationService.php         Yetkisiz manuel eskalasyon                      Engellenmeli                                                                Geçti – müşteri 403
+SLA-029     EscalationAssignmentService.php     Üst personele devir                             Doğru personel atanmalı                                                     Geçti – seviye 2 personele devredildi
+SLA-030     AdditionalSlaService.php            Ek SLA süresi                                   Belirlenen süre eklenmeli                                                   Geçti – ek SLA = ilk SLA × %33: Pzt 10:00 → 16:17
+SLA-031     AdditionalSlaService.php            Birden fazla ek süre                            Birikim doğru hesaplanmalı                                                  Geçti – 2 itiraz → 2 ayrı ek SLA kaydı
+SLA-032     SlaHistoryService.php               İlk SLA kaydı                                   Geçmiş saklanmalı                                                           Geçti – ilk bitiş ayrı saklandı (11 Kas 10:00)
+SLA-033     SlaHistoryService.php               Ek SLA kaydı                                    Önceki kayıt korunmalı                                                      Geçti – ek SLA geçmişte, ilk bitiş korundu
+SLA-034     EscalationNotificationService.php   Bekleyen eskalasyon                             Yönetici bildirimi oluşmalı                                                 Geçti – uygun personel yoksa yöneticiye bildirim
+SLA-035     TicketReplyPermissionService.php    Normal talebe yanıt                             İzin verilmeli                                                              Geçti – yanıt yazılabildi
+SLA-036     TicketReplyPermissionService.php    SLA'sı dolan talebe yanıt                       Tanımlı kurala göre engellenmeli                                            Geçti – personel engellendi, müşteri ve yönetici yazabildi
+SLA-037     cketReplyPermissionService.php      Çözüldü talebe yanıt                            Yetki ve durum kontrol edilmeli                                             Geçti – personel yazamadı, müşteri yazabildi
+
+
+6. Çözüm, müşteri onayı ve kapanış testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+RES-001     TicketResolutionService.php         Talebi çözüldü yapma                            Durum güncellenmeli                                                         Geçti – durum Çözüldü, çözüm zamanı kaydedildi
+RES-002     TicketResolutionService.php         Yetkisiz çözüm işlemi                           Engellenmeli                                                                Geçti – müşteri ve başka personel reddedildi
+RES-003     CustomerResolutionService.php       Müşterinin çözümü onaylaması                    Onay kaydedilmeli                                                           Geçti – talep Kapalı
+RES-004     CustomerResolutionService.php       Müşterinin çözümü reddetmesi                    Ret kaydedilmeli                                                            Geçti – İnceleniyor'a döndü, deneme sayısı +1
+RES-005     CustomerResolutionService.php       Başka müşterinin onayı                          Engellenmeli                                                                Geçti – 403
+RES-006     ResolutionFeedbackController.php    İşe yaradı seçeneği                             Olumlu geri bildirim                                                        Geçti – "İşe yaradı" → Kapalı
+RES-007     ResolutionFeedbackController.php    İşe yaramadı seçeneği                           Olumsuz geri bildirim                                                       Geçti – "İşe yaramadı" → ek SLA, bitiş 16:17
+RES-008     ResolutionFeedbackController.php    Aynı geri bildirimi tekrar gönderme             Çift işlem engellenmeli                                                     Geçti – ikinci onay işlem yapmadı (1 kapanış kaydı)
+RES-009     SameStaffContinuationService.php    Aynı personelle devam                           Atama korunmalı                                                             Geçti – aynı personelde kaldı + ek SLA
+RES-010     SameStaffContinuationService.php    Pasif personelle devam                          Engellenmeli                                                                Geçti – uygun olmayan personel yerine üst seviyeye gitti
+RES-011     ResolutionEscalationService.php     Başka personel isteme                           Eskalasyon başlatılmalı                                                     Geçti – seviye 2'ye ek SLA ile aktarıldı
+RES-012     ResolutionEscalationService.php     Üst personel bulunamaması                       Kontrollü hata                                                              Geçti – yönetici müdahalesi için havuzda, yöneticiye bildirim
+RES-013     CustomerResponseTimeoutJob.php      Müşteri yanıt süresinin dolması                 Zaman aşımı işlenmeli                                                       Geçti – 1 iş günü yanıtsızlıkta üst seviyeye aktarıldı
+RES-014     CustomerResponseTimeoutJob.php      Müşteri zamanında yanıt vermiş                  Otomatik işlem yapılmamalı                                                  Geçti – müşteri karar verdi, otomatik aktarım olmadı
+RES-015     TicketAutoCloseJob.php              3 iş günü yanıtsızlık                           Talep kapanmalı                                                             Geçti – 3 iş günü sonunda "Otomatik tamamlandı"
+RES-016     TicketAutoCloseJob.php              2 iş günü geçmiş                                Kapanmamalı                                                                 Geçti – süre dolmadan kapanmadı
+RES-017     TicketAutoCloseJob.php              3 gün dolmadan müşteri itirazı                  Kapanış durmalı                                                             Geçti – itirazdan sonra kapanmadı
+RES-018     TicketAutoCloseJob.php              Job iki kez çalıştırma                          Çift kapanış olmamalı                                                       Geçti – 2 çalıştırmada 1 kapanış kaydı
+RES-019     AutoCloseConfigurationService.php   Otomatik kapanış süresini değiştirme            Yeni süre uygulanmalı                                                       Geçti – süre 5 iş günü yapıldı ve uygulandı
+RES-020     AutoCloseConfigurationService.php   Geçersiz kapanış süresi                         Reddedilmeli                                                                Geçti – aralık dışı değer reddedildi (1-30 iş günü)
+RES-021     UnresolvableTicketService.php       Çözülemez kapatma                               Yetkili işlem yapabilmeli                                                   Geçti – yönetici gerekçeyle "Çözülemedi" kapattı
+RES-022     UnresolvableTicketService.php       Yetkisiz çözülemez kapatma                      Engellenmeli                                                                Geçti – personel ve müşteri 403
+RES-023     UnresolvableReasonValidator.php     Gerekçe boş                                     Reddedilmeli                                                                Geçti – boş gerekçe reddedildi
+RES-024     UnresolvableReasonValidator.php     Çok kısa gerekçe                                Kurala göre reddedilmeli                                                    Geçti – "abc" (3 karakter) reddedildi, en az 5
+RES-025     TicketClosureService.php            Kapanış türü kaydetme                           Doğru tür saklanmalı                                                        Geçti – müşteri onayı / otomatik / çözülemedi ayrı saklandı
+
+
+7. Dosya ve ek yönetimi testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+ATT-001     AttachmentService.php               JPG yükleme                                     Kabul edilmeli                                                              Geçti – JPG kabul edildi
+ATT-002     AttachmentService.php               PNG yükleme                                     Kabul edilmeli                                                              Geçti – PNG kabul edildi
+ATT-003     AttachmentService.php               MP4 yükleme                                     Kabul edilmeli                                                              Geçti – MP4 kabul edildi
+ATT-004     AttachmentService.php               WebM yükleme                                    Kabul edilmeli                                                              Geçti – WebM kabul edildi
+ATT-005     AttachmentService.php               EXE yükleme                                     Reddedilmeli                                                                Geçti – EXE reddedildi
+ATT-006     AttachmentService.php               PHP dosyası yükleme                             Reddedilmeli                                                                Geçti – JPG kılığında PHP reddedildi
+ATT-007     AttachmentService.php               Boyut sınırını aşma                             Reddedilmeli                                                                Geçti – sınırı aşan görsel ve video reddedildi
+ATT-008     AttachmentService.php               Dosya sayısı sınırını aşma                      Reddedilmeli                                                                Geçti – sınırdan fazla dosya reddedildi
+ATT-009     AttachmentService.php               Dosya adında özel karakter                      Güvenli isim üretilmeli                                                     Geçti – rastgele ad + doğru uzantı verildi
+ATT-010     AttachmentService.php               Aynı isimli iki dosya                           Üzerine yazılmamalı                                                         Geçti – her dosyaya ayrı rastgele ad
+ATT-011     AttachmentService.php               Görsel boyutlandırma                            Maksimum 1920x1080                                                          Geçti – 2400×1600 → 1620×1080
+ATT-012     AttachmentController.php            Yetkili dosya indirme                           İndirme başarılı                                                            Geçti – 200, güvenli başlıklar (nosniff)
+ATT-013     AttachmentController.php            Başka müşterinin dosyasını indirme              403 / 404                                                                   Geçti – 403
+ATT-014     FileExtensionValidator.php          Büyük harf uzantı                               Tanımlı kurala göre kabul                                                   Geçti – FOTO.JPG kabul, .jpg olarak saklandı
+ATT-015     FileExtensionValidator.php          Çift uzantı .jpg.php                            Reddedilmeli                                                                Geçti – foto.jpg.php → .jpg saklandı; PHP içerik reddedildi
+ATT-016     MimeTypeValidator.php               Gerçek MIME kontrolü                            İçerikle uyumlu olmalı                                                      Geçti – tür içerikten belirlendi (image/jpeg)
+ATT-017     MimeTypeValidator.php               MIME sahteciliği                                Reddedilmeli                                                                Geçti – sahte PNG reddedildi
+ATT-018     FileContentValidator.php            Bozuk görsel                                    Reddedilmeli                                                                Geçti – bozuk PNG reddedildi
+ATT-019     FileContentValidator.php            Sahte MP4 dosyası                               Reddedilmeli                                                                Geçti – sahte MP4 reddedildi
+ATT-020     UploadLimitService.php              Yönetici limit değişikliği                      Yeni limit uygulanmalı                                                      Geçti – yeni limit formda ve doğrulamada uygulandı
+ATT-021     AttachmentPermissionService.php     Dosya yetkisi                                   Yetki doğru kontrol edilmeli                                                Geçti – sahip 200, başka müşteri 403
+ATT-022     AttachmentPermissionService.php     URL değiştirerek indirme                        Engellenmeli                                                                Geçti – başkasının eki 403, olmayan ek 404
+
+
+8. Bildirim sistemi testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+NOT-001     NotificationService.php             Bildirim oluşturma                              Bildirim kaydedilmeli                                                       Geçti – bildirim oluştu, zil sayacı arttı
+NOT-002     NotificationService.php             Olmayan kullanıcıya bildirim                    Kontrollü hata                                                              Geçti – hata vermeden yok sayıldı
+NOT-003     NotificationController.php          Bildirimleri listeleme                          Kullanıcı bildirimleri dönmeli                                              Geçti – kendi bildirimleri, sayfa başına 50
+NOT-004     NotificationController.php          Başka kullanıcının bildirimi                    Erişim engellenmeli                                                         Geçti – başkasının bildirimi açılamadı
+NOT-005     NotificationReadService.php         Bildirimi okundu yapma                          Durum güncellenmeli                                                         Geçti – açınca okundu oldu; "tümünü okundu yap" çalıştı
+NOT-006     otificationReadService.php          Bildirimi okunmadı yapma                        Durum güncellenmeli                                                         Geçti – okunmadı yapıldı
+NOT-007     NotificationReadService.php         Aynı bildirimi iki kez okuma                    Veri tutarlı kalmalı                                                        Geçti – iki kez okumada veri tutarlı kaldı
+NOT-008     AssignmentNotificationListener.php  Yeni görev atama                                Personele bildirim                                                          Geçti – personele atama bildirimi gitti
+NOT-009     EscalationNotificationListener.php  Eskalasyon                                      İlgili personele bildirim                                                   Geçti – devralan personele bildirim gitti
+NOT-010     SlaNotificationListener.php         SLA uyarısı                                     Uyarı bildirimi                                                             Geçti – %80'de personele uyarı gitti
+NOT-011     ResolutionNotificationListener.php  Çözüm onayı                                     Müşteriye bildirim                                                          Geçti – çözümde müşteriye bildirim gitti
+NOT-012     AdminNotificationService.php        Bekleyen işlem                                  Yöneticiye bildirim                                                         Geçti – yöneticiye müdahale bildirimi gitti
+NOT-013     NotificationService.php             Aynı olayın tekrar oluşması                     Gereksiz çift bildirim oluşmamalı                                           Geçti – %80 uyarısı 1 kez gönderildi
+NOT-014     NotificationController.php          AJAX bildirim sorgusu                           Sayfa yenilenmeden veri dönmeli                                             Geçti – sayaç 60 sn'de bir, oturumu uzatmadan
+
+
+9. Yönetici paneli ve sistem ayarları testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+ADM-001     AdminController.php                 Yönetici talep listesi                          Tüm yetkili kayıtlar                                                        Geçti – bütün talepler, süzgeçler çalıştı
+ADM-002     AdminController.php                 Yönetici özet ekranı                            Sayısal değerler doğru                                                      Geçti – özet sayılar doğru
+ADM-003     SystemSettingsService.php           Sistem ayarı oluşturma                          Kaydedilmeli                                                                Geçti – ayar kaydedildi
+ADM-004     SystemSettingsService.php           Sistem ayarı güncelleme                         Güncellenmeli                                                               Geçti – ayar güncellendi
+ADM-005     SystemSettingsService.php           Geçersiz ayar                                   Reddedilmeli                                                                Geçti – geçersiz değerde hiçbir şey yazılmadı
+ADM-006     SiteBrandingService.php             Site adı değiştirme                             Yeni ad gösterilmeli                                                        Geçti – yeni ad üst menüde göründü
+ADM-007     SiteBrandingService.php             Logo yükleme                                    Logo doğru görüntülenmeli                                                   Geçti – yeni logo eskisinin yerine geçti
+ADM-008     HomepageContentService.php          Ana sayfa metni değiştirme                      Yeni metin görünmeli                                                        Geçti – yeni metin ana sayfada göründü
+ADM-009     HomepageContentService.php          XSS içeren metin                                Zararsız gösterilmeli                                                       Geçti – <script> ve onerror zararsız gösterildi
+ADM-010     PriorityController.php              Öncelik oluşturma                               Kaydedilmeli                                                                Geçti – öncelik eklendi, formda göründü
+ADM-011     PriorityController.php              Öncelik silme                                   Bağımlılık kontrolü yapılmalı                                               Geçti – silinmez, pasif yapılır; son aktif öncelik korundu
+ADM-012     CategoryController.php              Kategori oluşturma                              Kaydedilmeli                                                                Geçti – kategori eklendi
+ADM-013     CategoryController.php              Kategori güncelleme                             Güncellenmeli                                                               Geçti – ad güncellendi, alt kategori eklendi
+ADM-014     CategoryController.php              Kullanılan kategoriyi silme                     Veri bütünlüğü korunmalı                                                    Geçti – silinmez, pasif yapılır; eski talepler korundu
+ADM-015     SlaConfigurationController.php      SLA kuralı ekleme                               Kural kaydedilmeli                                                          Geçti – kural kaydedildi
+ADM-016     SlaConfigurationController.php      LA kuralı düzenleme                             Yeni kural uygulanmalı                                                      Geçti – yeni süre yeni talebe uygulandı
+ADM-017     StaffController.php   Personel      ekleme                                          Personel oluşturulmalı                                                      Geçti – P numaralı personel oluştu
+ADM-018     StaffController.php   Personel      pasifleştirme                                   Durum değişmeli                                                             Geçti – personel pasif yapıldı
+ADM-019     UserController.php                  Kullanıcı düzenleme                             Bilgiler güncellenmeli                                                      Geçti – ad soyad güncellendi
+ADM-020     UserController.php                  Kullanıcı rolü değiştirme                       Yetkili işlem yapabilmeli                                                   Uygulanmadı – rol numara önekine (M/P/Y) bağlı
+ADM-021  AutoCloseConfigurationController.php   Otomatik kapanış süresi                         Ayar kaydedilmeli                                                           Geçti – bekleme 2 gün, ek SLA %50, kapanış 5 gün kaydedildi
+ADM-022     UploadConfigurationController.php   Dosya limiti değiştirme                         Yeni limit uygulanmalı                                                      Geçti – limit değişti, form ve doğrulama izledi
+ADM-023     SecurityQuestionController.php      Güvenlik sorusu yönetimi                        Soru değiştirilebilmeli                                                     Geçti – soru listesi değişti, kayıt formunda göründü
+ADM-024     SystemConfigurationValidator.php    Geçerli yapılandırma                            Kabul edilmeli                                                              Geçti – geçerli ayar kabul edildi
+ADM-025     SystemConfigurationValidator.php    Eksik yapılandırma                              Hata üretilmeli                                                             Geçti – bilinmeyen anahtar ve çalışma günsüz takvim reddedildi
+ADM-026     SystemConfigurationValidator.php    Bozuk JSON                                      Kontrollü varsayılan davranış                                               Geçti – bozuk takvimde varsayılan mesai, bozuk veride 500 sayfası
+
+
+10. Raporlama ve canlı güncelleme testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+RPT-001     ReportService.php                   Talep durumu dağılımı   Sayılar doğru                                                                                       Geçti – durum sayıları doğru
+RPT-002     ReportService.php                   Öncelik dağılımı   Sayılar doğru                                                                                            Geçti – öncelik sayıları doğru
+RPT-003     ReportService.php                   SLA uyarıları   Sayılar doğru                                                                                               Geçti – sarı listede doğru talep
+RPT-004     ReportService.php                   SLA ihlalleri   Sayılar doğru                                                                                               Geçti – kırmızı listede doğru talep
+RPT-005     ReportService.php                   Personel iş yükü   Sayılar doğru                                                                                            Geçti – personel başına talep ve çözülen sayısı doğru
+RPT-006     ReportService.php                   Ortalama çözüm süresi   Doğru hesaplanmalı                                                                                  Geçti – ortalama doğru; çözülmüş talep yoksa boş
+RPT-007     ReportService.php                   SLA uyum oranı   Doğru hesaplanmalı                                                                                         Geçti – uyum ilk bitişe göre (ek SLA sayılmaz)
+RPT-008     TicketReportService.php             Ayrıntılı talep raporu   Kayıtlar doğru                                                                                     Geçti – süzülmüş talepler, sayfa başına 50
+RPT-009     StaffPerformanceReportService.php   Personel performansı   Puan ve süre doğru                                                                                   Geçti – puan 100/70/40, devralana ×1,2 (ör. 120)
+RPT-010     SlaReportService.php                SLA raporu   SLA geçmişi doğru                                                                                              Geçti – SLA uyumu ilk bitişe göre hesaplandı
+RPT-011     EscalationReportService.php         Eskalasyon raporu   Devir kayıtları doğru                                                                                   Geçti – neden, önceki ve yeni personel listelendi
+RPT-012     ReportFilterService.php             Tarih filtresi   Doğru kayıtlar                                                                                             Geçti – 15-30 Kas süzgecinde yalnız 20 Kas talebi
+RPT-013     ReportFilterService.php             Personel filtresi   Doğru kayıtlar                                                                                          Geçti – personel süzgeci doğru
+RPT-014     ReportFilterService.php             Kategori filtresi   Doğru kayıtlar                                                                                          Geçti – kategori süzgeci doğru
+RPT-015     ReportFilterService.php             Birden fazla filtre   Doğru kesişim                                                                                         Geçti – tarih + kategori kesişimi: 0 kayıt mesajı
+RPT-016     CsvExportService.php                CSV dışa aktarma   Dosya oluşturulmalı                                                                                      Geçti – CSV indi: başlık + süzülen satırlar
+RPT-017     CsvExportService.php                Türkçe karakterler   Karakterler korunmalı                                                                                  Geçti – UTF-8 BOM, "Yazıcı arızası" bozulmadı
+RPT-018     CsvSecuritySanitizer.php            =CMD(...) hücresi   Formül etkisizleştirilmeli                                                                              Geçti – "=" ile başlayan hücrenin başına ' eklendi
+RPT-019     CsvSecuritySanitizer.php            +, -, @ ile başlayan veri   Güvenli hale getirilmeli                                                                        Geçti – +, -, @ ile başlayan hücreler korundu
+RPT-020     ReportStreamController.php          Canlı rapor bağlantısı   Veri aktarılmalı                                                                                   Uygulanmadı – SSE yerine 5-60 sn yoklama (FR-83)
+RPT-021     ReportStreamController.php          Yetkisiz SSE bağlantısı   Engellenmeli                                                                                      Geçti – oturumsuz canlı veri isteği 401
+RPT-022     SseConnectionService.php            Bağlantı açma   Bağlantı kurulmalı                                                                                          Uygulanmadı – SSE yerine yoklama (FR-83)
+RPT-023     SseConnectionService.php            Bağlantı kapatma   Kaynak serbest bırakılmalı                                                                               Uygulanmadı – SSE yerine yoklama (FR-83)
+RPT-024     SseConnectionService.php            Çok sayıda bağlantı   Kaynak yönetimi korunmalı                                                                             Uygulanmadı – SSE yerine yoklama (FR-83)
+
+
+11. Güvenlik, kayıt ve altyapı testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+SEC-001     AuthorizationService.php            Yönetici erişimi                                İzin verilmeli                                                              Geçti – yönetici sayfaları 200
+SEC-002     AuthorizationService.php            Personel yönetici işlemi                        Engellenmeli                                                                Geçti – personel 403
+SEC-003     AuthorizationService.php            Müşteri personel işlemi                         Engellenmeli                                                                Geçti – müşteri 403
+SEC-004     Csrf.php                            Geçerli CSRF token                              Kabul edilmeli                                                              Geçti – geçerli anahtar kabul edildi
+SEC-005     Csrf.php                            Token olmadan POST                              403                                                                         Geçti – 403
+SEC-006     Csrf.php                            Geçersiz token                                  403                                                                         Geçti – 403 (50 ms altında)
+SEC-007     Csrf.php                            Süresi geçmiş token                             Reddedilmeli                                                                Geçti – oturum yenilenince eski anahtar reddedildi
+SEC-008     HtmlSanitizer.php                   HTML script girdisi                             Zararsız hale getirilmeli                                                   Geçti – <script> zararsız gösterildi
+SEC-009     HtmlSanitizer.php                   JavaScript event attribute                      Temizlenmeli                                                                Geçti – onerror ve onmouseover zararsız gösterildi
+SEC-010     Database.php                        SQL Injection denemesi                          Engellenmeli                                                                Aşama 3 – SQL yok, veri JSON dosyalarında
+SEC-011     Database.php                        Parametreli sorgu                               Doğru çalışmalı                                                             Aşama 3 – SQL yok, veri JSON dosyalarında
+SEC-012     SessionSecurity.php                 30 dakika hareketsizlik                         Oturum kapatılmalı                                                          Geçti – 30 dk hareketsizlikte oturum kapandı
+SEC-013     SessionSecurity.php                 Oturum ID değiştirme                            Güvenli yenilenmeli                                                         Geçti – girişte oturum kimliği yenilendi
+SEC-014     AuditLogService.php                 Kritik işlem kaydı                              Log oluşturulmalı                                                           Geçti – kişi, zaman, eski ve yeni değer kaydedildi
+SEC-015     AuditLogService.php                 Log kaydı değişikliği                           Yetkisiz değişiklik engellenmeli                                            Geçti – kayıtlarda güncelleme ve silme yok
+SEC-016     AdminAuditService.php               Yönetici ayar değişikliği                       Eski/yeni değer kaydedilmeli                                                Geçti – eski ve yeni değer kaydedildi
+SEC-017     DatabaseConnection.php              Geçerli DB bağlantısı                           Bağlantı kurulmalı                                                          Aşama 3 – MySQL bağlantısı yok
+SEC-018     DatabaseConnection.php              Hatalı DB bilgileri                             Kontrollü hata                                                              Aşama 3 – MySQL bağlantısı yok
+SEC-019     MigrationRunner.php                 Migration çalıştırma                            Şema güncellenmeli                                                          Aşama 3 – migration yok
+SEC-020     MigrationRunner.php                 Migration ikinci kez çalıştırma                 Tekrarlı değişiklik olmamalı                                                Aşama 3 – migration yok
+SEC-021     JsonStore.php                       JSON okuma                                      Veri doğru okunmalı                                                         Geçti – okundu; boş ya da olmayan dosya boş liste
+SEC-022     JsonStore.php                       JSON yazma                                      Veri doğru yazılmalı                                                        Geçti – artan kimlikle yazıldı
+SEC-023     JsonStore.php                       JSON güncelleme                                 Veri doğru güncellenmeli                                                    Geçti – yalnız verilen alanlar güncellendi
+SEC-024     JsonStore.php                       Bozuk JSON                                      Kontrollü hata                                                              Geçti – hata verdi, dosyanın üzerine yazılmadı
+SEC-025     JsonStore.php                       Eş zamanlı JSON yazma                           Veri kaybı olmamalı                                                         Geçti – 10 eşzamanlı süreçte veri kaybı 0
+SEC-026     JsonMigrationService.php            JSON'dan MySQL'e aktarım                        Kayıtlar korunmalı                                                          Aşama 3 – MySQL aktarımı yok
+SEC-027     JsonMigrationService.php            Aynı veriyi tekrar aktarma                      Çift kayıt oluşmamalı                                                       Aşama 3 – MySQL aktarımı yok
+SEC-028     BackupService.php                   Yedek oluşturma                                 Yedek oluşmalı                                                              Geçti – zip oluştu, yalnız yönetici indirebildi
+SEC-029     BackupService.php                   Yedek dosyası bütünlüğü                         Veri doğrulanmalı                                                           Geçti – bozuk, yöneticisiz ve 50 MB üstü yedek reddedildi
+SEC-030     RestoreService.php                  Yedekten geri yükleme                           Veri geri gelmeli                                                           Geçti – veri geri geldi, öncesinde otomatik yedek alındı
+SEC-031     RestoreService.php                  Bozuk yedek yükleme                             İşlem güvenli biçimde durmalı                                               Geçti – "../kotu.php" ve bozuk JSON reddedildi, veri değişmedi
+SEC-032     Scheduler.php                       Zamanlanmış görev çalıştırma                    Görev tetiklenmeli                                                          Geçti – izleme her istekte en çok dakikada 1 kez çalıştı
+SEC-033     JobLockService.php                  Aynı job iki kez çalıştırma                     Çakışma önlenmeli                                                           Geçti – aynı dakikada 2. çalışma engellendi
+SEC-034     JobLockService.php                  Job yarıda kalma                                Kilit kontrollü serbest bırakılmalı                                         Geçti – kilit 60 sn sonra serbest kaldı
+SEC-035     ExceptionHandler.php                Beklenmeyen hata                                Kontrollü hata yanıtı                                                       Geçti – kontrollü 500 sayfası gösterildi
+SEC-036     ExceptionHandler.php                Üretim ortamında hata                           Hassas bilgiler gizlenmeli                                                  Geçti – girdi ve hata ayrıntısı sızmadı
+
+
+12. Performans, yük ve arayüz testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+PERF-001    SLA hesaplama                       5 yıllık tatil verisi                           ≤ 500 ms                                                                    Geçti – 1000 hesap < 500 ms
+PERF-002    Kanban yükleme                      100 aktif talep                                 < 1 saniye                                                                  Geçti – 100 aktif talep < 1 sn
+PERF-003    Kanban AJAX                         Sürükle bırak                                   < 200 ms                                                                    Geçti – < 200 ms
+PERF-004    Dosya erişimi                       Yetkili dosya kontrolü                          < 1 saniye                                                                  Geçti – < 1 sn
+PERF-005    Eş zamanlı görev alma               İki personel  İkinci işlem                      ≤ 100 ms içinde reddedilmeli                                                Geçti – ikinci istek < 100 ms'de reddedildi
+PERF-006    CSRF kontrolü                       Geçersiz token                                  ≤ 50 ms                                                                     Geçti – 403, < 50 ms
+PERF-007    Bozuk JSON                          Varsayılan takvime geçiş                        ≤ 100 ms                                                                    Geçti – varsayılana geçiş < 100 ms
+PERF-008    Görsel boyutlandırma                Bir dosya                                       ≤ 2 saniye                                                                  Geçti – 2400×1600 görsel < 2 sn
+PERF-009    Video yükleme sonrası işleme        50 MB video                                     ≤ 1600 ms                                                                   Geçti – 50 MB video < 1600 ms
+PERF-010    Oturum zaman aşımı                  30 dakika hareketsizlik                         Oturum sonlandırılmalı                                                      Geçti – 30. dakikada oturum kapandı
+PERF-011    Responsive tasarım                  375–1920 px                                     Yatay kaydırma olmamalı                                                     Elle – 375/768/1920 px, 20 ekranda taşma yok
+PERF-012    Raporlama                           10.000 talep                                    Performans ölçülmeli                                                        Geçti – 10.000 talepte rapor < 5 sn
+PERF-013    Eş zamanlı kullanıcı                100 kullanıcı                                   Hata oranı ölçülmeli                                                        Geçti – k6: 35.464 istek, hata %0, p95 110 ms
+PERF-014    Eş zamanlı kullanıcı                500 kullanıcı                                   Sistem davranışı ölçülmeli                                                  Geçti – k6: 36.032 istek, hata %0, p95 2,63 sn
+PERF-015    Eş zamanlı kullanıcı                1.000 kullanıcı                                 Darboğazlar belirlenmeli                                                    Geçti – k6: 35.968 istek, hata %0, p95 5,62 sn

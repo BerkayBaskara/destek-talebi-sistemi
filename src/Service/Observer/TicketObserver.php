@@ -9,11 +9,7 @@ use App\Model\Ticket;
 /**
  * OBSERVER DESENİ: TicketService bir olay olduğunda (talep açıldı, atandı, durum değişti, yanıt yazıldı)
  * kayıtlı gözlemcilere haber verir. Gözlemciler birbirinden ve TicketService'ten bağımsızdır.
-<<<<<<< HEAD
  * Gözlemciler: TicketLogObserver (durum geçmişi), TicketActivityObserver (işlem geçmişi), NotificationObserver (bildirimler), EscalationObserver (eskalasyon).
-=======
- * Aşama 2: TicketLogObserver (durum geçmişi). Aşama 3: EscalationObserver, SlaExtensionObserver.
->>>>>>> origin/main
  */
 interface TicketObserver
 {

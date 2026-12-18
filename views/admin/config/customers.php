@@ -27,13 +27,13 @@
                         <td data-label="Durum"><span class="badge <?= $customer->active ? 'status-resolved' : 'status-cancelled' ?>"><?= $customer->active ? 'Aktif' : 'Pasif' ?></span></td>
                         <td data-label="İşlem">
                             <form method="post" action="/yonetici/musteriler/<?= e($customer->id) ?>/durum"
-                                  class="inline-form" style="display:inline"
+                                  class="inline-form"
                                   data-confirm="<?= e($customer->customerNo) ?> numaralı müşteri <?= $customer->active ? 'pasif' : 'aktif' ?> yapılsın mı?">
                                 <?= $csrfField() ?>
                                 <input type="hidden" name="active" value="<?= $customer->active ? '0' : '1' ?>">
                                 <button type="submit" class="btn btn-light"><?= $customer->active ? 'Askıya Al' : 'Aktif yap' ?></button>
                             </form>
-                            <form method="post" action="/yonetici/musteriler/<?= e($customer->id) ?>/sil" class="inline-form" style="display:inline" data-confirm="Bu müşteri hesabını silmek istediğinizden emin misiniz?">
+                            <form method="post" action="/yonetici/musteriler/<?= e($customer->id) ?>/sil" class="inline-form" data-confirm="Bu müşteri hesabını silmek istediğinizden emin misiniz?">
                                 <?= $csrfField() ?>
                                 <button type="submit" class="btn btn-light">Sil</button>
                             </form>

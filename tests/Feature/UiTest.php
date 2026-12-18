@@ -50,11 +50,7 @@ final class UiTest extends FeatureTestCase
         );
         self::assertSame(
             ['Açık', 'İşlemde', 'İşlemde', 'Çözüldü', 'Kapalı', 'Kapalı'],
-<<<<<<< HEAD
             array_map(static fn (TicketStatus $s): string => $s->shortLabel(), TicketStatus::cases()),
-=======
-            array_map(static fn (TicketStatus $s): string => $s->hocaLabel(), TicketStatus::cases()),
->>>>>>> origin/main
         );
 
         $this->openTicket();

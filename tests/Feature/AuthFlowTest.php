@@ -49,6 +49,17 @@ final class AuthFlowTest extends FeatureTestCase
         self::assertStringNotContainsString('gizliSifre1!', $response->body);
     }
 
+    /** OWASP ZAP bulgusu (Aşama 3): 190 karakterden uzun müşteri numarası deneme kaydına sığmadığı için 500 veriyordu. */
+    public function test_very_long_or_format_string_customer_number_is_a_normal_failed_login(): void
+    {
+        foreach ([str_repeat('A', 2100), str_repeat('%1!s%2!n', 40)] as $value) {
+            $response = $this->post('/giris', ['customer_no' => $value, 'password' => 'yanlisSifre']);
+
+            self::assertSame(422, $response->status);
+            self::assertStringContainsString('Müşteri numarası veya şifre hatalı.', $response->body);
+        }
+    }
+
     public function test_wrong_password_shows_error_and_keeps_number(): void
     {
         $number = $this->registerCustomer();

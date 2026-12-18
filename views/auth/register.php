@@ -60,20 +60,7 @@ $fieldError = static fn (string $f): string => isset($errors[$f]) ? '<div class=
             <input type="text" id="secret_answer" name="secret_answer" value="<?= e($old['secret_answer'] ?? '') ?>" required>
             <?= $fieldError('secret_answer') ?>
         </div>
-        <script>
-        (function () {
-            var type = document.getElementById('question_type');
-            var defRow = document.getElementById('default-question-row');
-            var cusRow = document.getElementById('custom-question-row');
-            function update() {
-                var v = type.value;
-                defRow.hidden = v !== 'default';
-                cusRow.hidden = v !== 'custom';
-            }
-            type.addEventListener('change', update);
-            update();
-        })();
-        </script>
+        <script src="/assets/kayit.js"></script>
         <button type="submit" class="btn">Kayıt ol</button>
     </form>
     <p class="muted">Zaten hesabınız var mı? <a href="/giris">Giriş yapın</a></p>

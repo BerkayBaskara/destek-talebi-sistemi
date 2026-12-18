@@ -4,11 +4,8 @@ Bu tablo PHPUnit'in JUnit çıktısından üretilmiştir; her satır terminalde 
 
 ## Çalıştırma kanıtı
 
-<<<<<<< HEAD
 Bu bölüm Aşama 2 (JSON deposu) çalıştırmasının kaydıdır. Aşama 3 (MySQL/MariaDB) çalıştırmasının sonucu `docs/test-raporu.md` dosyasındaki Aşama 3 bölümündedir.
 
-=======
->>>>>>> origin/main
 | Alan | Değer |
 |---|---|
 | Tarih | 24.11.2026 |
@@ -18,11 +15,7 @@ Bu bölüm Aşama 2 (JSON deposu) çalıştırmasının kaydıdır. Aşama 3 (My
 | Sonuç | 449 test, 2718 doğrulama, 449 PASS, 0 FAIL, toplam 173.0 sn |
 | Statik analiz | `php vendor/bin/phpstan analyse` (seviye 6): No errors |
 
-<<<<<<< HEAD
 Yeniden üretmek için aynı komut çalıştırılır; testler her seferinde boş veriyle ve sabit saatle başlar (Aşama 3'te `destek_talebi_test` veritabanındaki tablolar her testten önce boşaltılır).
-=======
-Yeniden üretmek için aynı komut çalıştırılır; testler her seferinde geçici bir klasörde boş veriyle ve sabit saatle başlar.
->>>>>>> origin/main
 
 ## Sonuçlar
 
@@ -33,7 +26,6 @@ Yeniden üretmek için aynı komut çalıştırılır; testler her seferinde ge�
 | T-003 | CsrfTest | `test_token_is_stable_within_session_and_validates` | SEC-004: Kabul edilmeli | 3 doğrulama sağlandı (1 ms) | PASS | — |
 | T-004 | CsrfTest | `test_rejects_null_and_wrong_token` | SEC-006: 403 | 3 doğrulama sağlandı (0 ms) | PASS | — |
 | T-005 | CsrfTest | `test_new_session_gets_different_token` | SEC-007: Reddedilmeli | 1 doğrulama sağlandı (1 ms) | PASS | — |
-<<<<<<< HEAD
 | T-006 | JsonStoreTest (Aşama 2) | `test_insert_assigns_incrementing_ids` | SEC-022: Veri doğru yazılmalı | 6 doğrulama sağlandı (27 ms) | PASS | — |
 | T-007 | JsonStoreTest (Aşama 2) | `test_update_merges_fields` | SEC-023: Veri doğru güncellenmeli | 1 doğrulama sağlandı (11 ms) | PASS | — |
 | T-008 | JsonStoreTest (Aşama 2) | `test_delete_removes_row_and_ids_are_not_reused` | Silinen satır kalkar, kimliği yeniden verilmez | 2 doğrulama sağlandı (30 ms) | PASS | — |
@@ -42,16 +34,6 @@ Yeniden üretmek için aynı komut çalıştırılır; testler her seferinde ge�
 | T-011 | JsonStoreTest (Aşama 2) | `test_corrupt_file_throws_and_is_not_overwritten` | SEC-024: Kontrollü hata | 2 doğrulama sağlandı (15 ms) | PASS | — |
 | T-012 | JsonStoreTest (Aşama 2) | `test_transaction_conditional_update_only_first_wins` | AUTH-028: Tekrarlanan ID oluşmamalı; SEC-025: Veri kaybı olmamalı | 3 doğrulama sağlandı (14 ms) | PASS | — |
 | T-013 | JsonStoreTest (Aşama 2) | `test_unicode_is_stored_readably` | SEC-021: Veri doğru okunmalı | 1 doğrulama sağlandı (15 ms) | PASS | — |
-=======
-| T-006 | JsonStoreTest | `test_insert_assigns_incrementing_ids` | SEC-022: Veri doğru yazılmalı | 6 doğrulama sağlandı (27 ms) | PASS | — |
-| T-007 | JsonStoreTest | `test_update_merges_fields` | SEC-023: Veri doğru güncellenmeli | 1 doğrulama sağlandı (11 ms) | PASS | — |
-| T-008 | JsonStoreTest | `test_delete_removes_row_and_ids_are_not_reused` | Silinen satır kalkar, kimliği yeniden verilmez | 2 doğrulama sağlandı (30 ms) | PASS | — |
-| T-009 | JsonStoreTest | `test_update_missing_row_throws` | Olmayan satırı güncellemek hata verir | 1 doğrulama sağlandı (4 ms) | PASS | — |
-| T-010 | JsonStoreTest | `test_missing_or_empty_file_reads_as_empty_list` | SEC-021: Veri doğru okunmalı | 2 doğrulama sağlandı (3 ms) | PASS | — |
-| T-011 | JsonStoreTest | `test_corrupt_file_throws_and_is_not_overwritten` | SEC-024: Kontrollü hata | 2 doğrulama sağlandı (15 ms) | PASS | — |
-| T-012 | JsonStoreTest | `test_transaction_conditional_update_only_first_wins` | AUTH-028: Tekrarlanan ID oluşmamalı; SEC-025: Veri kaybı olmamalı | 3 doğrulama sağlandı (14 ms) | PASS | — |
-| T-013 | JsonStoreTest | `test_unicode_is_stored_readably` | SEC-021: Veri doğru okunmalı | 1 doğrulama sağlandı (15 ms) | PASS | — |
->>>>>>> origin/main
 | T-014 | NativeSessionTest | `test_set_get_regenerate_and_destroy` | AUTH-015: Veri doğru saklanmalı; AUTH-016: Doğru veri dönmeli; AUTH-017: Session ID yenilenmeli … | 8 doğrulama sağlandı (9 ms) | PASS | — |
 | T-015 | RouterTest | `test_matches_numeric_param` | Sayısal yol parametresi eşleşir | 1 doğrulama sağlandı (2 ms) | PASS | — |
 | T-016 | RouterTest | `test_param_rejects_non_numeric` | Sayı olmayan parametre eşleşmez | 1 doğrulama sağlandı (1 ms) | PASS | — |
@@ -76,11 +58,7 @@ Yeniden üretmek için aynı komut çalıştırılır; testler her seferinde ge�
 | T-035 | TicketStateTest | `test_forbidden_transition_throws with data set "alinmis_tekrar_alinamaz"` | TKT-011: İşlem engellenmeli; TKT-024: Kurallara uyulmalı; TKT-030: Engellenmeli … (vaka: alinmis tekrar alinamaz) | 1 doğrulama sağlandı (0 ms) | PASS | — |
 | T-036 | TicketStateTest | `test_message_names_current_status` | TKT-024: Kurallara uyulmalı | 1 doğrulama sağlandı (0 ms) | PASS | — |
 | T-037 | TicketStateTest | `test_final_statuses` | TKT-023: Kapalı durumlar doğru algılanmalı | 3 doğrulama sağlandı (0 ms) | PASS | — |
-<<<<<<< HEAD
 | T-038 | TicketStateTest | `test_short_labels` | TKT-022: Bütün durumlar doğru tanımlanmalı | 6 doğrulama sağlandı (0 ms) | PASS | — |
-=======
-| T-038 | TicketStateTest | `test_hoca_labels` | TKT-022: Bütün durumlar doğru tanımlanmalı | 6 doğrulama sağlandı (0 ms) | PASS | — |
->>>>>>> origin/main
 | T-039 | TicketStateTest | `test_priority_labels_and_default_hours` | TKT-032: Tanımlı öncelikler dönmeli; TKT-033: Doğru süre dönmeli | 3 doğrulama sağlandı (1 ms) | PASS | — |
 | T-040 | TicketStateTest | `test_ticket_round_trips_array` | Talep diziye ve geri dönüştürülünce aynı kalır | 4 doğrulama sağlandı (1 ms) | PASS | — |
 | T-041 | TicketStateTest | `test_set_status_and_increment_attempt` | Durum değişir, deneme sayısı artar | 2 doğrulama sağlandı (0 ms) | PASS | — |
@@ -93,7 +71,6 @@ Yeniden üretmek için aynı komut çalıştırılır; testler her seferinde ge�
 | T-048 | JsonCalendarRepositoryTest | `test_bom_prefixed_file_is_read` | BOM ile kaydedilmiş takvim dosyası okunur | 1 doğrulama sağlandı (3 ms) | PASS | — |
 | T-049 | JsonCalendarRepositoryTest | `test_break_outside_day_is_rejected` | Mesai dışına taşan öğle arası reddedilir | 1 doğrulama sağlandı (1 ms) | PASS | — |
 | T-050 | JsonCalendarRepositoryTest | `test_bad_time_format_is_rejected` | Hatalı saat biçimi reddedilir | 1 doğrulama sağlandı (0 ms) | PASS | — |
-<<<<<<< HEAD
 | T-051 | MysqlCatalogRepositoriesTest | `test_categories` | Kategoriler kaydedilir ve okunur | 3 doğrulama sağlandı (17 ms) | PASS | — |
 | T-052 | MysqlCatalogRepositoriesTest | `test_sla_policy_lookup_by_category_and_priority` | SLA kuralı kategori ve önceliğe göre bulunur | 4 doğrulama sağlandı (30 ms) | PASS | — |
 | T-053 | MysqlCatalogRepositoriesTest | `test_replies_sorted_oldest_first` | Yanıtlar eskiden yeniye sıralanır | 2 doğrulama sağlandı (29 ms) | PASS | — |
@@ -112,26 +89,6 @@ Yeniden üretmek için aynı komut çalıştırılır; testler her seferinde ge�
 | T-066 | MysqlUserRepositoryTest | `test_save_existing_updates` | Var olan kullanıcı güncellenir | 2 doğrulama sağlandı (107 ms) | PASS | — |
 | T-067 | MysqlUserRepositoryTest | `test_find_by_role` | Kullanıcılar role göre listelenir | 1 doğrulama sağlandı (277 ms) | PASS | — |
 | T-068 | MysqlUserRepositoryTest | `test_record_login_writes_only_last_login` | Girişte yalnız son giriş zamanı yazılır; aynı anda yapılan pasifleştirme geri alınmaz. | 4 doğrulama sağlandı (121 ms) | PASS | — |
-=======
-| T-051 | JsonCatalogRepositoriesTest | `test_categories` | Kategoriler kaydedilir ve okunur | 3 doğrulama sağlandı (17 ms) | PASS | — |
-| T-052 | JsonCatalogRepositoriesTest | `test_sla_policy_lookup_by_category_and_priority` | SLA kuralı kategori ve önceliğe göre bulunur | 4 doğrulama sağlandı (30 ms) | PASS | — |
-| T-053 | JsonCatalogRepositoriesTest | `test_replies_sorted_oldest_first` | Yanıtlar eskiden yeniye sıralanır | 2 doğrulama sağlandı (29 ms) | PASS | — |
-| T-054 | JsonCatalogRepositoriesTest | `test_ticket_logs` | TKT-040: Log oluşturulmalı | 4 doğrulama sağlandı (20 ms) | PASS | — |
-| T-055 | JsonTicketRepositoryTest | `test_save_and_find_round_trip` | Kaydedilen talep aynen okunur | 5 doğrulama sağlandı (15 ms) | PASS | — |
-| T-056 | JsonTicketRepositoryTest | `test_save_existing_updates` | Var olan talep güncellenir | 2 doğrulama sağlandı (15 ms) | PASS | — |
-| T-057 | JsonTicketRepositoryTest | `test_pool_contains_only_unassigned_pending_oldest_first` | Havuzda yalnız atanmamış bekleyen talepler, en eskisi önce | 1 doğrulama sağlandı (42 ms) | PASS | — |
-| T-058 | JsonTicketRepositoryTest | `test_find_by_creator_and_agent` | Talepler açana ve personele göre bulunur | 2 doğrulama sağlandı (19 ms) | PASS | — |
-| T-059 | JsonTicketRepositoryTest | `test_count_active_by_agent` | ASN-015: Doğru hesaplanmalı | 1 doğrulama sağlandı (26 ms) | PASS | — |
-| T-060 | JsonTicketRepositoryTest | `test_assign_if_unassigned_second_call_fails` | Aynı talebe ikinci atama başarısız olur | 4 doğrulama sağlandı (7 ms) | PASS | — |
-| T-061 | JsonTicketRepositoryTest | `test_concurrent_assign_cannot_exceed_capacity` | ASN-014: Engellenmeli veya istisna uygulanmalı; SEC-025: Veri kaybı olmamalı | 4 doğrulama sağlandı (27 ms) | PASS | — |
-| T-062 | JsonTicketRepositoryTest | `test_save_if_status_is_compare_and_set` | Durum değişmişse kayıt yapılmaz (karşılaştır-yaz) | 4 doğrulama sağlandı (9 ms) | PASS | — |
-| T-063 | JsonTicketRepositoryTest | `test_save_if_status_also_requires_same_agent` | Personel değişmişse kayıt yapılmaz | 3 doğrulama sağlandı (16 ms) | PASS | — |
-| T-064 | JsonTicketRepositoryTest | `test_assign_if_unassigned_rejects_cancelled_or_missing` | İptal edilmiş ya da olmayan talep atanmaz | 2 doğrulama sağlandı (6 ms) | PASS | — |
-| T-065 | JsonUserRepositoryTest | `test_save_then_find_by_customer_no` | Kullanıcı numarasıyla bulunur | 6 doğrulama sağlandı (101 ms) | PASS | — |
-| T-066 | JsonUserRepositoryTest | `test_save_existing_updates` | Var olan kullanıcı güncellenir | 2 doğrulama sağlandı (107 ms) | PASS | — |
-| T-067 | JsonUserRepositoryTest | `test_find_by_role` | Kullanıcılar role göre listelenir | 1 doğrulama sağlandı (277 ms) | PASS | — |
-| T-068 | JsonUserRepositoryTest | `test_record_login_writes_only_last_login` | Girişte yalnız son giriş zamanı yazılır; aynı anda yapılan pasifleştirme geri alınmaz. | 4 doğrulama sağlandı (121 ms) | PASS | — |
->>>>>>> origin/main
 | T-069 | AssignmentServiceTest | `test_picks_least_loaded` | ASN-001: Doğru personel seçilmeli; ASN-020: Atama havuzunda bulunmalı | 1 doğrulama sağlandı (75 ms) | PASS | — |
 | T-070 | AssignmentServiceTest | `test_tie_picks_lowest_id` | ASN-002: Tanımlı eşitlik bozma kuralı uygulanmalı | 1 doğrulama sağlandı (22 ms) | PASS | — |
 | T-071 | AssignmentServiceTest | `test_agent_without_tickets_counts_zero` | Talebi olmayan personelin iş yükü sıfır sayılır | 1 doğrulama sağlandı (12 ms) | PASS | — |
@@ -230,11 +187,7 @@ Yeniden üretmek için aynı komut çalıştırılır; testler her seferinde ge�
 | T-164 | SlaCalculatorServiceTest | `test_deadline_matches_case_table with data set "ogle_arasi_atlanir"` | SLA-001: SLA doğru hesaplanmalı; SLA-002: Sonraki çalışma aralığı esas alınmalı; SLA-003: Çalışma takvimi uygulanmalı … (vaka: ogle arasi atlanir) | 1 doğrulama sağlandı (0 ms) | PASS | — |
 | T-165 | SlaCalculatorServiceTest | `test_deadline_matches_case_table with data set "molada_acilan"` | SLA-001: SLA doğru hesaplanmalı; SLA-002: Sonraki çalışma aralığı esas alınmalı; SLA-003: Çalışma takvimi uygulanmalı … (vaka: molada acilan) | 1 doğrulama sağlandı (0 ms) | PASS | — |
 | T-166 | SlaCalculatorServiceTest | `test_deadline_matches_case_table with data set "gun_sonu_devri"` | SLA-001: SLA doğru hesaplanmalı; SLA-002: Sonraki çalışma aralığı esas alınmalı; SLA-003: Çalışma takvimi uygulanmalı … (vaka: gun sonu devri) | 1 doğrulama sağlandı (0 ms) | PASS | — |
-<<<<<<< HEAD
 | T-167 | SlaCalculatorServiceTest | `test_deadline_matches_case_table with data set "cuma_1730_hafta_sonu_atlama"` | SLA-001: SLA doğru hesaplanmalı; SLA-002: Sonraki çalışma aralığı esas alınmalı; SLA-003: Çalışma takvimi uygulanmalı … (vaka: cuma 1730 hafta sonu atlama) | 1 doğrulama sağlandı (0 ms) | PASS | — |
-=======
-| T-167 | SlaCalculatorServiceTest | `test_deadline_matches_case_table with data set "cuma_1730_hocanin_ornegi"` | SLA-001: SLA doğru hesaplanmalı; SLA-002: Sonraki çalışma aralığı esas alınmalı; SLA-003: Çalışma takvimi uygulanmalı … (vaka: cuma 1730 hocanin ornegi) | 1 doğrulama sağlandı (0 ms) | PASS | — |
->>>>>>> origin/main
 | T-168 | SlaCalculatorServiceTest | `test_deadline_matches_case_table with data set "hafta_sonu_acilan"` | SLA-001: SLA doğru hesaplanmalı; SLA-002: Sonraki çalışma aralığı esas alınmalı; SLA-003: Çalışma takvimi uygulanmalı … (vaka: hafta sonu acilan) | 1 doğrulama sağlandı (0 ms) | PASS | — |
 | T-169 | SlaCalculatorServiceTest | `test_deadline_matches_case_table with data set "mesai_sonrasi_acilan"` | SLA-001: SLA doğru hesaplanmalı; SLA-002: Sonraki çalışma aralığı esas alınmalı; SLA-003: Çalışma takvimi uygulanmalı … (vaka: mesai sonrasi acilan) | 1 doğrulama sağlandı (0 ms) | PASS | — |
 | T-170 | SlaCalculatorServiceTest | `test_deadline_matches_case_table with data set "tatil_oncesi_gun"` | SLA-001: SLA doğru hesaplanmalı; SLA-002: Sonraki çalışma aralığı esas alınmalı; SLA-003: Çalışma takvimi uygulanmalı … (vaka: tatil oncesi gun) | 1 doğrulama sağlandı (0 ms) | PASS | — |

@@ -8,11 +8,7 @@ use DateTimeImmutable;
 
 /**
  * Talepteki bir mesaj (ER: replies). Talebin açıklaması da müşterinin ilk mesajı olarak burada tutulur.
-<<<<<<< HEAD
  * is_question: personelin "soru" olarak işaretlediği yanıt (FR-22).
-=======
- * is_question: personelin "soru" olarak işaretlediği yanıt (FR-22, Aşama 3); Aşama 2'de hep false.
->>>>>>> origin/main
  */
 final class Reply
 {

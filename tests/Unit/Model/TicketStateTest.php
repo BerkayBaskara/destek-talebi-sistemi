@@ -101,7 +101,6 @@ final class TicketStateTest extends TestCase
         self::assertFalse(TicketStatus::Resolved->isFinal());
     }
 
-<<<<<<< HEAD
     public function test_short_labels(): void
     {
         self::assertSame('Açık', TicketStatus::Pending->shortLabel());
@@ -109,15 +108,6 @@ final class TicketStateTest extends TestCase
         self::assertSame('İşlemde', TicketStatus::InReview->shortLabel());
         self::assertSame('Çözüldü', TicketStatus::Resolved->shortLabel());
         self::assertSame('Kapalı', TicketStatus::Closed->shortLabel());
-=======
-    public function test_hoca_labels(): void
-    {
-        self::assertSame('Açık', TicketStatus::Pending->hocaLabel());
-        self::assertSame('İşlemde', TicketStatus::Taken->hocaLabel());
-        self::assertSame('İşlemde', TicketStatus::InReview->hocaLabel());
-        self::assertSame('Çözüldü', TicketStatus::Resolved->hocaLabel());
-        self::assertSame('Kapalı', TicketStatus::Closed->hocaLabel());
->>>>>>> origin/main
         self::assertSame('İnceleniyor', TicketStatus::InReview->label());
     }
 

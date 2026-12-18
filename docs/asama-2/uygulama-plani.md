@@ -2,11 +2,7 @@
 
 > Bu plan, [Aşama 2 tasarım belgesindeki](tasarim-belgesi.md) kararları görev görev uygulamak için kodlamadan önce yazıldı. Her görevde önce başarısız test yazıldı, sonra kod (TDD). Uygulama sırasında plandan ayrılan noktalar en alttaki "Uygulamada yapılan değişiklikler" bölümündedir.
 
-<<<<<<< HEAD
 **Hedef:** Destek Talebi + SLA sisteminin veritabanısız, verileri JSON dosyalarında tutan, çekirdek SLA algoritması test edilmiş Aşama 2 sürümünü çalışır hâle getirmektir.
-=======
-**Hedef:** Destek Talebi + SLA sisteminin veritabanısız, verileri JSON dosyalarında tutan, çekirdek SLA algoritması test edilmiş Aşama 2 sürümünü 11 Kasım 2026'ya kadar çalışır hale getirmek.
->>>>>>> origin/main
 
 **Mimari:** `public/index.php` → `Kernel` → `Router` → Controller → Service → Repository arayüzü → `JsonStore` (`storage/data/*.json`, `flock` kilidi). Görünümler sunucuda üretilen PHP şablonları; JavaScript yalnız Kanban sürükle-bırak ve SLA yenilemede. Zaman `ClockInterface` üzerinden okunur, durumlar State deseniyle, olaylar Observer deseniyle yönetilir.
 
@@ -223,11 +219,7 @@ throw RuntimeException("Takvimde iş günü bulunamadı")
 | ogle_arasi_atlanir | 2026-11-09 11:00 | 2 | 2026-11-09 14:00 |
 | molada_acilan | 2026-11-09 12:30 | 1 | 2026-11-09 14:00 |
 | gun_sonu_devri | 2026-11-09 17:00 | 2 | 2026-11-10 10:00 |
-<<<<<<< HEAD
 | cuma_1730_hafta_sonu_atlama | 2026-11-13 17:30 | 4 | 2026-11-16 13:30 |
-=======
-| cuma_1730_hocanin_ornegi | 2026-11-13 17:30 | 4 | 2026-11-16 13:30 |
->>>>>>> origin/main
 | hafta_sonu_acilan | 2026-11-14 10:00 | 1 | 2026-11-16 10:00 |
 | mesai_sonrasi_acilan | 2026-11-09 20:00 | 1 | 2026-11-10 10:00 |
 | tatil_oncesi_gun | 2026-10-28 17:00 | 2 | 2026-10-30 10:00 |
@@ -323,20 +315,12 @@ throw RuntimeException("Takvimde iş günü bulunamadı")
 **Arayüzler:**
 - Sağlar:
   - `enum Priority: int { Low=1; Normal=2; High=3; Urgent=4; }` + `label()` (Düşük, Normal, Yüksek, Acil), `defaultSlaHours()` (24,16,8,4).
-<<<<<<< HEAD
   - `enum TicketStatus: string { Pending='pending'; Taken='taken'; InReview='in_review'; Resolved='resolved'; Closed='closed'; Cancelled='cancelled'; }` + `label()` (Talep Bekleniyor, Talep Alındı, Talep İnceleniyor, Talep Çözüldü, Kapalı, İptal Edildi), `shortLabel()` (Açık, İşlemde, İşlemde, Çözüldü, Kapalı, Kapalı), `isFinal(): bool` (closed, cancelled), `state(): TicketState`.
-=======
-  - `enum TicketStatus: string { Pending='pending'; Taken='taken'; InReview='in_review'; Resolved='resolved'; Closed='closed'; Cancelled='cancelled'; }` + `label()` (Talep Bekleniyor, Talep Alındı, Talep İnceleniyor, Talep Çözüldü, Kapalı, İptal Edildi), `hocaLabel()` (Açık, İşlemde, İşlemde, Çözüldü, Kapalı, Kapalı), `isFinal(): bool` (closed, cancelled), `state(): TicketState`.
->>>>>>> origin/main
   - `Ticket` (public props): `?int $id, int $creatorId, ?int $agentId, int $categoryId, string $title, TicketStatus $status, Priority $priority, Priority $customerPriority, int $attemptCount, \DateTimeImmutable $createdAt, \DateTimeImmutable $deadline, ?\DateTimeImmutable $resolvedAt, int $earnedPoints, int $agentQuestionCount`; `fromArray`, `toArray` (ER adları, ISO 8601 tarihler); `state(): TicketState`; `setStatus(TicketStatus $s): void`; `incrementAttempt(): void`.
   - `interface TicketState { cancel(Ticket): TicketStatus; take(Ticket): TicketStatus; startReview(Ticket): TicketStatus; resolve(Ticket): TicketStatus; reject(Ticket): TicketStatus; close(Ticket): TicketStatus; }` — her metot hedef durumu döner, izinsizse `InvalidTransitionException("'<mevcut label>' durumundaki talep <eylem adı> yapılamaz.")`. `AbstractTicketState` hepsini izinsiz yapar; alt sınıflar yalnız izinli olanları ezer (tasarım §10 listesi).
   - `SlaStatusService::forTicket(Ticket $t): SlaStatus` → `evaluate($t->createdAt, $t->deadline, in_array($t->status, [TicketStatus::Resolved, TicketStatus::Closed], true) ? $t->resolvedAt : null, $t->status->isFinal() && $t->resolvedAt === null)`. (Kapalı ama çözülmüş talep `met/missed` gösterir; iptal `none`.)
 
-<<<<<<< HEAD
 - [x] **Adım 1: Başarısız testler:** `TicketStateTest` — `#[DataProvider]` ile **izinli** 7 geçiş (pending→take→taken, pending→cancel→cancelled, taken→startReview→in_review, in_review→resolve→resolved, resolved→close→closed, resolved→reject→in_review) ve **izinsiz** örnekler: closed→startReview, cancelled→take, taken→cancel, in_review→close, pending→resolve, resolved→cancel (hepsi `InvalidTransitionException`); `test_message_names_current_status` ("'Kapalı' durumundaki talep…"); `test_short_labels` (in_review → "İşlemde"); `test_ticket_round_trips_array` (`fromArray(toArray())` eşit); `SlaStatusServiceTest::test_cancelled_ticket_is_none`, `test_closed_resolved_ticket_shows_met`.
-=======
-- [x] **Adım 1: Başarısız testler:** `TicketStateTest` — `#[DataProvider]` ile **izinli** 7 geçiş (pending→take→taken, pending→cancel→cancelled, taken→startReview→in_review, in_review→resolve→resolved, resolved→close→closed, resolved→reject→in_review) ve **izinsiz** örnekler: closed→startReview, cancelled→take, taken→cancel, in_review→close, pending→resolve, resolved→cancel (hepsi `InvalidTransitionException`); `test_message_names_current_status` ("'Kapalı' durumundaki talep…"); `test_hoca_labels` (in_review → "İşlemde"); `test_ticket_round_trips_array` (`fromArray(toArray())` eşit); `SlaStatusServiceTest::test_cancelled_ticket_is_none`, `test_closed_resolved_ticket_shows_met`.
->>>>>>> origin/main
 - [x] **Adım 2–4:** test kırmızı → kodu yaz → test yeşil + PHPStan.
 - [x] **Adım 5:** Commit: `Talep modeli, durum ve öncelik enum'ları ile State deseniyle durum geçişleri eklendi`
 

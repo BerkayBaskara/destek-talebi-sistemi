@@ -46,7 +46,7 @@ $value = static fn (string $row, string $field, string $current): string => $old
                         <?= $fieldError($row, 'active') ?>
                     </td>
                     <td><button type="submit" class="btn btn-light" form="<?= e($form) ?>">Kaydet</button>
-                        <form method="post" action="/yonetici/oncelikler/<?= e($row) ?>/sil" class="inline-form" style="display:inline" data-confirm="Bu önceliği silmek istediğinizden emin misiniz?">
+                        <form method="post" action="/yonetici/oncelikler/<?= e($row) ?>/sil" class="inline-form" data-confirm="Bu önceliği silmek istediğinizden emin misiniz?">
                             <?= $csrfField() ?>
                             <button type="submit" class="btn btn-light">Sil</button>
                         </form>

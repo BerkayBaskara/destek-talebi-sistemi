@@ -59,6 +59,20 @@ final class ScenarioGapsTest extends FeatureTestCase
         self::assertStringContainsString('SN-1', $this->get('/talepler/1')->body, 'Eski talepteki değer korunur.');
     }
 
+    /** OWASP ZAP bulgusu (Aşama 3): talebi olan kategori silinince yabancı anahtar engelliyor, sayfa 500 veriyordu. */
+    public function test_category_with_tickets_cannot_be_deleted_and_shows_message(): void
+    {
+        $this->openTicket([]);
+        $this->loginAs($this->admin->customerNo, self::PASSWORD);
+
+        $response = $this->post('/yonetici/kategoriler/1/sil');
+
+        self::assertSame(422, $response->status);
+        self::assertStringContainsString('Bu kategoride talepler olduğu için silinemez', $response->body);
+        self::assertNotNull($this->kernel->categoryRepository()->findById(1), 'Kategori ve talepleri yerinde kalır.');
+        self::assertSame(1, $this->kernel->ticketRepository()->findById(1)?->categoryId);
+    }
+
     /** NOT-002 */
     public function test_notification_to_unknown_user_is_ignored(): void
     {
