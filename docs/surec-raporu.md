@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 # Süreç Raporu (Aşama 2 ve Aşama 3)
-=======
-# Aşama 2 Süreç Raporu
->>>>>>> origin/main
 
 **Proje:** Destek Talebi ve Dinamik SLA Yönetim Sistemi
 **Depo:** https://github.com/BerkayBaskara/destek-talebi-sistemi
@@ -12,15 +8,9 @@
 
 Sistem, müşterilerin destek talebi açtığı, personelin bu talepleri ortak havuzdan alıp Kanban panosunda ilerlettiği ve yöneticinin genel durumu izlediği bir web uygulamasıdır. Her talep için bir SLA (Hizmet Seviyesi Anlaşması) bitiş zamanı hesaplanır ve süre dolmaya yaklaşan talepler renkli uyarılarla gösterilir.
 
-<<<<<<< HEAD
 Çekirdek problem, SLA bitiş zamanının **iş saatine göre** hesaplanmasıdır. Süre takvim saati olarak değil, yalnızca mesai saatleri içinde işler: akşamlar, hafta sonları, öğle arası ve resmi tatiller sayılmaz. Örneğin Cuma 17:30'da açılan 4 saatlik bir talebin bitiş zamanı Cuma'dan kalan 30 dakika, Pazartesi 09:00–12:00 arası 3 saat ve öğle arasından sonraki 30 dakika toplanarak Pazartesi 13:30 olarak bulunur. Çalışma saatleri ve tatiller veritabanından (`work_hours`, `holidays`, `special_days` tabloları) okunur; tablolar boşken `storage/config/calendar.json` ilk değer olarak kullanılır, o da okunamazsa sistem çökmeden varsayılan mesai saatleriyle devam eder.
 
 Aşama 2'de veriler veritabanı yerine `storage/data/` altındaki JSON dosyalarında tutulmuştur; Aşama 3'te MySQL/MariaDB'ye taşınmıştır (bu belgenin sonundaki Aşama 3 bölümüne bakınız).
-=======
-Çekirdek problem, SLA bitiş zamanının **iş saatine göre** hesaplanmasıdır. Süre takvim saati olarak değil, yalnızca mesai saatleri içinde işler: akşamlar, hafta sonları, öğle arası ve resmi tatiller sayılmaz. Örneğin Cuma 17:30'da açılan 4 saatlik bir talebin bitiş zamanı Cuma'dan kalan 30 dakika, Pazartesi 09:00–12:00 arası 3 saat ve öğle arasından sonraki 30 dakika toplanarak Pazartesi 13:30 olarak bulunur. Çalışma saatleri ve tatiller `storage/config/calendar.json` dosyasından okunur; dosya bozuk veya eksikse sistem çökmeden varsayılan mesai saatleriyle devam eder.
-
-Aşama 2'de veriler veritabanı yerine `storage/data/` altındaki JSON dosyalarında tutulur.
->>>>>>> origin/main
 
 ## 2. Aşama 2 boyunca yapılan işler
 
@@ -99,17 +89,12 @@ Kod incelemesinde tespit edilen sorunlar ve düzeltmeleri:
 | PHP yükleme sınırında yanıltıcı CSRF mesajı | Doğru mesaj ve 50 MB sınır | #59 |
 | Yönetici listesinde filtreleme kodunun controller'da olması | Filtreleme servise taşındı | #60 |
 
-<<<<<<< HEAD
 **Eleştirmen grubun geri bildirimleri:** Bu rapor hazırlanırken eleştirmen grubun geri bildirimi kayda alınmamıştır; bu nedenle kabul edilen ya da reddedilen bir eleştirmen önerisi bulunmamaktadır. Geri bildirim geldiğinde öneriler GitHub issue'su olarak açılır ve düzeltmeler ilgili pull request'lerle bağlanır.
-=======
-**Eleştirmen grubun geri bildirimleri:** Bu rapor hazırlandığı tarihte projemizi inceleyen bir eleştirmen gruptan henüz geri bildirim almadık; bu nedenle kabul ettiğimiz veya katılmadığımız bir eleştirmen önerisi bulunmamaktadır. Geri bildirim geldiğinde öneriler GitHub issue'su olarak açılacak, yapılan düzeltmeler ilgili pull request'lerle bağlanacaktır.
->>>>>>> origin/main
 
 ## 8. Grup üyelerinin katkıları
 
 - **Berkay Başkara:** Aşama 1 belgelerinin büyük bölümü (SRS, tasarım belgesi, UML ve ER diyagramları, ekran taslakları, README iskeleti; #1–#49). GitHub issue'larının ve kilometre taşlarının açılması. Aşama 2 pull request'lerinin `main` dalına birleştirilmesi.
 - **Yusuf Taha Aydın:** Aşama 2 prototipinin pull request'leri (#50–#62): tasarım belgesi ve uygulama planı, altyapı, SLA algoritması, kimlik doğrulama, durum geçişleri, talep açma, dosya yükleme, talep detayı, Kanban, özet rapor, örnek veri, testler ve belgeler.
-<<<<<<< HEAD
 - **Boran Koç:** SRS'te kısıtlamalar, bağımlılıklar ve tanımlar bölümü (#5). Aşama 2 issue'larına atanan üyelerden biri. `aşama-3` etiketli issue'ların (MySQL geçişi) sorumlusu olarak atanmıştır.
 
 ## 9. Aşama 3: MySQL'e geçiş
@@ -131,32 +116,7 @@ Kod incelemesinde tespit edilen sorunlar ve düzeltmeleri:
 - Testler sırasında şemada bazı alanların boş değer kabul etmesi gerektiği bulunmuştur: `admin_audit_logs.entity_id` (yedek indirme kaydı), `ticket_logs.old_status` (ilk durum kaydı), `work_hours` mola saatleri (molasız çalışma günü; takvim dosyası içe aktarımı 500 hatası veriyordu), `tickets.code` ve `tickets.original_deadline`. Şema buna göre düzeltilmiştir.
 - Aynı müşteri numarasının iki kez oluşturulması JSON deposunda fark edilmiyordu, `UNIQUE` kısıtı bir test hatasını ortaya çıkarmıştır; test düzeltilmiştir.
 - Aşama 2'den kalan iki test, son kod değişikliklerinin gerisinde kalmıştı (ek dosyada PDF kabulü ve alt kategori oluşturma arayüzden kaldırılmıştı). PDF testleri koda uyarlanmış, alt kategori testi nedeni belirtilerek atlanmıştır (bkz. `docs/test-raporu.md`).
+- Aşama 2'deki k6 yük testi MySQL sürümünde tekrarlanmış (100/500/1000 kullanıcı, hata %0) ve eşzamanlı talep açan bir yazma testi eklenmiştir (50 kullanıcı, 1641 talep; kayıp ya da çift kayıt yok, personel kapasitesi aşılmadı).
+- OWASP ZAP taraması iki 500 hatası bulmuştur: çok uzun müşteri numarasıyla giriş denemesi (deneme kaydı sütuna sığmıyordu) ve talebi olan kategorinin silinmesi (yabancı anahtar engelliyordu). İkisi düzeltilmiş, regresyon testi eklenmiş; CSP başlığı eklenmiş ve PHP sürüm başlığı kaldırılmıştır. Ayrıntılar `docs/test-raporu.md`.
 
 **Üye katkıları:** Aşama 3'ün veritabanı katmanı (şema, PDO deposu, kurulum ve taşıma betikleri, testlerin uyarlanması ve belgeler) ekip tarafından yapay zekâ desteğiyle hazırlanmıştır; kullanılan öneriler ve kararlar `docs/ai-gunlugu.md` dosyasında kayıtlıdır. Üye bazında rol dağılımı 8. bölümde verilmiştir.
-=======
-- **Boran Koç:** SRS'te kısıtlamalar, bağımlılıklar ve tanımlar bölümü (#5). Aşama 2 issue'larına atanan üyelerden biri. Aşama 3'te MySQL geçişi ve `aşama-3` etiketli issue'lardan sorumlu.
-
-## 9. Aşama 3: MySQL'e geçiş
-
-**Değişecek sınıflar:** `src/Repository/Json/` altındaki sekiz sınıfın yerine aynı arayüzleri uygulayan MySQL sınıfları yazılacak:
-
-- `JsonUserRepository`
-- `JsonTicketRepository`
-- `JsonCategoryRepository`
-- `JsonSlaPolicyRepository`
-- `JsonReplyRepository`
-- `JsonAttachmentRepository`
-- `JsonTicketLogRepository`
-- `JsonCalendarRepository` (FR-13 gereği çalışma saatleri veritabanından okunacak)
-
-Nesneler `src/Kernel.php` içinde oluşturulduğu için bağlantı noktası tek yerdedir. Servisler yalnız repository arayüzlerine bağlı olduğundan controller ve servis kodu değişmez; mevcut servis testleri aynen çalışmalıdır.
-
-**Riskler:**
-
-- **Eşzamanlılık:** `assignIfUnassigned` ve `saveIfStatus` yöntemleri MySQL'de koşullu `UPDATE` sorgularıyla (`WHERE agent_id IS NULL AND status = 'pending'`) ve etkilenen satır sayısı kontrolüyle yazılmalıdır; aksi hâlde iki personel aynı talebi alabilir.
-- **Saat dilimi:** Tarihler veritabanına yazılırken saat dilimi kaybolursa SLA hesapları kayar. Bağlantıda saat dilimi `Europe/Istanbul` olarak sabitlenmelidir.
-- **Şema:** ER diyagramına Aşama 2'de dört alan eklendi (`tickets.title`, `tickets.customer_priority`, `tickets.resolved_at`, `users.surname`); migration dosyaları bunları içermelidir.
-- **Kimlik numaraları:** JSON'da sıra numarasını `_sequences.json` üretiyor; MySQL'de bu iş `AUTO_INCREMENT` ile yapılacak.
-
-**Mimarinin desteği:** Repository arayüzleri, Observer olayları (`ticket_created`, `status_changed` vb.) ve talep modelindeki hazır alanlar (`attempt_count`, `agent_question_count`, `earned_points`) sayesinde eskalasyon, ek süre ve puan sistemi gibi Aşama 3 özellikleri mevcut kodu değiştirmeden eklenebilir.
->>>>>>> origin/main

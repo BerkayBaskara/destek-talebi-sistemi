@@ -8,13 +8,8 @@ use App\Core\Clock\FixedClock;
 use App\Exception\ValidationException;
 use App\Model\Enum\Role;
 use App\Model\User;
-<<<<<<< HEAD
 use App\Repository\Mysql\MysqlAuditLogRepository;
 use App\Repository\Mysql\MysqlWorkCalendarRepository;
-=======
-use App\Repository\Json\JsonAuditLogRepository;
-use App\Repository\Json\JsonWorkCalendarRepository;
->>>>>>> origin/main
 use App\Service\AuditLogger;
 use App\Service\CalendarService;
 use App\Service\SlaCalculatorService;
@@ -28,11 +23,7 @@ final class CalendarServiceTest extends TestCase
 {
     use TempStoreTrait;
 
-<<<<<<< HEAD
     private MysqlWorkCalendarRepository $repo;
-=======
-    private JsonWorkCalendarRepository $repo;
->>>>>>> origin/main
     private CalendarService $service;
     private User $admin;
     /** @var list<string> */
@@ -41,17 +32,10 @@ final class CalendarServiceTest extends TestCase
     protected function setUp(): void
     {
         $store = $this->makeStore();
-<<<<<<< HEAD
         $this->repo = new MysqlWorkCalendarRepository($store, function (string $m): void {
             $this->logged[] = $m;
         });
         $this->service = new CalendarService($this->repo, new AuditLogger(new MysqlAuditLogRepository($store), new FixedClock(new DateTimeImmutable('2026-11-24 10:00'))));
-=======
-        $this->repo = new JsonWorkCalendarRepository($store, function (string $m): void {
-            $this->logged[] = $m;
-        });
-        $this->service = new CalendarService($this->repo, new AuditLogger(new JsonAuditLogRepository($store), new FixedClock(new DateTimeImmutable('2026-11-24 10:00'))));
->>>>>>> origin/main
         $this->admin = new User(1, 'Y000001', 'x', Role::Admin, 'Selin', 'Arslan', 'S', 'C');
     }
 
@@ -99,11 +83,7 @@ final class CalendarServiceTest extends TestCase
     public function test_empty_tables_use_legacy_file_until_admin_saves(): void
     {
         $legacy = new \App\Repository\Json\JsonCalendarRepository(__DIR__ . '/../../fixtures/calendar.json');
-<<<<<<< HEAD
         $repo = new MysqlWorkCalendarRepository(\Tests\Support\TestDatabase::connect(), fn (string $m) => $this->logged[] = $m, $legacy);
-=======
-        $repo = new JsonWorkCalendarRepository(new \App\Core\Storage\JsonStore($this->tempDir), fn (string $m) => $this->logged[] = $m, $legacy);
->>>>>>> origin/main
 
         self::assertSame([], $repo->getConfig()->intervalsFor(self::at('2026-10-29'))); // dosyadaki tatil
         self::assertSame([], $this->logged);
@@ -170,19 +150,11 @@ final class CalendarServiceTest extends TestCase
         }
     }
 
-<<<<<<< HEAD
     private function legacyRepo(): MysqlWorkCalendarRepository
     {
         $legacy = new \App\Repository\Json\JsonCalendarRepository(__DIR__ . '/../../fixtures/calendar.json');
 
         return new MysqlWorkCalendarRepository(\Tests\Support\TestDatabase::connect(), fn (string $m) => $this->logged[] = $m, $legacy);
-=======
-    private function legacyRepo(): JsonWorkCalendarRepository
-    {
-        $legacy = new \App\Repository\Json\JsonCalendarRepository(__DIR__ . '/../../fixtures/calendar.json');
-
-        return new JsonWorkCalendarRepository(new \App\Core\Storage\JsonStore($this->tempDir), fn (string $m) => $this->logged[] = $m, $legacy);
->>>>>>> origin/main
     }
 
     public function test_screen_shows_legacy_calendar_until_first_save(): void
@@ -199,11 +171,7 @@ final class CalendarServiceTest extends TestCase
     public function test_holiday_added_before_first_save_keeps_legacy_calendar(): void
     {
         $repo = $this->legacyRepo();
-<<<<<<< HEAD
         $service = new CalendarService($repo, new AuditLogger(new MysqlAuditLogRepository(\Tests\Support\TestDatabase::connect()), new FixedClock(new DateTimeImmutable('2026-11-24 10:00'))));
-=======
-        $service = new CalendarService($repo, new AuditLogger(new JsonAuditLogRepository(new \App\Core\Storage\JsonStore($this->tempDir)), new FixedClock(new DateTimeImmutable('2026-11-24 10:00'))));
->>>>>>> origin/main
 
         $service->addHoliday($this->admin, '2026-11-25', 'Şirket günü');
 

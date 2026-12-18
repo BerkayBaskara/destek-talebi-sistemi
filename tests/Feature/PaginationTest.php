@@ -17,7 +17,6 @@ final class PaginationTest extends FeatureTestCase
         $this->seedCatalog();
         $admin = $this->kernel->authService()->createStaff(Role::Admin, 'Selin', 'Arslan', self::PASSWORD);
         $now = $this->clock->now();
-<<<<<<< HEAD
         $creator = $this->kernel->userRepository()->findByCustomerNo($this->registerCustomer());
         self::assertNotNull($creator);
         $rows = [];
@@ -27,13 +26,6 @@ final class PaginationTest extends FeatureTestCase
         foreach ($rows as $row) {
             $this->store->insert('tickets', $row);
         }
-=======
-        $rows = [];
-        for ($i = 1; $i <= 55; $i++) {
-            $rows[] = (new Ticket($i, 99, null, 1, 'Rapor talebi ' . $i, TicketStatus::Pending, 2, 2, 0, $now, $now->modify('+1 day'), null))->toArray();
-        }
-        file_put_contents($this->root . '/storage/data/tickets.json', (string) json_encode($rows, JSON_UNESCAPED_UNICODE));
->>>>>>> origin/main
         $this->loginAs($admin->customerNo, self::PASSWORD);
 
         $first = $this->get('/yonetici/rapor')->body;

@@ -18,19 +18,11 @@ use App\Service\AuthService;
 use DateTimeImmutable;
 
 /**
-<<<<<<< HEAD
  * Sunum için örnek veri üretir (boş veritabanıyla gösterim yapılmaz). Tüm şifreler: Destek2026!
  *
  * Talepler gerçek akıştan geçer (TicketService): saat geçmişe alınır, talep açılır, ileri sarılarak
  * personel eylemleri yapılır. Böylece otomatik atama, SLA bitişi ve durum geçmişi gerçek kurallarla oluşur.
  * Sarı/kırmızı SLA durumları seed'in çalıştığı ana göre ayarlanır; güncel SLA durumları için sunumdan önce yeniden üretilmelidir.
-=======
- * Sunum için örnek veri üretir (hoca: "boş veritabanıyla demo yapılmaz"). Tüm şifreler: Destek2026!
- *
- * Talepler gerçek akıştan geçer (TicketService): saat geçmişe alınır, talep açılır, ileri sarılarak
- * personel eylemleri yapılır. Böylece otomatik atama, SLA bitişi ve durum geçmişi gerçek kurallarla oluşur.
- * Sarı/kırmızı SLA durumları seed'in çalıştığı ana göre ayarlanır; sunumdan hemen önce yeniden çalıştırın.
->>>>>>> origin/main
  */
 final class DemoSeeder
 {
@@ -80,11 +72,7 @@ final class DemoSeeder
             [Role::Agent, 'P000003', 'Elif', 'Şahin'],
         ]));
         $this->seedWorkedTickets($now);
-<<<<<<< HEAD
         $this->seedHierarchyAndEscalation($now);
-=======
-        $this->seedGroupTwo($now);
->>>>>>> origin/main
 
         // Her personelin kapasitesi elindeki aktif talep sayısına eşitlenir; böylece sonra açılan talepler
         // uygun personel bulamaz ve Görev Havuzu'nda bekler (yer açılınca otomatik atanır).
@@ -158,17 +146,10 @@ final class DemoSeeder
     }
 
     /**
-<<<<<<< HEAD
      * Hiyerarşi, ek alan, izin ve eskalasyon örnekleri: kategori hiyerarşisi (Zeynep ve Murat 1. seviye, Elif 2. seviye), Donanım için isteğe bağlı
      * ek alan, Murat'a gelecek hafta izin ve bir manuel eskalasyon.
      */
     private function seedHierarchyAndEscalation(DateTimeImmutable $now): void
-=======
-     * 2. grup örnekleri: kategori hiyerarşisi (Zeynep ve Murat 1. seviye, Elif 2. seviye), Donanım için isteğe bağlı
-     * ek alan, Murat'a gelecek hafta izin ve bir manuel eskalasyon.
-     */
-    private function seedGroupTwo(DateTimeImmutable $now): void
->>>>>>> origin/main
     {
         $hierarchy = $this->kernel->hierarchyRepository();
         foreach ($this->kernel->categoryRepository()->findAll() as $category) {
@@ -215,11 +196,7 @@ final class DemoSeeder
     private function seedCancelled(DateTimeImmutable $now): void
     {
         $cancelled = [
-<<<<<<< HEAD
             ['M100001', 2, self::NORMAL, 'Excel açılmıyor', 'Excel her açılışta donuyor. (Sorun sonradan kendiliğinden çözüldü.)', '-2 days'],
-=======
-            ['M100001', 2, self::NORMAL, 'Excel açılmıyor', 'Excel her açılışta donuyor. (Sonradan kendim çözdüm.)', '-2 days'],
->>>>>>> origin/main
             ['M100003', 1, self::LOW, 'Fare tekerleği', 'Fare tekerleği takılıyor.', '-3 days'],
             ['M100004', 4, self::NORMAL, 'Şifre sıfırlama', 'Şifremi unuttum, sıfırlanmasını istiyorum.', '-26 hours'],
         ];

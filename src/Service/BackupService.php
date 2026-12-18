@@ -9,25 +9,14 @@ use RuntimeException;
 use ZipArchive;
 
 /**
-<<<<<<< HEAD
  * Veri yedeği (FR-87, FR-88): veritabanındaki tabloları (her biri tablo.json) tek zip dosyası olarak verir ve yöneticinin yüklediği yedekten geri yükler. Geri yüklemeden önce yedek denetlenir ve mevcut veri otomatik yedeklenir.
-=======
- * Veri yedeği (FR-87, FR-88): storage/data altındaki JSON tabloları tek zip dosyası olarak verir (kilit ve geçici dosyalar
- * hariç) ve yöneticinin yüklediği yedekten geri yükler. Geri yüklemeden önce yedek denetlenir ve mevcut veri otomatik yedeklenir.
->>>>>>> origin/main
  */
 final class BackupService
 {
     public function __construct(
-<<<<<<< HEAD
         private readonly string $storageDir,
         private readonly AuditLogger $audit,
         private readonly \App\Core\Storage\StoreInterface $store,
-=======
-        private readonly string $dataDir,
-        private readonly AuditLogger $audit,
-        private readonly ?\App\Core\Storage\JsonStore $store = null,
->>>>>>> origin/main
     ) {
     }
 
@@ -95,11 +84,7 @@ final class BackupService
         }
 
         // Önce mevcut durumun otomatik yedeği
-<<<<<<< HEAD
         $backupDir = $this->storageDir . '/backups';
-=======
-        $backupDir = dirname($this->dataDir) . '/backups';
->>>>>>> origin/main
         if (!is_dir($backupDir)) {
             mkdir($backupDir, 0775, true);
         }
@@ -108,7 +93,6 @@ final class BackupService
             throw new RuntimeException('Otomatik yedek yazılamadı; geri yükleme yapılmadı.');
         }
 
-<<<<<<< HEAD
         // Tek veritabanı işleminde değiştirilir: hata olursa hiçbir şey değişmez.
         $data = [];
         foreach ($tables as $name => $content) {
@@ -118,55 +102,20 @@ final class BackupService
             $this->pdoStore()->restore($data);
         } catch (\Throwable $e) {
             throw $invalid('veritabanına yazılamadı (' . $e->getMessage() . ').');
-=======
-        // Bütün tablolar kilitliyken değiştirilir: o sırada süren bir işlem eski veriyi geri yazamaz.
-        $names = array_unique(array_merge(
-            array_map(static fn (string $p): string => basename($p, '.json'), glob($this->dataDir . '/*.json') ?: []),
-            array_map(static fn (string $n): string => basename($n, '.json'), array_keys($tables)),
-        ));
-        $names = array_values(array_filter($names, static fn (string $n): bool => preg_match('/^[a-z_]+$/', $n) === 1));
-        $replace = function () use ($tables): void {
-            foreach ($tables as $name => $content) {
-                $target = $this->dataDir . '/' . $name;
-                if (file_put_contents($target . '.tmp', $content) === false || !rename($target . '.tmp', $target)) {
-                    throw new RuntimeException('Yedek yazılamadı: ' . $name);
-                }
-            }
-            foreach (glob($this->dataDir . '/*.json') ?: [] as $existing) {
-                if (!isset($tables[basename($existing)])) {
-                    @unlink($existing); // yedekte olmayan tablo boş başlar
-                }
-            }
-        };
-        if ($this->store !== null) {
-            $this->store->transaction($names, static function () use ($replace): void {
-                $replace();
-            });
-        } else {
-            $replace();
->>>>>>> origin/main
         }
         $this->audit->record($admin, 'restore', 'backup', null, ['automatic_backup' => basename($auto)], ['files' => count($tables)]);
 
         return basename($auto);
     }
 
-<<<<<<< HEAD
     /** Tablo: satır listesi, her satır kimlikli bir nesne. */
-=======
-    /** Tablo: satır listesi, her satır kimlikli bir nesne (iç sayaç tablosu _sequences kimliksiz tek satırdır). */
->>>>>>> origin/main
     private static function isTable(string $name, mixed $data): bool
     {
         if (!is_array($data) || !array_is_list($data)) {
             return false;
         }
         foreach ($data as $row) {
-<<<<<<< HEAD
             if (!is_array($row) || !is_int($row['id'] ?? null)) {
-=======
-            if (!is_array($row) || ($name !== '_sequences.json' && !is_int($row['id'] ?? null))) {
->>>>>>> origin/main
                 return false;
             }
         }
@@ -197,16 +146,10 @@ final class BackupService
         if ($zip->open($path, ZipArchive::OVERWRITE) !== true) {
             throw new RuntimeException('Yedek dosyası açılamadı.');
         }
-<<<<<<< HEAD
         $dump = $this->pdoStore()->dump();
         $files = array_keys($dump);
         foreach ($dump as $table => $rows) {
             $zip->addFromString($table . '.json', json_encode($rows, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
-=======
-        $files = glob($this->dataDir . '/*.json') ?: [];
-        foreach ($files as $file) {
-            $zip->addFile($file, basename($file));
->>>>>>> origin/main
         }
         $zip->close();
 
@@ -215,7 +158,6 @@ final class BackupService
 
         return [$bytes, count($files)];
     }
-<<<<<<< HEAD
 
     private function pdoStore(): \App\Core\Storage\PdoStore
     {
@@ -225,6 +167,4 @@ final class BackupService
 
         return $this->store;
     }
-=======
->>>>>>> origin/main
 }

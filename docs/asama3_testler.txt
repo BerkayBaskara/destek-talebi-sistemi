@@ -1,0 +1,204 @@
+Aşama 3 testleri — MySQL/MariaDB sürümü
+Destek Talebi ve Dinamik SLA Yönetim Sistemi
+Ortam: PHP 8.3.6, MariaDB 10.11 (InnoDB, utf8mb4), PHPUnit 11.5, PHPStan 2. Otomatik testler canlı veritabanından ayrı
+destek_talebi_test veritabanında çalışır; her testten önce tablolar boşaltılır (tests/Support/TestDatabase.php).
+Aşama 2'deki bütün senaryolar (asama2_testler.txt) MySQL üzerinde yeniden çalıştırıldı; bu belge yalnız Aşama 3'te eklenen
+ya da Aşama 3'te sonucu değişen testleri listeler. Son çalıştırma: 18.12.2026.
+
+Test seviyesi                       Amacı
+
+Unit Test                           MySQL depo (repository) sınıflarının tek başına doğruluğu
+Integration Test                    Servis + depo + gerçek veritabanının birlikte doğruluğu
+Database Test                       Şema, kısıtlar (FK, UNIQUE, CHECK, ENUM), transaction ve veri bütünlüğü
+Migration Test                      Kurulumun ve JSON'dan MySQL'e aktarımın doğruluğu ve tekrarlanabilirliği
+Security Test                       SQL enjeksiyonu ve OWASP ZAP taraması
+Performance Test                    Eşzamanlı okuma ve yazma yükü (MySQL üzerinde)
+UI Test                             Güvenlik başlıkları (CSP) sonrası arayüzün bozulmaması
+Regression Test                     JSON'dan MySQL'e geçişin eski özellikleri bozmaması
+Acceptance Test                     Teslim paketinin başka bilgisayarda kurulup çalışması
+
+Kullanılan araçlar:
+
+Araç                                Kullanım
+
+PHPUnit 11                          Unit, Integration, Database ve Regression (449 test)
+PHPStan 2                           Statik kod analizi
+MariaDB 10.11 / mysql istemcisi     Kısıt, kurulum ve aktarım denemeleri
+k6 0.54                             Eşzamanlı okuma ve yazma yükü
+OWASP ZAP 2.16.1                    Web güvenlik taraması (anonim ve yönetici oturumu)
+Playwright (Chromium)               Tarayıcıda CSP ve JavaScript hatası denetimi
+curl                                SQL enjeksiyonu ve hata sayfası denemeleri
+
+Kullanılmayanlar: Burp Suite, JMeter, Postman, GitHub Actions.
+
+
+1. Veritabanı kurulumu ve bağlantı testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+DB-001      schema.sql                          Şemanın kurulması                               21 tablo oluşmalı                                                           Geçti – 21 tablo, hepsi InnoDB ve utf8mb4_unicode_ci
+DB-002      bin/kur.php                         Boş sunucuda ilk kurulum                        Veritabanı, tablolar ve hazır veri oluşmalı                                 Geçti – 9 kullanıcı, 4 kategori, 28 talep, 42 yanıt, 82 bildirim
+DB-003      bin/kur.php                         Kurulumu ikinci kez çalıştırma                  Çift kayıt olmadan aynı duruma dönmeli                                      Geçti – ikinci çalıştırmada sayılar aynı (9/4/28/42/82)
+DB-004      bin/kur.php --bos                   Yalnız şema kurulumu                            Tablolar boş oluşmalı                                                       Geçti – bütün tablolar 0 satır
+DB-005      schema.sql + seed.sql               mysql istemcisiyle elle kurulum (README)        Aynı veri yüklenmeli                                                        Geçti – 21 tablo; 9 kullanıcı, 28 talep, 42 yanıt, 82 bildirim
+DB-006      Installer.php                       Veritabanı yokken ilk web isteği                Otomatik kurulum yapılmalı                                                  Geçti – ilk istek 200, veritabanı hazır veriyle kuruldu
+DB-007      Database.php                        Yanlış şifreyle bağlanma                        Kontrollü hata                                                              Geçti – "Veritabanına bağlanılamadı … 1045", çıkış kodu 1
+DB-008      Database.php                        Kapalı/yanlış port                              Kontrollü hata                                                              Geçti – "Connection refused" + WAMP/XAMPP yönlendirmesi, çıkış kodu 1
+DB-009      public/index.php                    Veritabanı kapalıyken sayfa açma                Kullanıcıya anlaşılır hata sayfası                                          Geçti – 503, "Veritabanı bağlantısı yok" sayfası, ayrıntı sızmadı
+DB-010      bin/baglanti-bul.php                Çalışan sunucunun portunu bulma                 Doğru port ve kurulum durumu                                                Geçti – "BAGLANTI 3306 kurulu"; port yoksa çıkış kodu 1
+DB-011      config/database.php                 Teslim bağlantı ayarı                           root / şifresiz, ortam değişkeniyle değişebilir                             Geçti – root, şifre boş; DB_PORT ve DB_NAME ile ezildi
+DB-012      schema.sql                          Türkçe karakter saklama                         Karakterler bozulmamalı                                                     Geçti – "Çelik", "Şahin" UTF-8 olarak saklandı (HEX C387…, C59E…)
+
+
+2. Veri bütünlüğü (kısıt) testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+INT-001     schema.sql                          Olmayan kategoriyle talep ekleme                Yabancı anahtar engellemeli                                                 Geçti – 1452, fk_tickets_category
+INT-002     schema.sql                          Talebi/yanıtı olan kullanıcıyı silme            Yabancı anahtar engellemeli                                                 Geçti – 1451, fk_replies_user
+INT-003     schema.sql                          Aynı müşteri numarası                           UNIQUE engellemeli                                                          Geçti – 1062, uq_users_customer_no
+INT-004     schema.sql                          Aynı talep kodu                                 UNIQUE engellemeli                                                          Geçti – 1062, uq_tickets_code
+INT-005     schema.sql                          Negatif toplam puan                             CHECK engellemeli                                                           Geçti – 4025, ck_users_points
+INT-006     schema.sql                          0 saatlik varsayılan SLA                        CHECK engellemeli                                                           Geçti – 4025, ck_priorities_sla
+INT-007     schema.sql                          Tanımsız talep durumu                           ENUM engellemeli                                                            Geçti – 1265 (STRICT_TRANS_TABLES)
+INT-008     schema.sql                          Talep silinince bağlı kayıtlar                  Yanıt ve günlük birlikte silinmeli                                          Geçti – ON DELETE CASCADE: yanıt 1 → 0, günlük 0
+INT-009     CatalogService.php                  Talebi olan kategoriyi silme                    Silinmemeli, anlaşılır mesaj                                                Geçti – 422 "Bu kategoride talepler olduğu için silinemez…"
+INT-010     MysqlAttemptRepository.php          190 karakterden uzun müşteri numarası           Normal hatalı giriş gibi işlenmeli                                          Geçti – 422; anahtar SHA-256 özetine çevrildi (önce 500)
+INT-011     Feature testleri                    Yabancı anahtar açık özellik testleri           Var olmayan kimlik yazılmamalı                                              Geçti – 4 testteki sahte kimlik bulundu, testler düzeltildi
+
+
+3. Transaction ve eşzamanlılık testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+TRX-001     PdoStore.php                        İşlem içinde hata                               Geri alınmalı (rollback)                                                    Geçti – işlem içinde 83, hata sonrası 82 (değişiklik yok)
+TRX-002     PdoStore.php                        Başarılı işlem                                  Kaydedilmeli (commit)                                                       Geçti – 82 → 83
+TRX-003     PdoStore.php                        Kilitlenme (1213) bir-iki kez                   İşlem yeniden denenmeli                                                     Geçti – 3. denemede başarılı
+TRX-004     PdoStore.php                        Kilitlenme sürekli                              3 denemeden sonra hata                                                      Geçti – 3 deneme, sonra 1213 hatası iletildi
+TRX-005     PdoStore.php                        Tablo kilit sırası                              Kilitler alfabetik alınmalı                                                 Geçti – SELECT … FOR UPDATE, tablolar sıralı; READ COMMITTED
+TRX-006     ConcurrencyTest.php                 10 personel aynı talebi aynı anda alma          Yalnız biri almalı                                                          Geçti – 1 başarılı, 9 ConflictException (ayrı PHP süreçleri)
+TRX-007     ConcurrencyTest.php                 Kapasite 3, 10 eşzamanlı alma                   Kapasite aşılmamalı                                                         Geçti – tam 3 atandı, 7 havuzda kaldı
+TRX-008     MysqlTicketRepository.php           assignIfUnassigned ikinci çağrı                 Başarısız olmalı                                                            Geçti – ikinci çağrı false; iptal/olmayan talep de reddedildi
+TRX-009     MysqlTicketRepository.php           saveIfStatus (karşılaştır-ve-yaz)               Durum değiştiyse yazmamalı                                                  Geçti – durum ya da personel farklıysa yazılmadı
+TRX-010     MysqlUserRepository.php             Giriş zamanını yazma                            Başka alanı ezmemeli                                                        Geçti – yalnız last_login_at güncellendi
+TRX-011     tests/Load/k6-yazma-testi.js        50 kullanıcı 60 sn talep açma                   Kayıp ve çift kayıt olmamalı                                                Geçti – 1.641 talep; 1.669 talebin 1.669 kodu farklı
+TRX-012     tests/Load/k6-yazma-testi.js        Yük altında otomatik atama                      Kapasite aşılmamalı                                                         Geçti – P000001 3/3, P000002 3/3, P000003 4/4; kalan havuzda
+TRX-013     tests/Load/k6-yazma-testi.js        Yük altında bağlı kayıtlar                      Her talebin yanıtı ve günlüğü olmalı                                        Geçti – eksik replies / ticket_logs kaydı 0
+
+
+4. Depo (repository) testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+REP-001     MysqlTicketRepository.php           Kaydet ve bul                                   Aynı veri dönmeli                                                           Geçti – test_save_and_find_round_trip
+REP-002     MysqlTicketRepository.php           Var olan talebi güncelleme                      Yeni kayıt açılmamalı                                                       Geçti – test_save_existing_updates
+REP-003     MysqlTicketRepository.php           Havuz listesi                                   Atanmamış bekleyenler, en eskisi önce                                       Geçti – test_pool_contains_only_unassigned_pending_oldest_first
+REP-004     MysqlTicketRepository.php           Müşteriye ve personele göre arama               Doğru talepler                                                              Geçti – test_find_by_creator_and_agent
+REP-005     MysqlTicketRepository.php           Personelin aktif talep sayısı                   Doğru sayı                                                                  Geçti – test_count_active_by_agent
+REP-006     MysqlUserRepository.php             Müşteri numarasıyla bulma                       Doğru kullanıcı                                                             Geçti – test_save_then_find_by_customer_no
+REP-007     MysqlUserRepository.php             Role göre listeleme                             Yalnız o rol                                                                Geçti – test_find_by_role
+REP-008     MysqlCatalogRepositories            Kategoriler                                     Doğru okuma/yazma                                                           Geçti – test_categories
+REP-009     MysqlCatalogRepositories            Kategori × öncelik SLA kuralı                   Doğru kural bulunmalı                                                       Geçti – test_sla_policy_lookup_by_category_and_priority
+REP-010     MysqlCatalogRepositories            Yanıt sırası                                    Eskiden yeniye                                                              Geçti – test_replies_sorted_oldest_first
+REP-011     MysqlCatalogRepositories            Talep günlüğü                                   Kayıtlar doğru                                                              Geçti – test_ticket_logs
+
+
+5. Veri taşıma (migration) testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+MIG-001     bin/json-tasi.php                   Aşama 2 JSON verisini MySQL'e aktarma           Bütün satırlar aktarılmalı                                                  Geçti – 18 tablo, 437 satır; JSON ile tablo sayıları farkı 0
+MIG-002     bin/json-tasi.php                   Aktarımı ikinci kez çalıştırma                  Çift kayıt oluşmamalı                                                       Geçti – 10 kullanıcı, 28 talep; çift talep kodu 0
+MIG-003     PdoStore.php (restore)              Kimliklerin korunması                           Eski kimlikler aynı kalmalı                                                 Geçti – kimlikler aynen yazıldı, AUTO_INCREMENT devam etti
+MIG-004     001-json-den-mysql-e.md             Migration sırası belgesi                        Çalıştırma sırası açık olmalı                                               Geçti – schema.sql → json-tasi.php → seed-uret.php
+MIG-005     bin/seed-uret.php                   Örnek verinin SQL dökümü                        seed.sql yeniden yüklenebilmeli                                             Geçti – dökümden kurulumda aynı sayılar (DB-005)
+
+
+6. Güvenlik testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+SQL-001     AuthController.php                  Girişte ' OR '1'='1                             Giriş reddedilmeli                                                          Geçti – 422, oturum açılmadı
+SQL-002     AuthController.php                  Girişte M100001' -- ve M100001'#                Giriş reddedilmeli                                                          Geçti – 422
+SQL-003     AdminController.php                 Aramada ' OR 1=1 -- ve %' OR '1'='1             Ek kayıt dönmemeli                                                          Geçti – 0 talep (eşleşmeyen aramayla aynı)
+SQL-004     AdminController.php                 Aramada UNION SELECT … FROM users               Veri sızmamalı                                                              Geçti – 0 talep, şifre özeti sızıntısı 0
+SQL-005     AdminController.php                 Durum/personel filtresine enjeksiyon            Etkisiz olmalı                                                              Geçti – geçersiz durum yok sayıldı, personel tam sayıya çevrildi
+SQL-006     Router.php                          Adreste /talepler/1' OR 1=1                     Kontrollü yanıt                                                             Geçti – 404
+SQL-007     PdoStore.php                        Tablo adına enjeksiyon                          Reddedilmeli                                                                Geçti – "Geçersiz tablo/sütun adı", users tablosu duruyor
+SQL-008     PdoStore.php                        Değerde x'); DROP TABLE users; --               Metin olarak saklanmalı                                                     Geçti – metin aynen kaydedildi, users 9 satır
+SQL-009     Database.php                        Parametreli sorgu                               Gerçek prepared statement                                                   Geçti – bütün sorgular ?, ATTR_EMULATE_PREPARES kapalı
+ZAP-001     OWASP ZAP (anonim)                  Giriş yapmadan aktif tarama                     Gerçek açık olmamalı                                                        Geçti – 1 hata bulundu (INT-010), düzeltme sonrası yalnız 2 bilgi notu
+ZAP-002     OWASP ZAP (yönetici)                Yönetici oturumuyla aktif tarama                Gerçek açık olmamalı                                                        Geçti – 1 hata bulundu (INT-009), düzeltme sonrası 500 yok
+ZAP-003     Kernel.php                          Content-Security-Policy başlığı                 Başlık olmalı                                                               Geçti – eklendi; satır içi script/stil dosyalara taşındı
+ZAP-004     public/index.php                    X-Powered-By başlığı                            Sürüm bilgisi sızmamalı                                                     Geçti – başlık kaldırıldı (.htaccess dahil)
+ZAP-005     public/index.php                    Statik dosyada nosniff                          Başlık olmalı                                                               Geçti – CSS/JS/görsellerde X-Content-Type-Options
+ZAP-006     OWASP ZAP                           Path Traversal uyarısı (gerekce, personel)      Elle doğrulanmalı                                                           Yanlış alarm – ../etc/passwd, win.ini denendi, dosya içeriği yok
+ZAP-007     OWASP ZAP                           Olası XSS uyarısı (rapor filtreleri)            Elle doğrulanmalı                                                           Yanlış alarm – <script> ve onmouseover kaçışlı yazıldı
+ZAP-008     OWASP ZAP                           SQL/komut enjeksiyonu, RFI, kalıcı XSS          Bulgu olmamalı                                                              Geçti – bulgu yok; raporlar docs/zap/
+
+
+7. Performans ve yük testleri
+
+Not: Aşama 3 yük testi 2 çekirdekli Linux ortamında PHP yerleşik sunucusuyla (16 işçi) yapıldı. Aşama 2 ölçümü
+Windows/Apache'de yapıldığından istek/sn değerleri karşılaştırılamaz; karşılaştırılabilir olan hata oranıdır (iki aşamada da %0).
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+PERF-016    tests/Load/k6-yuk-testi.js          100 eşzamanlı kullanıcı (MySQL)                 Hata oranı ölçülmeli                                                        Geçti – 9.088 istek, hata %0, p95 1,81 sn
+PERF-017    tests/Load/k6-yuk-testi.js          500 eşzamanlı kullanıcı (MySQL)                 Sistem davranışı ölçülmeli                                                  Geçti – 10.203 istek, hata %0, p95 5,24 sn
+PERF-018    tests/Load/k6-yuk-testi.js          1.000 eşzamanlı kullanıcı (MySQL)               Darboğaz belirlenmeli                                                       Geçti – 9.373 istek, hata %0; darboğaz bcrypt ve 2 çekirdek
+PERF-019    tests/Load/k6-yazma-testi.js        50 kullanıcı sürekli talep açma                 Hata oranı ölçülmeli                                                        Geçti – 5.123 istek, hata %0, 3.332/3.332 kontrol, p95 1,11 sn
+PERF-020    PerformanceScenarioTest.php         10.000 talepte rapor (MySQL)                    < 5 saniye                                                                  Geçti – 5 sn sınırının altında
+PERF-021    PerformanceScenarioTest.php         100 ardışık istek (MySQL)                       Hata olmamalı                                                               Geçti – 100/100
+PERF-022    curl                                Yüksüz tek istek süresi                         Ölçülmeli                                                                   Geçti – sayfalar 5–9 ms, giriş 74 ms (şifre doğrulaması)
+
+
+8. Arayüz testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+UI-001      views/*                             CSP sonrası 17 sayfa, 3 rol                     Sayfalar bozulmamalı                                                        Geçti – 17/17 sayfa 200, CSP ihlali 0, JS hatası 0
+UI-002      public/assets/kayit.js              Kayıt formundaki soru seçimi                    Dış dosyadan çalışmalı                                                      Geçti – kendi sorusunu yaz seçeneği açıldı/kapandı
+UI-003      public/assets/app.css               Satır içi stil kaldırılan formlar               Görünüm aynı kalmalı                                                        Geçti – yönetici formları yan yana (display:inline)
+UI-004      public/assets/ui.js                 Talep sonrası ilerleme çubuğu                   Süre doğru olmalı                                                           Geçti – 5 sn animasyon, yönlendirme çalıştı
+
+
+9. Regresyon testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+REG-001     tests/ (PHPUnit)                    Bütün Aşama 2 testleri MySQL üzerinde           Hepsi geçmeli                                                               Geçti – 449 test, 2733 doğrulama, 1 atlandı, 0 hata (2 dk 40 sn)
+REG-002     PHPStan                             Statik analiz                                   Hata olmamalı                                                               Geçti – No errors
+REG-003     SubcategoryAndFieldTypesTest        Alt kategori oluşturma                          —                                                                           Atlandı – özellik yönetici ekranından kaldırıldı
+REG-004     admin_audit_logs                    Yedek indirme denetim kaydı                     Kayıt yazılmalı                                                             Geçti – entity_id NOT NULL hatası bulundu, NULL kabul eder yapıldı
+REG-005     work_hours                          Molasız takvim içe aktarma                      Kabul edilmeli                                                              Geçti – 500 hatası bulundu, mola alanları NULL kabul eder yapıldı
+REG-006     tickets / ticket_logs               Kodu ya da eski durumu boş kayıt                Kaydedilmeli                                                                Geçti – code, original_deadline, old_status NULL kabul eder
+REG-007     TicketServiceTest.php               Aynı müşteri numarası iki kez                   Test verisi doğru olmalı                                                    Geçti – UNIQUE kısıtı test hatasını yakaladı, test düzeltildi
+REG-008     AttachmentService.php               PDF ek türü (Aşama 2 kalıntısı)                 Kodla uyumlu olmalı                                                         Geçti – testler ve etiketler FR-02'ye uyarlandı
+
+
+10. Kabul ve teslim testleri
+
+No          Dosya                               Test senaryosu                                  Beklenen sonuç                                                              Sonuç
+
+ACC-001     Teslim zip'i                        Zip'ten sıfırdan kurulum                        Hazır veriyle açılmalı                                                      Geçti – kur.php OK; 9 kullanıcı, 28 talep
+ACC-002     Teslim zip'i                        3 rolle giriş ve ana sayfalar                   Hepsi açılmalı                                                              Geçti – girişler 302; yönetici, personel, müşteri sayfaları 200
+ACC-003     Teslim zip'i                        Zip bütünlüğü                                   Bozuk dosya olmamalı                                                        Geçti – unzip -t hatasız
+ACC-004     Kullanıcı bilgisayarı (WAMP)        Windows + WAMP MariaDB ile çalıştırma           Uygulama açılmalı                                                           Geçti – WAMP MariaDB (port 3307) ile kuruldu, girişler ve sayfalar açıldı
+ACC-005     baslat.bat / veritabani-ac.bat      Genel sürümle çift tıklayarak başlatma          Port bulunup uygulama açılmalı                                              Denenecek – Windows'ta henüz denenmedi
+ACC-006     Uygulama                            MySQL 8 üzerinde çalıştırma                     Çalışmalı                                                                   Denenmedi – yalnız MariaDB 10.11
+
+
+11. Aşama 2'de "Aşama 3" olarak bırakılan satırların karşılığı
+
+Aşama 2 No  Aşama 2 senaryosu                   Aşama 3 karşılığı
+
+SEC-010     SQL Injection denemesi              SQL-001 … SQL-008
+SEC-011     Parametreli sorgu                   SQL-009
+SEC-017     Geçerli DB bağlantısı               DB-002, DB-010
+SEC-018     Hatalı DB bilgileri                 DB-007, DB-008, DB-009
+SEC-019     Migration çalıştırma                DB-001, DB-004, MIG-004
+SEC-020     Migration ikinci kez çalıştırma     DB-003, MIG-002
+SEC-021-025 JsonStore testleri                  Kaldırıldı – JsonStore yerine PdoStore (TRX-001 … TRX-005)
+SEC-026     JSON'dan MySQL'e aktarım            MIG-001, MIG-003
+SEC-027     Aynı veriyi tekrar aktarma          MIG-002

@@ -25,11 +25,7 @@ final class SecurityAndLimitsTest extends FeatureTestCase
 
         $bad = $this->post('/yonetici/ayarlar/dosya', ['max_image_mb' => '0', 'max_video_mb' => '500', 'max_count' => '3']);
         self::assertSame(422, $bad->status);
-<<<<<<< HEAD
         self::assertStringContainsString('Görsel sınırı 1 ile 20 MB arasında olmalı.', $bad->body);
-=======
-        self::assertStringContainsString('Görsel/PDF sınırı 1 ile 20 MB arasında olmalı.', $bad->body);
->>>>>>> origin/main
         self::assertStringContainsString('Video sınırı 1 ile 200 MB arasında olmalı.', $bad->body);
 
         self::assertSame(302, $this->post('/yonetici/ayarlar/dosya', ['max_image_mb' => '2', 'max_video_mb' => '20', 'max_count' => '2'])->status);
@@ -37,11 +33,7 @@ final class SecurityAndLimitsTest extends FeatureTestCase
 
         $this->loginAs($this->registerCustomer(), self::PASSWORD);
         $form = $this->get('/talepler/yeni')->body;
-<<<<<<< HEAD
         self::assertStringContainsString('en fazla 2 dosya; görsel 2 MB, video 20 MB', $form);
-=======
-        self::assertStringContainsString('en fazla 2 dosya; görsel/PDF 2 MB, video 20 MB', $form);
->>>>>>> origin/main
         self::assertSame(2, $this->kernel->attachmentService()->maxFiles());
     }
 

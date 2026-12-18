@@ -8,11 +8,7 @@ use App\Core\Clock\FixedClock;
 use App\Exception\ValidationException;
 use App\Model\Enum\Role;
 use App\Model\User;
-<<<<<<< HEAD
 use App\Repository\Mysql\MysqlAttachmentRepository;
-=======
-use App\Repository\Json\JsonAttachmentRepository;
->>>>>>> origin/main
 use App\Service\AttachmentService;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
@@ -25,11 +21,7 @@ final class AttachmentServiceTest extends TestCase
 
     private string $work;
     private string $uploads;
-<<<<<<< HEAD
     private MysqlAttachmentRepository $repo;
-=======
-    private JsonAttachmentRepository $repo;
->>>>>>> origin/main
     private User $user;
 
     protected function setUp(): void
@@ -37,11 +29,7 @@ final class AttachmentServiceTest extends TestCase
         $this->work = sys_get_temp_dir() . '/att_' . bin2hex(random_bytes(4));
         $this->uploads = $this->work . '/uploads';
         mkdir($this->uploads, 0775, true);
-<<<<<<< HEAD
         $this->repo = new MysqlAttachmentRepository($this->makeStore());
-=======
-        $this->repo = new JsonAttachmentRepository($this->makeStore());
->>>>>>> origin/main
         $this->user = new User(5, 'M100001', 'x', Role::Customer, 'Ahmet', 'Yılmaz', 'S', 'C');
     }
 
@@ -93,22 +81,13 @@ final class AttachmentServiceTest extends TestCase
         return (string) ob_get_clean();
     }
 
-<<<<<<< HEAD
     public function test_accepts_jpg_png(): void
-=======
-    public function test_accepts_jpg_png_pdf(): void
->>>>>>> origin/main
     {
         $service = $this->service();
 
         self::assertSame('image/jpeg', $service->store(1, $this->user, $this->file('foto.jpg', self::image('jpg')))->fileType);
         self::assertSame('image/png', $service->store(1, $this->user, $this->file('ekran.png', self::image('png')))->fileType);
-<<<<<<< HEAD
         self::assertCount(2, $this->repo->findByTicket(1));
-=======
-        self::assertSame('application/pdf', $service->store(1, $this->user, $this->file('fatura.pdf', "%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n"))->fileType);
-        self::assertCount(3, $this->repo->findByTicket(1));
->>>>>>> origin/main
     }
 
     public function test_rejects_php_disguised_as_jpg(): void
@@ -117,11 +96,7 @@ final class AttachmentServiceTest extends TestCase
             $this->service()->store(1, $this->user, $this->file('sahte.jpg', '<?php echo "hack"; ?>'));
             self::fail('Sahte dosya reddedilmeliydi.');
         } catch (ValidationException $e) {
-<<<<<<< HEAD
             self::assertSame('Yalnız JPG, PNG, MP4 ve WebM dosyaları yüklenebilir.', $e->errors()['ekler']);
-=======
-            self::assertSame('Yalnız JPG, PNG, PDF, MP4 ve WebM dosyaları yüklenebilir.', $e->errors()['ekler']);
->>>>>>> origin/main
         }
         self::assertSame([], glob($this->uploads . '/*'));
     }

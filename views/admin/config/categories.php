@@ -35,7 +35,7 @@ $fieldError = static fn (string $row, string $f): string => isset($errors[$row][
                         <?= $fieldError($row, 'active') ?>
                     </td>
                     <td><button type="submit" class="btn btn-light" form="<?= e($form) ?>">Kaydet</button>
-                        <form method="post" action="/yonetici/kategoriler/<?= e($row) ?>/sil" class="inline-form" style="display:inline" data-confirm="Bu kategoriyi silmek istediğinize emin misiniz?">
+                        <form method="post" action="/yonetici/kategoriler/<?= e($row) ?>/sil" class="inline-form" data-confirm="Bu kategoriyi silmek istediğinize emin misiniz?">
                             <?= $csrfField() ?>
                             <button type="submit" class="btn btn-light">Sil</button>
                         </form>

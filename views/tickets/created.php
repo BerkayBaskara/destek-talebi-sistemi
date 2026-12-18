@@ -12,7 +12,7 @@
     <p class="muted" data-countdown="<?= e($seconds) ?>" data-countdown-url="/talepler">
         <span data-countdown-number><?= e($seconds) ?></span> saniye içinde taleplerinizin listesine yönlendirileceksiniz.
     </p>
-    <div class="progress" aria-hidden="true"><div class="progress-bar" style="animation-duration: <?= e($seconds) ?>s"></div></div>
+    <div class="progress" aria-hidden="true"><div class="progress-bar"></div></div>
     <p class="success-links">
         <a href="/talepler">Taleplerime dön</a> · <a href="/talepler/<?= e($ticket->id) ?>">Talebi görüntüle</a>
     </p>

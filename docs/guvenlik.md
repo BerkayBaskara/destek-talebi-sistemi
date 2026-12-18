@@ -14,9 +14,11 @@
 | 10 | Eşzamanlılık (yarış durumu) | Sağlandı | Kritik işlemler `transaction()` içinde `SELECT … FOR UPDATE` ile kilitlenir (tablolar alfabetik sırayla → deadlock'a karşı), deadlock olursa en çok 3 kez yeniden denenir. Bkz. `docs/test-raporu.md` → eşzamanlılık denemesi. |
 | 11 | Yedek geri yükleme | Sağlandı | Zip içeriği doğrulanır (dosya adı, boyut sınırı, aktif yönetici şartı), geri yüklemeden önce otomatik yedek alınır, tek işlemde yazılır. |
 | 12 | Veritabanı hesabı | Kabul edilen risk | Ödev yönergesi gereği yerel geliştirme ortamında `root` / şifresiz kullanılır. **Canlı sunucuda kullanılmamalı**; şifre `config/database.php` içine yazılmaz, `DB_PASS` ortam değişkeniyle verilir. |
-| 13 | Hata mesajları | Sağlandı | Veritabanı bağlantı hatasında kullanıcıya yalnız genel açıklama gösterilir (SQL/parola sızmaz). |
+| 13 | Hata mesajları | Sağlandı | Veritabanı bağlantı hatasında kullanıcıya yalnız genel açıklama gösterilir (SQL/parola sızmaz). ZAP'ın bulduğu iki 500 hatası (çok uzun müşteri numarası, talebi olan kategoriyi silme) düzeltildi. |
+| 14 | Güvenlik başlıkları | Sağlandı | `Content-Security-Policy` (script ve stil yalnız kendi sunucudan, satır içi yok, `frame-ancestors 'none'`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` (statik dosyalar dahil), `Referrer-Policy: same-origin`; `X-Powered-By` kaldırıldı. |
+| 15 | Otomatik güvenlik taraması | Yapıldı | OWASP ZAP 2.16.1, anonim ve yönetici oturumlu aktif tarama (17.12.2026). Gerçek bulgular düzeltildi, yanlış alarmlar elle doğrulandı; ayrıntı `docs/test-raporu.md` → "Güvenlik taraması". |
 
 ## Bilinen eksikler
-- HTTPS ve güvenlik başlıkları (CSP vb.) sunucu ayarına bırakıldı (yerel `php -S` ile HTTP).
+- HTTPS sunucu ayarına bırakıldı (yerel `php -S` ile HTTP); `Strict-Transport-Security` başlığı bu yüzden gönderilmez.
 - Veritabanı kullanıcısı için en az yetki ilkesi (yalnız `SELECT/INSERT/UPDATE/DELETE`) uygulanmadı; bkz. madde 12.
-- Otomatik güvenlik tarayıcısı (ör. OWASP ZAP) çalıştırılmadı.
+- ZAP aktif taraması yönetici oturumunda 10 dakikalık süre sınırıyla çalıştırıldı; müşteri ve personel oturumlarıyla ayrıca taranmadı (rol yetkileri özellik testleriyle sınanır). Burp Suite kullanılmadı.

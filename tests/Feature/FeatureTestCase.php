@@ -23,10 +23,7 @@ abstract class FeatureTestCase extends TestCase
     protected ArraySession $session;
     protected FixedClock $clock;
     protected Kernel $kernel;
-<<<<<<< HEAD
     protected \App\Core\Storage\PdoStore $store;
-=======
->>>>>>> origin/main
 
     protected function setUp(): void
     {
@@ -41,10 +38,7 @@ abstract class FeatureTestCase extends TestCase
 
         $this->clock = new FixedClock(new DateTimeImmutable('2026-11-09 10:00', new DateTimeZone('Europe/Istanbul')));
         $this->session = new ArraySession();
-<<<<<<< HEAD
         $this->store = \Tests\Support\TestDatabase::fresh();
-=======
->>>>>>> origin/main
         $this->bootKernel();
     }
 
@@ -56,11 +50,7 @@ abstract class FeatureTestCase extends TestCase
     /** Aynı kök, saat ve oturumla Kernel'i yeniden kurar (yeni bir HTTP isteği gibi). */
     protected function bootKernel(): void
     {
-<<<<<<< HEAD
         $this->kernel = new Kernel($this->root, $this->clock, $this->session, $this->store);
-=======
-        $this->kernel = new Kernel($this->root, $this->clock, $this->session);
->>>>>>> origin/main
     }
 
     protected function get(string $uri): Response
@@ -85,7 +75,6 @@ abstract class FeatureTestCase extends TestCase
     protected const PASSWORD = 'gizliSifre1!';
 
     /** Yeni müşteri kaydeder, müşteri numarasını döner (şifre: self::PASSWORD). */
-<<<<<<< HEAD
     /** Veritabanında gerçekten var olan bir müşterinin kimliği (talep sahibi olarak; yabancı anahtar şartı). */
     protected function creatorId(): int
     {
@@ -95,8 +84,6 @@ abstract class FeatureTestCase extends TestCase
         return (int) $user->id;
     }
 
-=======
->>>>>>> origin/main
     protected function registerCustomer(string $name = 'Ahmet'): string
     {
         return $this->kernel->authService()

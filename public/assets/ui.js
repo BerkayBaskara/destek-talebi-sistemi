@@ -157,6 +157,10 @@
     if (countdown) {
         var left = parseInt(countdown.getAttribute('data-countdown'), 10);
         var number = countdown.querySelector('[data-countdown-number]');
+        var bar = document.querySelector('.progress-bar');
+        if (bar) {
+            bar.style.animationDuration = left + 's'; // CSP satır içi stile izin vermediği için süre buradan verilir
+        }
         var timer = window.setInterval(function () {
             left -= 1;
             if (left <= 0) {

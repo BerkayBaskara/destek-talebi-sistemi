@@ -7,11 +7,7 @@ namespace App\Repository;
 use App\Model\Enum\Role;
 use App\Model\User;
 
-<<<<<<< HEAD
 /** Kullanıcı verisine erişim. Uygulama: MysqlUserRepository. */
-=======
-/** Kullanıcı verisine erişim. Aşama 2: JsonUserRepository, Aşama 3: MySqlUserRepository. */
->>>>>>> origin/main
 interface UserRepositoryInterface
 {
     public function findById(int $id): ?User;

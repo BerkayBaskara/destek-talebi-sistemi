@@ -61,7 +61,7 @@ final class CatalogController
         try {
             $this->kernel->catalogService()->deleteCategory($admin, $id);
         } catch (ValidationException $e) {
-            return $this->categoriesView([], [], 422);
+            return $this->categoriesView([], [(string) $id => $e->errors()], 422);
         }
 
         return $this->saved('/yonetici/kategoriler');

@@ -27,6 +27,7 @@ final class CatalogService
         private readonly SlaPolicyRepositoryInterface $policies,
         private readonly AuditLogger $audit,
         private readonly ?CategoryFieldRepositoryInterface $fields = null,
+        private readonly ?\App\Repository\TicketRepositoryInterface $tickets = null,
     ) {
     }
 
@@ -105,9 +106,15 @@ final class CatalogService
         return $category;
     }
 
+    /** @throws ValidationException talebi olan kategori silinmez (talepler yabancı anahtarla kategoriye bağlıdır) */
     public function deleteCategory(User $admin, int $id): void
     {
         $current = $this->categories->findById($id) ?? throw new \App\Exception\NotFoundException('Kategori bulunamadı.');
+        foreach ($this->tickets?->findAll() ?? [] as $ticket) {
+            if ($ticket->categoryId === $id) {
+                throw new ValidationException(['name' => 'Bu kategoride talepler olduğu için silinemez. Kategoriyi pasif yapabilirsiniz.']);
+            }
+        }
         foreach ($this->fields?->forCategory($id) ?? [] as $field) {
             $this->fields?->remove($field['id']);
         }

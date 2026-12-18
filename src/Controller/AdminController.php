@@ -13,11 +13,7 @@ use App\Model\Ticket;
 use App\Service\ReportService;
 use App\Service\TicketService;
 
-<<<<<<< HEAD
 /** Yönetici ekranları: tüm talepler (filtre + arama) ve özet rapor. */
-=======
-/** Yönetici ekranları: tüm talepler (filtre + arama) ve Aşama 2 özet raporu. */
->>>>>>> origin/main
 final class AdminController
 {
     public function __construct(
