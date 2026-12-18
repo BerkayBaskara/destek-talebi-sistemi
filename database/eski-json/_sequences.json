@@ -1,0 +1,22 @@
+[
+    {
+        "users": 10,
+        "work_hours": 7,
+        "holidays": 27,
+        "priorities": 5,
+        "categories": 6,
+        "sla_policies": 1,
+        "tickets": 28,
+        "replies": 42,
+        "ticket_logs": 104,
+        "ticket_activities": 61,
+        "notifications": 116,
+        "category_staff": 12,
+        "category_fields": 2,
+        "staff_leaves": 1,
+        "escalations": 4,
+        "runtime_state": 1,
+        "attempts": 3,
+        "admin_audit_logs": 11
+    }
+]

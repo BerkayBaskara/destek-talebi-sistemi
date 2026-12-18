@@ -1,0 +1,1046 @@
+[
+    {
+        "id": 1,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 4,
+        "message": "Size yeni bir talep atandı: #U7E8RF Yazıcıdan çıktı alamıyorum",
+        "created_at": "2026-11-20T02:13:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 2,
+        "user_id": 2,
+        "type": "status",
+        "ticket_id": 4,
+        "message": "#U7E8RF talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-20T02:33:46+03:00",
+        "read_at": "2026-11-28T08:56:39+03:00"
+    },
+    {
+        "id": 3,
+        "user_id": 2,
+        "type": "reply",
+        "ticket_id": 4,
+        "message": "#U7E8RF talebinize yeni yanıt var.",
+        "created_at": "2026-11-20T02:33:46+03:00",
+        "read_at": "2026-11-28T08:56:39+03:00"
+    },
+    {
+        "id": 4,
+        "user_id": 2,
+        "type": "resolved",
+        "ticket_id": 4,
+        "message": "#U7E8RF talebiniz çözüldü olarak işaretlendi. Lütfen çözümün işe yarayıp yaramadığını bildirin.",
+        "created_at": "2026-11-20T04:33:46+03:00",
+        "read_at": "2026-11-28T08:56:39+03:00"
+    },
+    {
+        "id": 5,
+        "user_id": 7,
+        "type": "approved",
+        "ticket_id": 4,
+        "message": "#U7E8RF talebinde müşteri çözümün işe yaradığını bildirdi.",
+        "created_at": "2026-11-20T07:33:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 6,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 5,
+        "message": "Size yeni bir talep atandı: #HQ3N99 Muhasebe programı açılmıyor",
+        "created_at": "2026-11-21T02:13:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 7,
+        "user_id": 3,
+        "type": "status",
+        "ticket_id": 5,
+        "message": "#HQ3N99 talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-21T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 8,
+        "user_id": 3,
+        "type": "reply",
+        "ticket_id": 5,
+        "message": "#HQ3N99 talebinize yeni yanıt var.",
+        "created_at": "2026-11-21T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 9,
+        "user_id": 3,
+        "type": "resolved",
+        "ticket_id": 5,
+        "message": "#HQ3N99 talebiniz çözüldü olarak işaretlendi. Lütfen çözümün işe yarayıp yaramadığını bildirin.",
+        "created_at": "2026-11-21T05:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 10,
+        "user_id": 7,
+        "type": "reply",
+        "ticket_id": 5,
+        "message": "#HQ3N99 talebinde müşteriden yeni yanıt var.",
+        "created_at": "2026-11-21T06:33:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 11,
+        "user_id": 7,
+        "type": "rejected",
+        "ticket_id": 5,
+        "message": "#HQ3N99 talebinde müşteri çözümün işe yaramadığını bildirdi.",
+        "created_at": "2026-11-21T06:33:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 12,
+        "user_id": 3,
+        "type": "reply",
+        "ticket_id": 5,
+        "message": "#HQ3N99 talebinize yeni yanıt var.",
+        "created_at": "2026-11-21T08:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 13,
+        "user_id": 3,
+        "type": "resolved",
+        "ticket_id": 5,
+        "message": "#HQ3N99 talebiniz çözüldü olarak işaretlendi. Lütfen çözümün işe yarayıp yaramadığını bildirin.",
+        "created_at": "2026-11-21T08:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 14,
+        "user_id": 7,
+        "type": "approved",
+        "ticket_id": 5,
+        "message": "#HQ3N99 talebinde müşteri çözümün işe yaradığını bildirdi.",
+        "created_at": "2026-11-21T11:33:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 15,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 6,
+        "message": "Size yeni bir talep atandı: #ZPMXKE VPN bağlantısı yok",
+        "created_at": "2026-11-21T02:13:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 16,
+        "user_id": 4,
+        "type": "status",
+        "ticket_id": 6,
+        "message": "#ZPMXKE talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-21T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 17,
+        "user_id": 4,
+        "type": "reply",
+        "ticket_id": 6,
+        "message": "#ZPMXKE talebinize yeni yanıt var.",
+        "created_at": "2026-11-21T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 18,
+        "user_id": 4,
+        "type": "resolved",
+        "ticket_id": 6,
+        "message": "#ZPMXKE talebiniz çözüldü olarak işaretlendi. Lütfen çözümün işe yarayıp yaramadığını bildirin.",
+        "created_at": "2026-11-22T08:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 19,
+        "user_id": 7,
+        "type": "approved",
+        "ticket_id": 6,
+        "message": "#ZPMXKE talebinde müşteri çözümün işe yaradığını bildirdi.",
+        "created_at": "2026-11-22T11:33:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 20,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 7,
+        "message": "Size yeni bir talep atandı: #EXTDMT E-posta şifresi değişikliği",
+        "created_at": "2026-11-22T02:13:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 21,
+        "user_id": 5,
+        "type": "status",
+        "ticket_id": 7,
+        "message": "#EXTDMT talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-22T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 22,
+        "user_id": 5,
+        "type": "reply",
+        "ticket_id": 7,
+        "message": "#EXTDMT talebinize yeni yanıt var.",
+        "created_at": "2026-11-22T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 23,
+        "user_id": 5,
+        "type": "resolved",
+        "ticket_id": 7,
+        "message": "#EXTDMT talebiniz çözüldü olarak işaretlendi. Lütfen çözümün işe yarayıp yaramadığını bildirin.",
+        "created_at": "2026-11-22T03:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 24,
+        "user_id": 7,
+        "type": "approved",
+        "ticket_id": 7,
+        "message": "#EXTDMT talebinde müşteri çözümün işe yaradığını bildirdi.",
+        "created_at": "2026-11-22T06:33:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 25,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 8,
+        "message": "Size yeni bir talep atandı: #LEWJFL Klavye tuşları basmıyor",
+        "created_at": "2026-11-19T02:13:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 26,
+        "user_id": 6,
+        "type": "status",
+        "ticket_id": 8,
+        "message": "#LEWJFL talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-19T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 27,
+        "user_id": 6,
+        "type": "reply",
+        "ticket_id": 8,
+        "message": "#LEWJFL talebinize yeni yanıt var.",
+        "created_at": "2026-11-19T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 28,
+        "user_id": 6,
+        "type": "resolved",
+        "ticket_id": 8,
+        "message": "#LEWJFL talebiniz çözüldü olarak işaretlendi. Lütfen çözümün işe yarayıp yaramadığını bildirin.",
+        "created_at": "2026-11-19T07:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 29,
+        "user_id": 7,
+        "type": "approved",
+        "ticket_id": 8,
+        "message": "#LEWJFL talebinde müşteri çözümün işe yaradığını bildirdi.",
+        "created_at": "2026-11-19T10:33:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 30,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 9,
+        "message": "Size yeni bir talep atandı: #GBZE8S Antivirüs uyarısı",
+        "created_at": "2026-11-23T02:13:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 31,
+        "user_id": 2,
+        "type": "status",
+        "ticket_id": 9,
+        "message": "#GBZE8S talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-23T02:33:46+03:00",
+        "read_at": "2026-11-28T08:56:39+03:00"
+    },
+    {
+        "id": 32,
+        "user_id": 2,
+        "type": "reply",
+        "ticket_id": 9,
+        "message": "#GBZE8S talebinize yeni yanıt var.",
+        "created_at": "2026-11-23T02:33:46+03:00",
+        "read_at": "2026-11-28T08:56:39+03:00"
+    },
+    {
+        "id": 33,
+        "user_id": 2,
+        "type": "resolved",
+        "ticket_id": 9,
+        "message": "#GBZE8S talebiniz çözüldü olarak işaretlendi. Lütfen çözümün işe yarayıp yaramadığını bildirin.",
+        "created_at": "2026-11-23T06:33:46+03:00",
+        "read_at": "2026-11-28T08:56:39+03:00"
+    },
+    {
+        "id": 34,
+        "user_id": 7,
+        "type": "approved",
+        "ticket_id": 9,
+        "message": "#GBZE8S talebinde müşteri çözümün işe yaradığını bildirdi.",
+        "created_at": "2026-11-23T09:33:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 35,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 10,
+        "message": "Size yeni bir talep atandı: #TWW2VK Kullanıcı hesabı kilitlendi",
+        "created_at": "2026-11-24T02:13:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 36,
+        "user_id": 3,
+        "type": "status",
+        "ticket_id": 10,
+        "message": "#TWW2VK talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-24T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 37,
+        "user_id": 3,
+        "type": "reply",
+        "ticket_id": 10,
+        "message": "#TWW2VK talebinize yeni yanıt var.",
+        "created_at": "2026-11-24T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 38,
+        "user_id": 3,
+        "type": "resolved",
+        "ticket_id": 10,
+        "message": "#TWW2VK talebiniz çözüldü olarak işaretlendi. Lütfen çözümün işe yarayıp yaramadığını bildirin.",
+        "created_at": "2026-11-24T04:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 39,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 11,
+        "message": "Size yeni bir talep atandı: #N48L9Y Rapor ekranı hata veriyor",
+        "created_at": "2026-11-25T02:13:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 40,
+        "user_id": 4,
+        "type": "status",
+        "ticket_id": 11,
+        "message": "#N48L9Y talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-25T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 41,
+        "user_id": 4,
+        "type": "reply",
+        "ticket_id": 11,
+        "message": "#N48L9Y talebinize yeni yanıt var.",
+        "created_at": "2026-11-25T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 42,
+        "user_id": 4,
+        "type": "resolved",
+        "ticket_id": 11,
+        "message": "#N48L9Y talebiniz çözüldü olarak işaretlendi. Lütfen çözümün işe yarayıp yaramadığını bildirin.",
+        "created_at": "2026-11-25T05:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 43,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 12,
+        "message": "Size yeni bir talep atandı: #PBCESN İnternet çok yavaş",
+        "created_at": "2026-11-24T20:13:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 44,
+        "user_id": 6,
+        "type": "status",
+        "ticket_id": 12,
+        "message": "#PBCESN talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-24T20:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 45,
+        "user_id": 6,
+        "type": "reply",
+        "ticket_id": 12,
+        "message": "#PBCESN talebinize yeni yanıt var.",
+        "created_at": "2026-11-24T20:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 46,
+        "user_id": 6,
+        "type": "resolved",
+        "ticket_id": 12,
+        "message": "#PBCESN talebiniz çözüldü olarak işaretlendi. Lütfen çözümün işe yarayıp yaramadığını bildirin.",
+        "created_at": "2026-11-25T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 47,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 13,
+        "message": "Size yeni bir talep atandı: #SUKJN9 Toplantı odası projektörü",
+        "created_at": "2026-11-23T02:13:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 48,
+        "user_id": 5,
+        "type": "status",
+        "ticket_id": 13,
+        "message": "#SUKJN9 talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-23T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 49,
+        "user_id": 5,
+        "type": "reply",
+        "ticket_id": 13,
+        "message": "#SUKJN9 talebinize yeni yanıt var.",
+        "created_at": "2026-11-23T02:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 50,
+        "user_id": 5,
+        "type": "resolved",
+        "ticket_id": 13,
+        "message": "#SUKJN9 talebiniz çözüldü olarak işaretlendi. Lütfen çözümün işe yarayıp yaramadığını bildirin.",
+        "created_at": "2026-11-23T06:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 51,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 14,
+        "message": "Size yeni bir talep atandı: #VRF2ST Sunucu erişimi koptu",
+        "created_at": "2026-11-20T02:13:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 52,
+        "user_id": 2,
+        "type": "status",
+        "ticket_id": 14,
+        "message": "#VRF2ST talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-20T03:13:46+03:00",
+        "read_at": "2026-11-28T08:56:39+03:00"
+    },
+    {
+        "id": 53,
+        "user_id": 8,
+        "type": "assigned",
+        "ticket_id": 15,
+        "message": "Size yeni bir talep atandı: #7VLG8U Fatura programı hata veriyor",
+        "created_at": "2026-11-18T02:13:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 54,
+        "user_id": 9,
+        "type": "assigned",
+        "ticket_id": 16,
+        "message": "Size yeni bir talep atandı: #XZWQ9R Kasa bilgisayarı açılmıyor",
+        "created_at": "2026-11-19T02:13:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 55,
+        "user_id": 6,
+        "type": "status",
+        "ticket_id": 16,
+        "message": "#XZWQ9R talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-19T03:13:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 56,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 17,
+        "message": "Size yeni bir talep atandı: #STB674 Kablosuz ağ kopuyor",
+        "created_at": "2026-11-24T11:43:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 57,
+        "user_id": 3,
+        "type": "status",
+        "ticket_id": 17,
+        "message": "#STB674 talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-24T11:53:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 58,
+        "user_id": 3,
+        "type": "reply",
+        "ticket_id": 17,
+        "message": "#STB674 talebinize yeni yanıt var.",
+        "created_at": "2026-11-24T11:53:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 59,
+        "user_id": 8,
+        "type": "assigned",
+        "ticket_id": 18,
+        "message": "Size yeni bir talep atandı: #G9Z9X5 Yeni personel hesabı",
+        "created_at": "2026-11-23T14:13:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 60,
+        "user_id": 9,
+        "type": "assigned",
+        "ticket_id": 19,
+        "message": "Size yeni bir talep atandı: #LQCMA2 Sunucu odası kliması",
+        "created_at": "2026-11-24T11:43:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 61,
+        "user_id": 2,
+        "type": "status",
+        "ticket_id": 19,
+        "message": "#LQCMA2 talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-24T11:53:46+03:00",
+        "read_at": "2026-11-28T08:56:39+03:00"
+    },
+    {
+        "id": 62,
+        "user_id": 2,
+        "type": "reply",
+        "ticket_id": 19,
+        "message": "#LQCMA2 talebinize yeni yanıt var.",
+        "created_at": "2026-11-24T11:53:46+03:00",
+        "read_at": "2026-11-28T08:56:39+03:00"
+    },
+    {
+        "id": 63,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 20,
+        "message": "Size yeni bir talep atandı: #LM5CS4 Yazılım güncellemesi",
+        "created_at": "2026-11-26T01:43:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 64,
+        "user_id": 8,
+        "type": "assigned",
+        "ticket_id": 21,
+        "message": "Size yeni bir talep atandı: #C5BFTR Telefon santrali çöktü",
+        "created_at": "2026-11-26T01:58:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 65,
+        "user_id": 9,
+        "type": "assigned",
+        "ticket_id": 22,
+        "message": "Size yeni bir talep atandı: #QFEBY8 Yetki talebi",
+        "created_at": "2026-11-26T01:28:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 66,
+        "user_id": 3,
+        "type": "status",
+        "ticket_id": 22,
+        "message": "#QFEBY8 talebinizin durumu: İnceleniyor.",
+        "created_at": "2026-11-26T01:33:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 67,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 23,
+        "message": "Size yeni bir talep atandı: #BK72C8 Yeni fare talebi",
+        "created_at": "2026-11-26T02:03:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 68,
+        "user_id": 9,
+        "type": "escalated",
+        "ticket_id": 20,
+        "message": "Size eskale edilen bir talep atandı: #LM5CS4 Yazılım güncellemesi (Sunucu yönetici yetkisi gerekiyor).",
+        "created_at": "2026-11-26T02:03:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 69,
+        "user_id": 5,
+        "type": "escalated",
+        "ticket_id": 20,
+        "message": "#LM5CS4 talebiniz üst seviye personele aktarıldı.",
+        "created_at": "2026-11-26T02:03:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 70,
+        "user_id": 7,
+        "type": "escalated",
+        "ticket_id": 20,
+        "message": "#LM5CS4 talebi üst seviyeye aktarıldı.",
+        "created_at": "2026-11-26T02:03:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 71,
+        "user_id": 2,
+        "type": "sla_breach",
+        "ticket_id": 14,
+        "message": "#VRF2ST talebinizin çözüm süresi aşıldı. Aynı personelle devam etmek mi istersiniz, yoksa sorun çözüldü mü? Yanıt vermezseniz talep 27.11.2026 02:13 tarihinde üst seviye personele aktarılır.",
+        "created_at": "2026-11-26T02:13:46+03:00",
+        "read_at": "2026-11-28T08:56:39+03:00"
+    },
+    {
+        "id": 72,
+        "user_id": 7,
+        "type": "sla_breach",
+        "ticket_id": 14,
+        "message": "#VRF2ST talebinin SLA süresi aşıldı; talep müşterinin kararı için Görev Havuzu'na alındı.",
+        "created_at": "2026-11-26T02:13:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 73,
+        "user_id": 5,
+        "type": "sla_breach",
+        "ticket_id": 15,
+        "message": "#7VLG8U talebinizin çözüm süresi aşıldı. Aynı personelle devam etmek mi istersiniz, yoksa sorun çözüldü mü? Yanıt vermezseniz talep 27.11.2026 02:13 tarihinde üst seviye personele aktarılır.",
+        "created_at": "2026-11-26T02:13:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 74,
+        "user_id": 8,
+        "type": "sla_breach",
+        "ticket_id": 15,
+        "message": "#7VLG8U talebinin SLA süresi aşıldı; talep müşterinin kararı için Görev Havuzu'na alındı.",
+        "created_at": "2026-11-26T02:13:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 75,
+        "user_id": 6,
+        "type": "sla_breach",
+        "ticket_id": 16,
+        "message": "#XZWQ9R talebinizin çözüm süresi aşıldı. Aynı personelle devam etmek mi istersiniz, yoksa sorun çözüldü mü? Yanıt vermezseniz talep 27.11.2026 02:13 tarihinde üst seviye personele aktarılır.",
+        "created_at": "2026-11-26T02:13:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 76,
+        "user_id": 9,
+        "type": "sla_breach",
+        "ticket_id": 16,
+        "message": "#XZWQ9R talebinin SLA süresi aşıldı; talep müşterinin kararı için Görev Havuzu'na alındı.",
+        "created_at": "2026-11-26T02:13:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 77,
+        "user_id": 7,
+        "type": "sla_warning",
+        "ticket_id": 17,
+        "message": "#STB674 talebinde SLA süresinin %80'i doldu; kalan süre: 2 sa 43 dk.",
+        "created_at": "2026-11-26T02:13:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 78,
+        "user_id": 8,
+        "type": "sla_warning",
+        "ticket_id": 18,
+        "message": "#G9Z9X5 talebinde SLA süresinin %80'i doldu; kalan süre: 4 sa 13 dk.",
+        "created_at": "2026-11-26T02:13:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 79,
+        "user_id": 9,
+        "type": "sla_warning",
+        "ticket_id": 19,
+        "message": "#LQCMA2 talebinde SLA süresinin %80'i doldu; kalan süre: 2 sa 43 dk.",
+        "created_at": "2026-11-26T02:13:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 80,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 28,
+        "message": "Size yeni bir talep atandı: #CPFVAV Misafir Wi-Fi şifresi",
+        "created_at": "2026-11-26T02:13:46+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 81,
+        "user_id": 8,
+        "type": "assigned",
+        "ticket_id": 24,
+        "message": "Size yeni bir talep atandı: #5LCNZL Ek monitör talebi",
+        "created_at": "2026-11-26T02:13:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 82,
+        "user_id": 9,
+        "type": "assigned",
+        "ticket_id": 25,
+        "message": "Size yeni bir talep atandı: #2AFNQV Ortak klasöre erişim yetkisi",
+        "created_at": "2026-11-26T02:13:46+03:00",
+        "read_at": null
+    },
+    {
+        "id": 83,
+        "user_id": 3,
+        "type": "closed",
+        "ticket_id": 10,
+        "message": "#TWW2VK talebiniz yanıt verilmediği için otomatik olarak tamamlandı.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": null
+    },
+    {
+        "id": 84,
+        "user_id": 7,
+        "type": "closed",
+        "ticket_id": 10,
+        "message": "#TWW2VK talebi müşteri yanıt vermediği için otomatik olarak tamamlandı.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 85,
+        "user_id": 5,
+        "type": "closed",
+        "ticket_id": 13,
+        "message": "#SUKJN9 talebiniz yanıt verilmediği için otomatik olarak tamamlandı.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": null
+    },
+    {
+        "id": 86,
+        "user_id": 7,
+        "type": "closed",
+        "ticket_id": 13,
+        "message": "#SUKJN9 talebi müşteri yanıt vermediği için otomatik olarak tamamlandı.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 87,
+        "user_id": 1,
+        "type": "escalation_failed",
+        "ticket_id": 14,
+        "message": "#VRF2ST talebi için uygun üst seviye personel bulunamadı; talep Görev Havuzu'nda yönetici müdahalesi bekliyor.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": "2026-11-28T09:00:21+03:00"
+    },
+    {
+        "id": 88,
+        "user_id": 1,
+        "type": "escalation_failed",
+        "ticket_id": 15,
+        "message": "#7VLG8U talebi için uygun üst seviye personel bulunamadı; talep Görev Havuzu'nda yönetici müdahalesi bekliyor.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": "2026-11-28T09:00:21+03:00"
+    },
+    {
+        "id": 89,
+        "user_id": 1,
+        "type": "escalation_failed",
+        "ticket_id": 16,
+        "message": "#XZWQ9R talebi için uygun üst seviye personel bulunamadı; talep Görev Havuzu'nda yönetici müdahalesi bekliyor.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": "2026-11-28T09:00:21+03:00"
+    },
+    {
+        "id": 90,
+        "user_id": 3,
+        "type": "sla_breach",
+        "ticket_id": 17,
+        "message": "#STB674 talebinizin çözüm süresi aşıldı. Aynı personelle devam etmek mi istersiniz, yoksa sorun çözüldü mü? Yanıt vermezseniz talep 30.11.2026 23:28 tarihinde üst seviye personele aktarılır.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": null
+    },
+    {
+        "id": 91,
+        "user_id": 7,
+        "type": "sla_breach",
+        "ticket_id": 17,
+        "message": "#STB674 talebinin SLA süresi aşıldı; talep müşterinin kararı için Görev Havuzu'na alındı.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 92,
+        "user_id": 4,
+        "type": "sla_breach",
+        "ticket_id": 18,
+        "message": "#G9Z9X5 talebinizin çözüm süresi aşıldı. Aynı personelle devam etmek mi istersiniz, yoksa sorun çözüldü mü? Yanıt vermezseniz talep 30.11.2026 23:28 tarihinde üst seviye personele aktarılır.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": null
+    },
+    {
+        "id": 93,
+        "user_id": 8,
+        "type": "sla_breach",
+        "ticket_id": 18,
+        "message": "#G9Z9X5 talebinin SLA süresi aşıldı; talep müşterinin kararı için Görev Havuzu'na alındı.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": null
+    },
+    {
+        "id": 94,
+        "user_id": 2,
+        "type": "sla_breach",
+        "ticket_id": 19,
+        "message": "#LQCMA2 talebinizin çözüm süresi aşıldı. Aynı personelle devam etmek mi istersiniz, yoksa sorun çözüldü mü? Yanıt vermezseniz talep 30.11.2026 23:28 tarihinde üst seviye personele aktarılır.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": "2026-11-28T08:56:39+03:00"
+    },
+    {
+        "id": 95,
+        "user_id": 9,
+        "type": "sla_breach",
+        "ticket_id": 19,
+        "message": "#LQCMA2 talebinin SLA süresi aşıldı; talep müşterinin kararı için Görev Havuzu'na alındı.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": null
+    },
+    {
+        "id": 96,
+        "user_id": 5,
+        "type": "sla_breach",
+        "ticket_id": 20,
+        "message": "#LM5CS4 talebinizin çözüm süresi aşıldı. Aynı personelle devam etmek mi istersiniz, yoksa sorun çözüldü mü? Yanıt vermezseniz talep 30.11.2026 23:28 tarihinde üst seviye personele aktarılır.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": null
+    },
+    {
+        "id": 97,
+        "user_id": 9,
+        "type": "sla_breach",
+        "ticket_id": 20,
+        "message": "#LM5CS4 talebinin SLA süresi aşıldı; talep müşterinin kararı için Görev Havuzu'na alındı.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": null
+    },
+    {
+        "id": 98,
+        "user_id": 6,
+        "type": "sla_breach",
+        "ticket_id": 21,
+        "message": "#C5BFTR talebinizin çözüm süresi aşıldı. Aynı personelle devam etmek mi istersiniz, yoksa sorun çözüldü mü? Yanıt vermezseniz talep 30.11.2026 23:28 tarihinde üst seviye personele aktarılır.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": null
+    },
+    {
+        "id": 99,
+        "user_id": 8,
+        "type": "sla_breach",
+        "ticket_id": 21,
+        "message": "#C5BFTR talebinin SLA süresi aşıldı; talep müşterinin kararı için Görev Havuzu'na alındı.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": null
+    },
+    {
+        "id": 100,
+        "user_id": 5,
+        "type": "sla_breach",
+        "ticket_id": 25,
+        "message": "#2AFNQV talebinizin çözüm süresi aşıldı. Aynı personelle devam etmek mi istersiniz, yoksa sorun çözüldü mü? Yanıt vermezseniz talep 30.11.2026 23:28 tarihinde üst seviye personele aktarılır.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": null
+    },
+    {
+        "id": 101,
+        "user_id": 9,
+        "type": "sla_breach",
+        "ticket_id": 25,
+        "message": "#2AFNQV talebinin SLA süresi aşıldı; talep müşterinin kararı için Görev Havuzu'na alındı.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": null
+    },
+    {
+        "id": 102,
+        "user_id": 3,
+        "type": "sla_breach",
+        "ticket_id": 28,
+        "message": "#CPFVAV talebinizin çözüm süresi aşıldı. Aynı personelle devam etmek mi istersiniz, yoksa sorun çözüldü mü? Yanıt vermezseniz talep 30.11.2026 23:28 tarihinde üst seviye personele aktarılır.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": null
+    },
+    {
+        "id": 103,
+        "user_id": 7,
+        "type": "sla_breach",
+        "ticket_id": 28,
+        "message": "#CPFVAV talebinin SLA süresi aşıldı; talep müşterinin kararı için Görev Havuzu'na alındı.",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 104,
+        "user_id": 7,
+        "type": "assigned",
+        "ticket_id": 26,
+        "message": "Size yeni bir talep atandı: #7KL6U2 Ofis programı lisansı",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": "2026-11-28T08:57:33+03:00"
+    },
+    {
+        "id": 105,
+        "user_id": 8,
+        "type": "assigned",
+        "ticket_id": 27,
+        "message": "Size yeni bir talep atandı: #7ASV7D Kulaklık değişimi",
+        "created_at": "2026-11-27T23:28:23+03:00",
+        "read_at": null
+    },
+    {
+        "id": 106,
+        "user_id": 4,
+        "type": "closed",
+        "ticket_id": 11,
+        "message": "#N48L9Y talebiniz yanıt verilmediği için otomatik olarak tamamlandı.",
+        "created_at": "2026-11-30T14:40:59+03:00",
+        "read_at": null
+    },
+    {
+        "id": 107,
+        "user_id": 7,
+        "type": "closed",
+        "ticket_id": 11,
+        "message": "#N48L9Y talebi müşteri yanıt vermediği için otomatik olarak tamamlandı.",
+        "created_at": "2026-11-30T14:40:59+03:00",
+        "read_at": null
+    },
+    {
+        "id": 108,
+        "user_id": 6,
+        "type": "closed",
+        "ticket_id": 12,
+        "message": "#PBCESN talebiniz yanıt verilmediği için otomatik olarak tamamlandı.",
+        "created_at": "2026-11-30T14:40:59+03:00",
+        "read_at": null
+    },
+    {
+        "id": 109,
+        "user_id": 7,
+        "type": "closed",
+        "ticket_id": 12,
+        "message": "#PBCESN talebi müşteri yanıt vermediği için otomatik olarak tamamlandı.",
+        "created_at": "2026-11-30T14:40:59+03:00",
+        "read_at": null
+    },
+    {
+        "id": 110,
+        "user_id": 9,
+        "type": "sla_warning",
+        "ticket_id": 22,
+        "message": "#QFEBY8 talebinde SLA süresinin %80'i doldu; kalan süre: 3 sa 20 dk.",
+        "created_at": "2026-11-30T14:40:59+03:00",
+        "read_at": null
+    },
+    {
+        "id": 111,
+        "user_id": 7,
+        "type": "sla_warning",
+        "ticket_id": 23,
+        "message": "#BK72C8 talebinde SLA süresinin %80'i doldu; kalan süre: 3 sa 20 dk.",
+        "created_at": "2026-11-30T14:40:59+03:00",
+        "read_at": null
+    },
+    {
+        "id": 112,
+        "user_id": 8,
+        "type": "sla_warning",
+        "ticket_id": 24,
+        "message": "#5LCNZL talebinde SLA süresinin %80'i doldu; kalan süre: 3 sa 20 dk.",
+        "created_at": "2026-11-30T14:40:59+03:00",
+        "read_at": null
+    },
+    {
+        "id": 113,
+        "user_id": 7,
+        "type": "sla_warning",
+        "ticket_id": 26,
+        "message": "#7KL6U2 talebinde SLA süresinin %80'i doldu; kalan süre: 37 dk.",
+        "created_at": "2026-11-30T14:40:59+03:00",
+        "read_at": null
+    },
+    {
+        "id": 114,
+        "user_id": 8,
+        "type": "sla_warning",
+        "ticket_id": 27,
+        "message": "#7ASV7D talebinde SLA süresinin %80'i doldu; kalan süre: 3 sa 20 dk.",
+        "created_at": "2026-11-30T14:40:59+03:00",
+        "read_at": null
+    },
+    {
+        "id": 115,
+        "user_id": 6,
+        "type": "sla_breach",
+        "ticket_id": 26,
+        "message": "#7KL6U2 talebinizin çözüm süresi aşıldı. Aynı personelle devam etmek mi istersiniz, yoksa sorun çözüldü mü? Yanıt vermezseniz talep 01.12.2026 16:20 tarihinde üst seviye personele aktarılır.",
+        "created_at": "2026-11-30T16:20:28+03:00",
+        "read_at": null
+    },
+    {
+        "id": 116,
+        "user_id": 7,
+        "type": "sla_breach",
+        "ticket_id": 26,
+        "message": "#7KL6U2 talebinin SLA süresi aşıldı; talep müşterinin kararı için Görev Havuzu'na alındı.",
+        "created_at": "2026-11-30T16:20:28+03:00",
+        "read_at": null
+    }
+]

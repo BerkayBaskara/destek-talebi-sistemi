@@ -1,0 +1,54 @@
+[
+    {
+        "id": 1,
+        "name": "Düşük",
+        "rank": 2,
+        "default_sla_hours": 24,
+        "active": true,
+        "keywords": []
+    },
+    {
+        "id": 2,
+        "name": "Normal",
+        "rank": 3,
+        "default_sla_hours": 16,
+        "active": true,
+        "keywords": []
+    },
+    {
+        "id": 3,
+        "name": "Yüksek",
+        "rank": 4,
+        "default_sla_hours": 8,
+        "active": true,
+        "keywords": [
+            "hata",
+            "yavaş",
+            "bağlanamıyorum",
+            "açılmıyor"
+        ]
+    },
+    {
+        "id": 4,
+        "name": "Çok Yüksek",
+        "rank": 5,
+        "default_sla_hours": 4,
+        "active": true,
+        "keywords": [
+            "acil",
+            "çöktü",
+            "erişilemiyor",
+            "çalışmıyor",
+            "kritik",
+            "veri kaybı"
+        ]
+    },
+    {
+        "id": 5,
+        "name": "Çok Düşük",
+        "rank": 1,
+        "default_sla_hours": 32,
+        "active": true,
+        "keywords": []
+    }
+]
