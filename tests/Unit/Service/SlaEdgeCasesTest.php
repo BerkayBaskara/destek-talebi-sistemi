@@ -4,9 +4,15 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Service;
 
+<<<<<<< HEAD
 use App\Core\Storage\PdoStore;
 use App\Repository\Json\JsonCalendarRepository;
 use App\Repository\Mysql\MysqlRuntimeStateRepository;
+=======
+use App\Core\Storage\JsonStore;
+use App\Repository\Json\JsonCalendarRepository;
+use App\Repository\Json\JsonRuntimeStateRepository;
+>>>>>>> origin/main
 use App\Service\SlaCalculatorService;
 use DateTimeImmutable;
 use DateTimeZone;
@@ -21,7 +27,10 @@ final class SlaEdgeCasesTest extends TestCase
     {
         $this->dir = sys_get_temp_dir() . '/sla_' . bin2hex(random_bytes(4));
         mkdir($this->dir);
+<<<<<<< HEAD
         \Tests\Support\TestDatabase::reset();
+=======
+>>>>>>> origin/main
         $day = ['start' => '09:00', 'end' => '18:00', 'breaks' => [['start' => '12:00', 'end' => '13:00']]];
         file_put_contents($this->dir . '/calendar.json', (string) json_encode([
             'work_days' => ['1' => $day, '2' => $day, '3' => $day, '4' => $day, '5' => $day],
@@ -70,7 +79,11 @@ final class SlaEdgeCasesTest extends TestCase
 
     public function test_job_lock_allows_one_run_per_interval_and_expires(): void
     {
+<<<<<<< HEAD
         $state = new MysqlRuntimeStateRepository(\Tests\Support\TestDatabase::connect());
+=======
+        $state = new JsonRuntimeStateRepository(new JsonStore($this->dir));
+>>>>>>> origin/main
 
         self::assertTrue($state->claim('sla_monitor', 1000, 60));
         self::assertFalse($state->claim('sla_monitor', 1030, 60), 'Aynı dakikada ikinci çalışma engellenir.');

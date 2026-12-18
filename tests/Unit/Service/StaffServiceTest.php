@@ -8,9 +8,15 @@ use App\Core\Clock\FixedClock;
 use App\Exception\ValidationException;
 use App\Model\Enum\Role;
 use App\Model\User;
+<<<<<<< HEAD
 use App\Repository\Mysql\MysqlAuditLogRepository;
 use App\Repository\Mysql\MysqlSettingsRepository;
 use App\Repository\Mysql\MysqlUserRepository;
+=======
+use App\Repository\Json\JsonAuditLogRepository;
+use App\Repository\Json\JsonSettingsRepository;
+use App\Repository\Json\JsonUserRepository;
+>>>>>>> origin/main
 use App\Service\AuditLogger;
 use App\Service\AuthService;
 use App\Service\SettingsService;
@@ -24,19 +30,32 @@ final class StaffServiceTest extends TestCase
 {
     use TempStoreTrait;
 
+<<<<<<< HEAD
     private MysqlUserRepository $users;
     private MysqlAuditLogRepository $audit;
+=======
+    private JsonUserRepository $users;
+    private JsonAuditLogRepository $audit;
+>>>>>>> origin/main
     private StaffService $staff;
     private User $admin;
 
     protected function setUp(): void
     {
         $store = $this->makeStore();
+<<<<<<< HEAD
         $this->users = new MysqlUserRepository($store);
         $this->audit = new MysqlAuditLogRepository($store);
         $logger = new AuditLogger($this->audit, new FixedClock(new DateTimeImmutable('2026-11-24 10:00')));
         $auth = new AuthService($this->users);
         $this->staff = new StaffService($this->users, $auth, new SettingsService(new MysqlSettingsRepository($store), $logger), $logger);
+=======
+        $this->users = new JsonUserRepository($store);
+        $this->audit = new JsonAuditLogRepository($store);
+        $logger = new AuditLogger($this->audit, new FixedClock(new DateTimeImmutable('2026-11-24 10:00')));
+        $auth = new AuthService($this->users);
+        $this->staff = new StaffService($this->users, $auth, new SettingsService(new JsonSettingsRepository($store), $logger), $logger);
+>>>>>>> origin/main
         $this->admin = $auth->createStaff(Role::Admin, 'Selin', 'Arslan', 'Destek2026!');
     }
 

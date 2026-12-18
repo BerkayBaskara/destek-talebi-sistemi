@@ -38,7 +38,11 @@ $fieldError = static fn (string $f): string => isset($errors[$f]) ? '<div class=
                             <label class="sr-only" for="<?= e($form) ?>-surname"><?= e($agent->fullName()) ?> soyadı</label>
                             <input type="text" id="<?= e($form) ?>-surname" name="surname" maxlength="100" class="input-name" form="<?= e($form) ?>" value="<?= e($isRow ? ($rowOld['surname'] ?? '') : $agent->surname) ?>">
                             <?php if ($warn): ?>
+<<<<<<< HEAD
                                 <div class="field-warning">Bu personelin <?= e($row['active']) ?> açık talebi var; bu talepler personelin üzerinde kalır.</div>
+=======
+                                <div class="field-warning">Bu personelin <?= e($row['active']) ?> açık talebi var; talepler şimdilik onun üzerinde kalıyor.</div>
+>>>>>>> origin/main
                             <?php endif; ?>
                         </td>
                         <td data-label="Durum"><span class="badge <?= $agent->active ? 'status-resolved' : 'status-cancelled' ?>"><?= $agent->active ? 'Aktif' : 'Pasif' ?></span></td>

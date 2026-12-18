@@ -13,7 +13,11 @@ use App\Model\State\TakenState;
 use App\Model\State\TicketState;
 
 /**
+<<<<<<< HEAD
  * Talep durumları (SRS akışı). Ödev yönergesindeki kartta kullanılan kısa adlar shortLabel() ile eşlenir:
+=======
+ * Talep durumları (SRS akışı). Hocanın kartındaki adlar hocaLabel() ile eşlenir:
+>>>>>>> origin/main
  * Bekleniyor → Açık, Alındı/İnceleniyor → İşlemde, Çözüldü → Çözüldü, Kapalı → Kapalı.
  */
 enum TicketStatus: string
@@ -37,7 +41,11 @@ enum TicketStatus: string
         };
     }
 
+<<<<<<< HEAD
     public function shortLabel(): string
+=======
+    public function hocaLabel(): string
+>>>>>>> origin/main
     {
         return match ($this) {
             self::Pending => 'Açık',

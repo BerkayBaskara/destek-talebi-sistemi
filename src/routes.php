@@ -80,7 +80,11 @@ return static function (Router $router, Kernel $kernel): void {
     $router->add('GET', '/api/sla', static fn (Request $r, array $p): Response => $kanban->sla($r));
     $router->add('GET', '/api/kanban/surum', static fn (Request $r, array $p): Response => $kanban->liveVersion());
 
+<<<<<<< HEAD
     // Yönetici: tüm talepler ve özet rapor
+=======
+    // Yönetici: tüm talepler ve Aşama 2 özet raporu
+>>>>>>> origin/main
     $admin = new AdminController($kernel, $kernel->ticketService(), new ReportService(
         $kernel->ticketRepository(),
         $kernel->userRepository(),

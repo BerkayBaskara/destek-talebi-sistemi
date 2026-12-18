@@ -8,7 +8,11 @@ use App\Model\Enum\Role;
 use App\Model\Enum\TicketStatus;
 use App\Seed\DemoSeeder;
 
+<<<<<<< HEAD
 /** Sunumda boş veritabanıyla gösterim yapılmaz; örnek veri sunuma hazır olmalıdır. */
+=======
+/** Hoca: "Sunumda boş veritabanıyla demo yapılmaz." Örnek veri sunuma hazır olmalı. */
+>>>>>>> origin/main
 final class SeedTest extends FeatureTestCase
 {
     /** @return array<string, array{string}> Seed sunumdan önce günün herhangi bir anında çalıştırılabilir. */
@@ -104,7 +108,11 @@ final class SeedTest extends FeatureTestCase
         self::assertNotNull($admin);
         self::assertSame(Role::Admin, $admin->role);
 
+<<<<<<< HEAD
         // Hiyerarşi, ek alan, izin, eskalasyon ve müşteri kararı bekleyen örnekler: hiyerarşi, ek alan, izin, eskalasyon ve müşteri kararı bekleyen (SLA aşılmış) talepler.
+=======
+        // 2. grup örnekleri: hiyerarşi, ek alan, izin, eskalasyon ve müşteri kararı bekleyen (SLA aşılmış) talepler.
+>>>>>>> origin/main
         self::assertCount(3, $this->kernel->hierarchyRepository()->levelsFor(1));
         self::assertNotSame([], $this->kernel->categoryFieldRepository()->forCategory(1));
         self::assertNotSame([], $this->kernel->leaveRepository()->all());

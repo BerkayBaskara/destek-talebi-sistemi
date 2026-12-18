@@ -6,7 +6,11 @@ namespace App\Repository;
 
 use App\Model\Ticket;
 
+<<<<<<< HEAD
 /** Talep verisine erişim (sınıf diyagramı: TicketRepositoryInterface). Uygulama: MysqlTicketRepository. */
+=======
+/** Talep verisine erişim (sınıf diyagramı: TicketRepositoryInterface). Aşama 3'te MySqlTicketRepository. */
+>>>>>>> origin/main
 interface TicketRepositoryInterface
 {
     /** id yoksa ekler, varsa günceller. */
@@ -15,7 +19,11 @@ interface TicketRepositoryInterface
     /**
      * Eşzamanlılık güvenli güncelleme: kayıttaki durum hâlâ $expectedOld ve atanan personel değişmemişse yazar,
      * true döner; bu arada başka bir istek talebi değiştirdiyse hiçbir şey yazmaz, false döner.
+<<<<<<< HEAD
      * Uygulanan sorgu: UPDATE ... WHERE id = ? AND status = ? AND agent_id <=> ?
+=======
+     * Aşama 3 karşılığı: UPDATE ... WHERE id = ? AND status = ? AND agent_id <=> ?
+>>>>>>> origin/main
      */
     public function saveIfStatus(Ticket $ticket, \App\Model\Enum\TicketStatus $expectedOld): bool;
 
@@ -56,7 +64,11 @@ interface TicketRepositoryInterface
      * Eşzamanlılık güvenli atama (NFR-04): talep hâlâ Bekleniyor ve sahipsizse personele atar ve
      * Alındı yapar, true döner; başka biri önce aldıysa ya da personelin aktif talep sayısı $capacity'ye
      * ulaştıysa false. Tek kilit içinde yapılır; böylece iki eşzamanlı istek aynı boş kapasiteyi kullanamaz.
+<<<<<<< HEAD
      * Uygulanan sorgu: UPDATE ... WHERE agent_id IS NULL AND status = 'pending' (işlem içinde SELECT ... FOR UPDATE ile).
+=======
+     * Aşama 3 karşılığı: UPDATE ... WHERE agent_id IS NULL AND status = 'pending' (veya SELECT ... FOR UPDATE).
+>>>>>>> origin/main
      */
     public function assignIfUnassigned(int $ticketId, int $agentId, int $capacity = PHP_INT_MAX): bool;
 }

@@ -8,8 +8,13 @@ use App\Core\Clock\FixedClock;
 use App\Exception\ValidationException;
 use App\Model\Enum\Role;
 use App\Model\User;
+<<<<<<< HEAD
 use App\Repository\Mysql\MysqlAuditLogRepository;
 use App\Repository\Mysql\MysqlSettingsRepository;
+=======
+use App\Repository\Json\JsonAuditLogRepository;
+use App\Repository\Json\JsonSettingsRepository;
+>>>>>>> origin/main
 use App\Service\AuditLogger;
 use App\Service\BrandingService;
 use App\Service\SettingsService;
@@ -39,8 +44,13 @@ final class BrandingServiceTest extends TestCase
         $this->brandingDir = $this->tempDir . '_branding';
         $this->uploadDir = $this->tempDir . '_upload';
         mkdir($this->uploadDir, 0775, true);
+<<<<<<< HEAD
         $audit = new AuditLogger(new MysqlAuditLogRepository($store), new FixedClock(new DateTimeImmutable('2026-11-24 10:00')));
         $this->settings = new SettingsService(new MysqlSettingsRepository($store), $audit);
+=======
+        $audit = new AuditLogger(new JsonAuditLogRepository($store), new FixedClock(new DateTimeImmutable('2026-11-24 10:00')));
+        $this->settings = new SettingsService(new JsonSettingsRepository($store), $audit);
+>>>>>>> origin/main
         // Testte dosyalar PHP yüklemesi değil; taşıma işlemi rename ile yapılır.
         $this->branding = new BrandingService($this->brandingDir, $this->settings, $audit, static fn (string $from, string $to): bool => rename($from, $to));
         $this->admin = new User(1, 'Y000001', 'x', Role::Admin, 'Selin', 'Arslan', 'S?', 'x');

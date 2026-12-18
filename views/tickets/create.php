@@ -80,7 +80,11 @@ $fieldError = static fn (string $f): string => isset($errors[$f]) ? '<div class=
             <?= $fieldError('description') ?>
         </div>
         <div class="form-row">
+<<<<<<< HEAD
             <label for="ekler">Ek dosya (en fazla <?= e($maxFiles) ?> dosya; görsel <?= e($maxImageMb) ?> MB, video <?= e($maxVideoMb) ?> MB)*</label>
+=======
+            <label for="ekler">Ek dosya (en fazla <?= e($maxFiles) ?> dosya; görsel/PDF <?= e($maxImageMb) ?> MB, video <?= e($maxVideoMb) ?> MB)*</label>
+>>>>>>> origin/main
             <input type="file" id="ekler" name="ekler[]" multiple accept=".jpg,.jpeg,.png,.mp4,.webm,image/jpeg,image/png,video/mp4,video/webm">
             <div class="muted">İzinli türler: JPG, PNG, MP4, WebM</div>
             <?= $fieldError('ekler') ?>

@@ -8,8 +8,13 @@ use App\Core\Clock\FixedClock;
 use App\Exception\ValidationException;
 use App\Model\Enum\Role;
 use App\Model\User;
+<<<<<<< HEAD
 use App\Repository\Mysql\MysqlAuditLogRepository;
 use App\Repository\Mysql\MysqlSettingsRepository;
+=======
+use App\Repository\Json\JsonAuditLogRepository;
+use App\Repository\Json\JsonSettingsRepository;
+>>>>>>> origin/main
 use App\Service\AuditLogger;
 use App\Service\SettingsService;
 use DateTimeImmutable;
@@ -23,15 +28,25 @@ final class SettingsServiceTest extends TestCase
     use TempStoreTrait;
 
     private SettingsService $settings;
+<<<<<<< HEAD
     private MysqlAuditLogRepository $audit;
+=======
+    private JsonAuditLogRepository $audit;
+>>>>>>> origin/main
     private User $admin;
 
     protected function setUp(): void
     {
         $store = $this->makeStore();
+<<<<<<< HEAD
         $this->audit = new MysqlAuditLogRepository($store);
         $this->settings = new SettingsService(
             new MysqlSettingsRepository($store),
+=======
+        $this->audit = new JsonAuditLogRepository($store);
+        $this->settings = new SettingsService(
+            new JsonSettingsRepository($store),
+>>>>>>> origin/main
             new AuditLogger($this->audit, new FixedClock(new DateTimeImmutable('2026-11-24 10:00'))),
         );
         $this->admin = new User(1, 'Y000001', 'x', Role::Admin, 'Selin', 'Arslan', 'S?', 'x');

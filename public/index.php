@@ -8,9 +8,12 @@ declare(strict_types=1);
  */
 
 use App\Core\Http\Request;
+<<<<<<< HEAD
 use App\Core\Storage\Database;
 use App\Core\Storage\Installer;
 use App\Core\Storage\StorageException;
+=======
+>>>>>>> origin/main
 use App\Kernel;
 
 // PHP'nin yerleşik sunucusunda (php -S) CSS/JS gibi var olan dosyaları doğrudan ver.
@@ -25,6 +28,7 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 
 date_default_timezone_set('Europe/Istanbul');
 
+<<<<<<< HEAD
 $root = dirname(__DIR__);
 
 try {
@@ -45,4 +49,7 @@ try {
     exit;
 }
 
+=======
+$kernel = new Kernel(dirname(__DIR__));
+>>>>>>> origin/main
 $kernel->handle(Request::fromGlobals())->send();

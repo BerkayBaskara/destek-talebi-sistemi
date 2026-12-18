@@ -65,7 +65,11 @@ $fieldError = static fn (string $f): string => isset($errors[$f]) ? '<div class=
     <form method="post" action="/yonetici/ayarlar/dosya" class="filters" novalidate>
         <?= $csrfField() ?>
         <div>
+<<<<<<< HEAD
             <label for="max_image_mb">Görsel (MB)</label>
+=======
+            <label for="max_image_mb">Görsel/PDF (MB)</label>
+>>>>>>> origin/main
             <input type="number" id="max_image_mb" name="max_image_mb" min="1" max="20" value="<?= e($groups['max_image_mb']) ?>">
             <?= $fieldError('max_image_mb') ?>
         </div>

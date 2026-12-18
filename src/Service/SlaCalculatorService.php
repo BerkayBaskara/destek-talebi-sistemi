@@ -26,7 +26,11 @@ final class SlaCalculatorService
 
     /**
      * Başlangıç anına iş dakikası olarak süre ekler ve bitiş anını döner.
+<<<<<<< HEAD
      * (Metot adı sınıf diyagramından korunmuştur; takvim CalendarRepositoryInterface üzerinden okunur.)
+=======
+     * (Adı sınıf diyagramından: takvim JSON dosyasından okunur.)
+>>>>>>> origin/main
      */
     public function calculateWithJson(DateTimeImmutable $start, int $durationMinutes): DateTimeImmutable
     {

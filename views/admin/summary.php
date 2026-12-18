@@ -25,7 +25,11 @@ $ticketList = static function (array $tickets): string {
 ?>
 <section class="card">
     <div class="card-head">
+<<<<<<< HEAD
         <span class="muted">Tüm zamanlar · <?= e($summary['total']) ?> talep</span>
+=======
+        <span class="muted">Aşama 2 · tüm zamanlar · <?= e($summary['total']) ?> talep</span>
+>>>>>>> origin/main
     </div>
     <div class="stats">
         <div class="stat">

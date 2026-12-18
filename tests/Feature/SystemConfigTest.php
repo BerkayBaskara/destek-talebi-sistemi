@@ -219,7 +219,11 @@ final class SystemConfigTest extends FeatureTestCase
         self::assertFalse($this->kernel->userRepository()->findById((int) $agent->id)?->active);
         $page = $this->get('/yonetici/personel')->body;
         self::assertStringContainsString('Pasif', $page);
+<<<<<<< HEAD
         self::assertStringContainsString('Bu personelin 2 açık talebi var; bu talepler personelin üzerinde kalır.', $page);
+=======
+        self::assertStringContainsString('Bu personelin 2 açık talebi var; talepler şimdilik onun üzerinde kalıyor.', $page);
+>>>>>>> origin/main
     }
 
     public function test_audit_page_lists_changes(): void

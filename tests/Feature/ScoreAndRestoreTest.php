@@ -26,7 +26,11 @@ final class ScoreAndRestoreTest extends FeatureTestCase
     private function closedTicket(int $attempts): int
     {
         $now = $this->clock->now();
+<<<<<<< HEAD
         $ticket = new Ticket(null, $this->creatorId(), (int) $this->agent->id, 1, 'Çözülen', TicketStatus::Closed, 2, 2, $attempts, $now, $now->modify('+1 day'), $now->modify('+1 hour'));
+=======
+        $ticket = new Ticket(null, 99, (int) $this->agent->id, 1, 'Çözülen', TicketStatus::Closed, 2, 2, $attempts, $now, $now->modify('+1 day'), $now->modify('+1 hour'));
+>>>>>>> origin/main
 
         return (int) $this->kernel->ticketRepository()->save($ticket)->id;
     }
@@ -37,8 +41,12 @@ final class ScoreAndRestoreTest extends FeatureTestCase
         $this->closedTicket(1); // 2. denemede: 70
         $this->closedTicket(2); // 3. denemede: 40
         $escalated = $this->closedTicket(0);
+<<<<<<< HEAD
         $previousAgent = $this->kernel->authService()->createStaff(Role::Agent, 'Murat', 'Demir', self::PASSWORD); // asıl personel
         $this->kernel->escalationRepository()->add($escalated, (int) $previousAgent->id, (int) $this->agent->id, 'manual', 'test', $this->clock->now()); // devralan: 120
+=======
+        $this->kernel->escalationRepository()->add($escalated, 999, (int) $this->agent->id, 'manual', 'test', $this->clock->now()); // devralan: 120
+>>>>>>> origin/main
 
         $report = $this->kernel->detailedReportService();
         $row = array_values(array_filter($report->perAgent($report->filter([])), fn (array $r): bool => $r['agent']->id === $this->agent->id))[0];

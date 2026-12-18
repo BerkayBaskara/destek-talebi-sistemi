@@ -152,7 +152,11 @@ final class SettingsController
         return Response::redirect('/yonetici/ayarlar/site');
     }
 
+<<<<<<< HEAD
     /** Dosya sınırları (görsel MB, video MB, dosya sayısı). */
+=======
+    /** Dosya sınırları (görsel/PDF MB, video MB, dosya sayısı). */
+>>>>>>> origin/main
     public function saveFiles(Request $request): Response
     {
         return $this->saveGroup($request, [

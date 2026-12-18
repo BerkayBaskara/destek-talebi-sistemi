@@ -8,7 +8,11 @@ use App\Core\Clock\FixedClock;
 use App\Model\Enum\Role;
 use App\Model\User;
 use App\Repository\AuditLogRepositoryInterface;
+<<<<<<< HEAD
 use App\Repository\Mysql\MysqlAuditLogRepository;
+=======
+use App\Repository\Json\JsonAuditLogRepository;
+>>>>>>> origin/main
 use App\Service\AuditLogger;
 use DateTimeImmutable;
 use DateTimeZone;
@@ -20,14 +24,22 @@ final class AuditLoggerTest extends TestCase
 {
     use TempStoreTrait;
 
+<<<<<<< HEAD
     private MysqlAuditLogRepository $repo;
+=======
+    private JsonAuditLogRepository $repo;
+>>>>>>> origin/main
     private FixedClock $clock;
     private AuditLogger $logger;
     private User $admin;
 
     protected function setUp(): void
     {
+<<<<<<< HEAD
         $this->repo = new MysqlAuditLogRepository($this->makeStore());
+=======
+        $this->repo = new JsonAuditLogRepository($this->makeStore());
+>>>>>>> origin/main
         $this->clock = new FixedClock(new DateTimeImmutable('2026-11-24 10:00', new DateTimeZone('Europe/Istanbul')));
         $this->logger = new AuditLogger($this->repo, $this->clock);
         $this->admin = new User(1, 'Y000001', 'x', Role::Admin, 'Selin', 'Arslan', 'S?', 'x');
@@ -63,7 +75,11 @@ final class AuditLoggerTest extends TestCase
 
     public function test_repository_has_no_update_or_delete(): void
     {
+<<<<<<< HEAD
         foreach ([AuditLogRepositoryInterface::class, MysqlAuditLogRepository::class] as $class) {
+=======
+        foreach ([AuditLogRepositoryInterface::class, JsonAuditLogRepository::class] as $class) {
+>>>>>>> origin/main
             self::assertFalse(method_exists($class, 'update'), $class . ' güncelleme metodu içermemeli.');
             self::assertFalse(method_exists($class, 'delete'), $class . ' silme metodu içermemeli.');
             self::assertFalse(method_exists($class, 'save'), $class . ' save metodu içermemeli.');

@@ -78,8 +78,11 @@ final class PriorityService
         $this->repo->delete($id);
         $this->audit->record($admin, 'delete', 'priority', $id, $current->toArray(), null);
     }
+<<<<<<< HEAD
 
     /** @param array<string, mixed> $data */
+=======
+>>>>>>> origin/main
     private function build(?int $id, array $data): Priority
     {
         $name = trim((string) ($data['name'] ?? ''));

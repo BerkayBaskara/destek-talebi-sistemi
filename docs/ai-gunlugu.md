@@ -2,7 +2,11 @@
 
 ## srs.md
 srs.md dosyasında fonksiyonel/kalite gereksinimlerinin çoğu ve kullanıcı hikayeleri için de 3-4 örnek yapay zeka kullanılarak hazırlanmıştır.
+<<<<<<< HEAD
 * **Neden:** Fonksiyonel ve kalite gereksinimlerinin genel olarak tespit edilmesi ve kâğıda dökülmesi zordur. Bu aşama yapay zekayla hazırlanmış ve ekip tarafından incelenmiştir; kullanıcı hikayeleri için örnek niteliğinde 3-4 hikaye alınmasına karar verilmiştir.
+=======
+* **Neden:** Fonksiyonel ve kalite gereksinimlerinin genel olarak tespit edilmesi ve kâğıda dökülmesi zordur. Bu aşamayı yapay zekaya yaptırıp inceledim; "kullanıcı hikayeleri"ne örnek teşkil etmesi için 3-4 örnek almanın daha verimli olacağına karar verdim.
+>>>>>>> origin/main
 * **Kullanılan prompt:** "Bana sistemin genelini ele alan 12 adet FR ve 6 adet NFR örneği ayrıca 3-4 tane de kullanıcı hikayesi verebilir misin?"
 * **Müdahale:** Verilen 4-5 gereksinim eksik veya hatalıydı; bunlar ele alınıp düzeltildi, geri kalanlar doğrudan eklendi.
 
@@ -12,18 +16,31 @@ tasarim.md dosyasında katman şeması, klasör yapısı, tasarım desenleri, ri
 * **Kullanılan prompt 1:** "Bana Destek Talebi Sistemi + SLA projesi için katman şeması, klasör yapısı, tasarım desenleri, risk listesi ve plan ve backlog'un detaylıca ele alındığı bir markdown kodu verebilir misin?"
 * **Müdahale 1:** Müdahale olmadı.
 * **Kullanılan prompt 2:** "Bana sınıf, sıralama ve ER diyagramları, arayüz sayfa haritası ve ekran taslaklarının her biri için draw.io'da kullanabileceğim, kopyala-yapıştır formatında alabileceğim PlantUML kodları verebilir misin?"
+<<<<<<< HEAD
 * **Müdahale 2:** Birçok kez düzeltme istendi; sonunda her diyagramın kodu ayrı ayrı üretildi.
 
 ## Kapsam ve yapay zeka önerileri (09.11.2026)
 * **Neden:** Issue'larda olmayan ama ödev yönergesindeki ortak şartlar için gerekli altyapıyı belirlemek.
 * **Sonuç:** Yapay zekanın önerileri kabul edildi: tek giriş noktası ve kendi Router'ımız, her tablo için ayrı JSON dosyası ve dosya kilidi (flock), örnek veri betiği, arama ve filtre, Observer altyapısının kurulup eskalasyonun Aşama 3'e bırakılması.
 * **Müdahale:** Yapay zeka, ödev yönergesindeki "en az bir rapor ekranı" şartını tamamen Aşama 3'e bırakmayı önerdi. Öneri düzeltildi: Aşama 3'teki rapor projenin genel raporu, Aşama 2'ye kadar olan kısmın özet raporu bu aşamada yapıldı.
+=======
+* **Müdahale 2:** Çoğu kez müdahale etmek zorunda kalındı; en son tüm kodları teker teker vermesi için yönlendirildi.
+
+## Kapsam ve yapay zeka önerileri (09.11.2026)
+* **Neden:** Issue'larda olmayan ama hocanın ortak şartları için gerekli altyapıyı belirlemek.
+* **Sonuç:** Yapay zekanın önerileri kabul edildi: tek giriş noktası ve kendi Router'ımız, her tablo için ayrı JSON dosyası ve dosya kilidi (flock), örnek veri betiği, arama ve filtre, Observer altyapısının kurulup eskalasyonun Aşama 3'e bırakılması.
+* **Müdahale:** Yapay zeka, hocanın "en az bir rapor ekranı" şartını tamamen Aşama 3'e bırakmayı önerdi. Bunu düzelttim: Aşama 3'teki rapor projenin genel raporu, Aşama 2'ye kadar olan kısmın özet raporu bu aşamada yapıldı.
+>>>>>>> origin/main
 
 ## Kodlama (10.11.2026) — 11 dal, 11 PR (#50–#60)
 * **Neden:** Planı görev görev uygulamak: önce başarısız test, sonra kod.
 * **Kullanılan prompt:** "Planlarını uygulamaya başla, 1 alt agent gerekli yerlerde denetim yapsın."
 * **Sonuç:** Altyapı (JSON depolama, Router, CSRF, oturum), SLA çekirdeği, State deseni, talep açma, akıllı öncelik, otomatik atama, dosya yükleme, talep detayı, AJAX Kanban, özet rapor, örnek veri, README ve izlenebilirlik tablosu. 221 PHPUnit testi geçiyor, PHPStan 0 hata.
+<<<<<<< HEAD
 * **Müdahale:** Her ekran tarayıcıda denenmiştir; 375 px genişlikte yatay kaydırma yok.
+=======
+* **Müdahale:** Her ekranı tarayıcıda denedim; 375 px genişlikte yatay kaydırma yok.
+>>>>>>> origin/main
 
 ## Bağımsız denetimde yakalanan hatalar (10.11.2026)
 Kodu yazan yapay zekanın kendi kodunda, ayrı bir inceleyici yapay zeka şu hataları buldu. Her biri önce hatayı gösteren bir testle kanıtlandı, sonra düzeltildi:
@@ -34,6 +51,7 @@ Kodu yazan yapay zekanın kendi kodunda, ayrı bir inceleyici yapay zeka şu hat
 * WAMP'ın 2 MB yükleme sınırı yüzünden 10 MB'lık video gönderen kullanıcı yanıltıcı bir "CSRF hatası" görüyordu → doğru mesaj gösteriliyor, `.htaccess` ile sınır 50 MB'a çıkarıldı.
 * 30 dakika işlem yapılmadan gönderilen form "CSRF geçersiz" hatası veriyordu → giriş sayfasına yönlendiriliyor.
 * Son denetimde: PNG görseller JPEG'den fazla bellek istediği için PNG'ye ayrı bir sınır kondu; örnek verideki sarı (SLA %80) talepler 30 dakikada kırmızıya döndüğü için uzun SLA'lı örnekler seçildi; yönetici listesinin filtreleme kodu controller'dan servise taşındı.
+<<<<<<< HEAD
 
 ---
 
@@ -53,3 +71,5 @@ Aşama 3'te veritabanı katmanı, kurulum betikleri ve testlerin uyarlanması ya
 | 8 | Aşama 2'nin JSON verisini doğrudan hazır veri olarak kullanmak | Reddedildi | Eski veri elle yapılan denemelerin kalıntılarını içeriyordu; yalnız taşıma betiğinin (`bin/json-tasi.php`) kaynağı olarak saklandı. |
 | 9 | Eski testleri geçirmek için PDF kabulünü koda geri eklemek | Reddedildi | Ek dosya türleri SRS FR-02 ile uyumludur ve PDF'in kaldırılması bilinçli bir değişikliktir; testler ve arayüz etiketleri koda uyarlandı. |
 | 10 | Gerçek çok süreçli yarış testini (`ConcurrencyTest`) MySQL'de çalıştırmak | Kabul edildi | İşçi süreçleri test veritabanına bağlanır; "tek talebi tek personel alır" ve kapasite aşılmaz kuralları doğrulandı. |
+=======
+>>>>>>> origin/main

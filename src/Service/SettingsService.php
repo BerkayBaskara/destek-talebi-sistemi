@@ -117,7 +117,11 @@ final class SettingsService
             'tickets.question_reply_hours' => self::intIn($value, 1, 168) ? null : 'Soru yanıt süresi 1 ile 168 saat arasında olmalı.',
             'calendar.recalculate_open' => in_array($value, ['0', '1'], true) ? null : 'Geçersiz seçim.',
             'score.base' => self::intIn($value, 1, 1000) ? null : 'Taban puan 1 ile 1000 arasında olmalı.',
+<<<<<<< HEAD
             'files.max_image_mb' => self::intIn($value, 1, 20) ? null : 'Görsel sınırı 1 ile 20 MB arasında olmalı.',
+=======
+            'files.max_image_mb' => self::intIn($value, 1, 20) ? null : 'Görsel/PDF sınırı 1 ile 20 MB arasında olmalı.',
+>>>>>>> origin/main
             'files.max_video_mb' => self::intIn($value, 1, 200) ? null : 'Video sınırı 1 ile 200 MB arasında olmalı.',
             'files.max_count' => self::intIn($value, 1, 10) ? null : 'Dosya sayısı 1 ile 10 arasında olmalı.',
             'auth.security_questions' => self::questionsError($value),

@@ -7,7 +7,11 @@ namespace App\Service;
 use App\Exception\ValidationException;
 use App\Model\CalendarConfig;
 use App\Model\User;
+<<<<<<< HEAD
 use App\Repository\Mysql\MysqlWorkCalendarRepository;
+=======
+use App\Repository\Json\JsonWorkCalendarRepository;
+>>>>>>> origin/main
 use App\Repository\WorkCalendarRepositoryInterface;
 use DateTimeImmutable;
 use InvalidArgumentException;
@@ -145,7 +149,11 @@ final class CalendarService
             }
         }
         try {
+<<<<<<< HEAD
             CalendarConfig::fromArray(MysqlWorkCalendarRepository::toSchema($days, []));
+=======
+            CalendarConfig::fromArray(JsonWorkCalendarRepository::toSchema($days, []));
+>>>>>>> origin/main
         } catch (InvalidArgumentException $e) {
             throw new ValidationException(['days' => $e->getMessage()]);
         }

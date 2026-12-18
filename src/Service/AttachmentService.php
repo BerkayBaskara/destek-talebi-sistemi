@@ -110,7 +110,11 @@ final class AttachmentService
     public function validate(array $file): string
     {
         if ($file['error'] === UPLOAD_ERR_INI_SIZE || $file['error'] === UPLOAD_ERR_FORM_SIZE) {
+<<<<<<< HEAD
             // php.ini'deki upload_max_filesize aşıldı: tekrar denemek işe yaramaz, kullanıcıya doğru neden gösterilir.
+=======
+            // php.ini'deki upload_max_filesize aşıldı: tekrar denemek işe yaramaz, kullanıcıya doğrusunu söyle.
+>>>>>>> origin/main
             $mb = max(1, (int) round(self::iniBytes((string) ini_get('upload_max_filesize')) / 1024 / 1024));
             throw new ValidationException(['ekler' => "Dosya, sunucunun izin verdiği boyutu aşıyor (en fazla {$mb} MB): " . $file['name']]);
         }

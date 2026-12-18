@@ -10,6 +10,7 @@ use App\Model\Category;
 use App\Model\Enum\Role;
 use App\Model\SlaPolicy;
 use App\Model\User;
+<<<<<<< HEAD
 use App\Repository\Mysql\MysqlAuditLogRepository;
 use App\Repository\Json\JsonCalendarRepository;
 use App\Repository\Mysql\MysqlCategoryRepository;
@@ -18,6 +19,16 @@ use App\Repository\Mysql\MysqlReplyRepository;
 use App\Repository\Mysql\MysqlSlaPolicyRepository;
 use App\Repository\Mysql\MysqlTicketRepository;
 use App\Repository\Mysql\MysqlUserRepository;
+=======
+use App\Repository\Json\JsonAuditLogRepository;
+use App\Repository\Json\JsonCalendarRepository;
+use App\Repository\Json\JsonCategoryRepository;
+use App\Repository\Json\JsonPriorityRepository;
+use App\Repository\Json\JsonReplyRepository;
+use App\Repository\Json\JsonSlaPolicyRepository;
+use App\Repository\Json\JsonTicketRepository;
+use App\Repository\Json\JsonUserRepository;
+>>>>>>> origin/main
 use App\Service\AssignmentService;
 use App\Service\AuditLogger;
 use App\Service\CatalogService;
@@ -34,8 +45,13 @@ final class CatalogServiceTest extends TestCase
 {
     use TempStoreTrait;
 
+<<<<<<< HEAD
     private MysqlCategoryRepository $categories;
     private MysqlSlaPolicyRepository $policies;
+=======
+    private JsonCategoryRepository $categories;
+    private JsonSlaPolicyRepository $policies;
+>>>>>>> origin/main
     private CatalogService $catalog;
     private TicketService $tickets;
     private FixedClock $clock;
@@ -46,9 +62,15 @@ final class CatalogServiceTest extends TestCase
     {
         $store = $this->makeStore();
         $this->clock = new FixedClock(new DateTimeImmutable('2026-11-13 17:30', new DateTimeZone('Europe/Istanbul')));
+<<<<<<< HEAD
         $this->categories = new MysqlCategoryRepository($store);
         $this->policies = new MysqlSlaPolicyRepository($store);
         $priorities = new MysqlPriorityRepository($store);
+=======
+        $this->categories = new JsonCategoryRepository($store);
+        $this->policies = new JsonSlaPolicyRepository($store);
+        $priorities = new JsonPriorityRepository($store);
+>>>>>>> origin/main
         foreach (PriorityService::defaults() as $priority) {
             $priorities->save($priority);
         }
@@ -56,12 +78,21 @@ final class CatalogServiceTest extends TestCase
         $this->categories->save(new Category(null, 'Yazılım'));
         $this->policies->save(new SlaPolicy(null, 1, 4, 4));
 
+<<<<<<< HEAD
         $audit = new AuditLogger(new MysqlAuditLogRepository($store), $this->clock);
         $this->catalog = new CatalogService($this->categories, $priorities, $this->policies, $audit);
 
         $users = new MysqlUserRepository($store);
         $ticketRepo = new MysqlTicketRepository($store);
         $this->tickets = new TicketService($ticketRepo, new MysqlReplyRepository($store), $this->categories, $this->policies,
+=======
+        $audit = new AuditLogger(new JsonAuditLogRepository($store), $this->clock);
+        $this->catalog = new CatalogService($this->categories, $priorities, $this->policies, $audit);
+
+        $users = new JsonUserRepository($store);
+        $ticketRepo = new JsonTicketRepository($store);
+        $this->tickets = new TicketService($ticketRepo, new JsonReplyRepository($store), $this->categories, $this->policies,
+>>>>>>> origin/main
             new SlaCalculatorService(new JsonCalendarRepository(__DIR__ . '/../../fixtures/calendar.json')), $priorities,
             new AssignmentService($users, $ticketRepo), $this->clock);
 
