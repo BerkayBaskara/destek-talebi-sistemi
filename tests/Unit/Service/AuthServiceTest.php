@@ -6,7 +6,11 @@ namespace Tests\Unit\Service;
 
 use App\Exception\ValidationException;
 use App\Model\Enum\Role;
+<<<<<<< HEAD
+use App\Repository\Mysql\MysqlUserRepository;
+=======
 use App\Repository\Json\JsonUserRepository;
+>>>>>>> origin/main
 use App\Service\AuthService;
 use PHPUnit\Framework\TestCase;
 use Tests\Unit\TempStoreTrait;
@@ -19,7 +23,11 @@ final class AuthServiceTest extends TestCase
 
     protected function setUp(): void
     {
+<<<<<<< HEAD
+        $this->auth = new AuthService(new MysqlUserRepository($this->makeStore()));
+=======
         $this->auth = new AuthService(new JsonUserRepository($this->makeStore()));
+>>>>>>> origin/main
     }
 
     private function registerDefault(): \App\Model\User

@@ -1,6 +1,12 @@
+<<<<<<< HEAD
+# Test Raporu (Aşama 2 ve Aşama 3)
+
+Bu rapor, test görevindeki sekiz aşamanın sonucudur. Başlangıçtan "Aşama 3" bölümüne kadar olan kısım Aşama 2 kodunun (JSON depolama, 24.11.2026) sonucunu anlatır; MySQL/MariaDB'ye geçişten sonraki güncel sonuçlar belgenin sonundaki "Aşama 3" bölümündedir. Ayrıntılar üç belgede:
+=======
 # Test Raporu (Aşama 2)
 
 Bu rapor, ekibin test görevindeki sekiz aşamanın Aşama 2 kodu (JSON depolama) üzerindeki sonucudur. Ayrıntılar üç belgede:
+>>>>>>> origin/main
 
 - `docs/test-senaryolari.md`: ekibin 344 test senaryosunun her biri hangi teste bağlı, durumu ne.
 - `docs/test-sonuclari.md`: çalışan her test için beklenen sonuç, gerçek sonuç ve PASS/FAIL (JUnit çıktısından).
@@ -10,11 +16,19 @@ Bütün testler geliştirme bilgisayarında çalıştırıldı; üretim ortamı 
 
 ## 1. Proje analizi
 
+<<<<<<< HEAD
+**Kod:** `src/` altında 135 PHP dosyası: 15 denetleyici, 31 servis (5'i gözlemci), 40 depo (arayüz + uygulama), 25 model, 16 çekirdek sınıf, 5 istisna, örnek veri ve yönlendirme. Katmanlar: Controller → Service → Repository arayüzü → JSON deposu (`JsonStore`, dosya kilidi ve geçici dosya + yeniden adlandırma ile yazma). Durum geçişleri State, olaylar Observer deseniyle.
+
+**SRS eşleşmesi (`docs/srs.md`):**
+
+| | Test ile | Elle | Kısmen | Uygulanmadı | Aşama 3 | Toplam |
+=======
 **Kod:** `src/` altında 135 PHP dosyası: 15 denetleyici, 31 servis (5'i gözlemci), 40 depo (arayüz + JSON), 25 model, 16 çekirdek sınıf, 5 istisna, örnek veri ve yönlendirme. Katmanlar: Controller → Service → Repository arayüzü → JSON deposu (`JsonStore`, dosya kilidi ve geçici dosya + yeniden adlandırma ile yazma). Durum geçişleri State, olaylar Observer deseniyle.
 
 **SRS eşleşmesi (`docs/srs.md`):**
 
 | | ✅ test | 👁 elle | ◐ kısmen | ✖ uygulanmadı | ⏭ Aşama 3 | Toplam |
+>>>>>>> origin/main
 |---|---|---|---|---|---|---|
 | İşlevsel (FR) | 89 | – | 2 | 2 | 3 | 96 |
 | İşlevsel olmayan (NFR) | 28 | 1 | 5 | 1 | 5 | 40 |
@@ -23,32 +37,56 @@ Bütün testler geliştirme bilgisayarında çalıştırıldı; üretim ortamı 
 
 | Planlanan dosyalar | Davranışın bulunduğu yer |
 |---|---|
+<<<<<<< HEAD
+| CreateAdminCommand, RateLimiter, SecurityAnswerHasher, UserIdGenerator, SecurityQuestionService, SecurityQuestionController | `bin/create-admin.php`, `AuthService` (+ `MysqlAttemptRepository`), `SettingsService` / `SettingsController` |
+| UserService, UserController, UserStatusService, StaffActivityService, StaffDeactivationService | `StaffService`, `StaffController`, `CustomerController` |
+| AuthorizationService, SessionSecurity, ExceptionHandler, HtmlSanitizer | `Kernel` (`requireRole`, oturum süresi, hata sayfası), `TicketService::findVisible`, `NativeSession`, `e()` yardımcısı |
+| Scheduler, SlaMonitoringJob, StaffInactivityJob, TicketAutoCloseJob, CustomerResponseTimeoutJob, JobLockService | `SlaMonitorService::runIfDue` (her istekte en çok dakikada bir), `bin/sla-monitor.php`, `MysqlRuntimeStateRepository::claim` |
+=======
 | CreateAdminCommand, RateLimiter, SecurityAnswerHasher, UserIdGenerator, SecurityQuestionService, SecurityQuestionController | `bin/create-admin.php`, `AuthService` (+ `JsonAttemptRepository`), `SettingsService` / `SettingsController` |
 | UserService, UserController, UserStatusService, StaffActivityService, StaffDeactivationService | `StaffService`, `StaffController`, `CustomerController` |
 | AuthorizationService, SessionSecurity, ExceptionHandler, HtmlSanitizer | `Kernel` (`requireRole`, oturum süresi, hata sayfası), `TicketService::findVisible`, `NativeSession`, `e()` yardımcısı |
 | Scheduler, SlaMonitoringJob, StaffInactivityJob, TicketAutoCloseJob, CustomerResponseTimeoutJob, JobLockService | `SlaMonitorService::runIfDue` (her istekte en çok dakikada bir), `bin/sla-monitor.php`, `JsonRuntimeStateRepository::claim` |
+>>>>>>> origin/main
 | TicketDetailService, TicketHistoryController, TicketPermissionService, TicketReplyPermissionService, TicketCodeGenerator, TicketResolutionService, CustomerResolutionService, ResolutionFeedbackController, TicketClosureService | `TicketService`, `TicketController`, `Ticket` |
 | CategoryService, CategoryController, PriorityController | `CatalogService`, `CatalogController`, `PriorityService` |
 | FormBuilderService, FormBuilderController, FormFieldService, FormFieldType, CategoryFormService, DynamicFormController, DynamicFormValidator, FormResponseService | `CatalogService` (ek alanlar, `FIELD_TYPES`), `TicketService` (ek alan doğrulama), `CatalogController` |
 | AssignmentOverrideService, ManualAssignmentService, EscalationAssignmentService, ManualEscalationService, ResolutionEscalationService, SameStaffContinuationService, UnresolvableTicketService, UnresolvableReasonValidator | `EscalationService` (`assignManually`, `escalateManually`, `escalate`, `decide`, `onRejected`, `closeUnresolvable`) |
+<<<<<<< HEAD
+| StaffHierarchyService, StaffHierarchyController, StaffSkillService, StaffCategoryService, StaffCapacityService, StaffWorkloadService, StaffAvailabilityService | `HierarchyService`, `HierarchyController`, `StaffService`, `LeaveService`, `AssignmentService`, `MysqlTicketRepository::countActiveByAgent` |
+| SlaService, SlaConfigurationService, SlaConfigurationController, SlaHistoryService, AdditionalSlaService, AutoCloseConfigurationService, AutoCloseConfigurationController | `TicketService`, `CatalogService`, `ExtraSlaPolicy`, `QuestionPolicy`, `SettingsService`, `CatalogController`; ilk SLA `Ticket::originalDeadline`, ek SLA kayıtları işlem geçmişinde |
+| NotificationReadService, AssignmentNotificationListener, EscalationNotificationListener, SlaNotificationListener, ResolutionNotificationListener, EscalationNotificationService, AdminNotificationService | `NotificationService`, `NotificationObserver`, `MysqlNotificationRepository`, `NotificationController`, `SlaMonitorService` |
+=======
 | StaffHierarchyService, StaffHierarchyController, StaffSkillService, StaffCategoryService, StaffCapacityService, StaffWorkloadService, StaffAvailabilityService | `HierarchyService`, `HierarchyController`, `StaffService`, `LeaveService`, `AssignmentService`, `JsonTicketRepository::countActiveByAgent` |
 | SlaService, SlaConfigurationService, SlaConfigurationController, SlaHistoryService, AdditionalSlaService, AutoCloseConfigurationService, AutoCloseConfigurationController | `TicketService`, `CatalogService`, `ExtraSlaPolicy`, `QuestionPolicy`, `SettingsService`, `CatalogController`; ilk SLA `Ticket::originalDeadline`, ek SLA kayıtları işlem geçmişinde |
 | NotificationReadService, AssignmentNotificationListener, EscalationNotificationListener, SlaNotificationListener, ResolutionNotificationListener, EscalationNotificationService, AdminNotificationService | `NotificationService`, `NotificationObserver`, `JsonNotificationRepository`, `NotificationController`, `SlaMonitorService` |
+>>>>>>> origin/main
 | TicketReportService, StaffPerformanceReportService, SlaReportService, EscalationReportService, ReportFilterService, CsvExportService, CsvSecuritySanitizer | `DetailedReportService`, `ReportService`, `ReportController` |
 | SystemSettingsService, SystemConfigurationValidator, UploadLimitService, UploadConfigurationController, SiteBrandingService, HomepageContentService, AdminAuditService, AuditLogService | `SettingsService`, `SettingsController`, `BrandingService`, `AuditLogger` |
 | AttachmentPermissionService, FileExtensionValidator, MimeTypeValidator, FileContentValidator | `AttachmentController`, `AttachmentService` |
 | RestoreService | `BackupService::restore` |
 | QuestionSimilarityMatcher, FormVersionService, ReportStreamController, SseConnectionService | Yok (FR-29, FR-42, FR-83; gerekçeler `docs/izlenebilirlik.md`) |
+<<<<<<< HEAD
+| Database, DatabaseConnection, MigrationRunner, JsonMigrationService | Aşama 3: `Database`, `PdoStore`, `Installer`, `bin/kur.php`, `bin/json-tasi.php` |
+
+**Eksik ya da kısmen karşılanan gereksinimler:** FR-29 (%90 soru benzerliği), FR-42 (form sürüm numarası), FR-83 ve NFR-35 (SSE), FR-13.2 (yıllık takvim görünümü), kullanıcı rolü değiştirme (US-27), NFR-38 (otomatik kod standardı aracı projede yok), NFR-33 (denetim kaydı, talep geçmişi ve eskalasyon tablosu sayfalanmıyor), NFR-42 (Firefox ve Safari denenmedi). Bu maddeler bu teslimde karşılanmamıştır.
+=======
 | Database, DatabaseConnection, MigrationRunner, JsonMigrationService | Aşama 3 (MySQL) |
 
 **Eksik ya da kısmen karşılanan gereksinimler:** FR-29 (%90 soru benzerliği), FR-42 (form sürüm numarası), FR-83 ve NFR-35 (SSE), FR-13.2 (yıllık takvim görünümü), kullanıcı rolü değiştirme (US-27), NFR-38 (otomatik kod standardı aracı projede yok), NFR-33 (denetim kaydı, talep geçmişi ve eskalasyon tablosu sayfalanmıyor), NFR-42 (Firefox ve Safari denenmedi). Bunlar ekip kararı gerektirir.
+>>>>>>> origin/main
 
 **Mimari ve güvenlik riskleri:**
 
 | Risk | Etki | Durum |
 |---|---|---|
+<<<<<<< HEAD
+| JSON dosya depolama tek sunucuya bağlı; dosya kilidi yalnız aynı makinedeki süreçleri korur | Birden çok sunucuda çift atama | Aşama 3'te MySQL işlem kilitleriyle giderildi |
+| PHP'nin yerleşik sunucusu istekleri sırayla işler | Eşzamanlı yükte bekleme | Eşzamanlı yük ölçümü için Apache (WAMP) önerilir; yerleşik sunucu yalnız geliştirme içindir |
+=======
 | JSON dosya depolama tek sunucuya bağlı; dosya kilidi yalnız aynı makinedeki süreçleri korur | Birden çok sunucuda çift atama | Aşama 3'te MySQL ile kalkar |
 | PHP'nin yerleşik sunucusu istekleri sırayla işler | Eşzamanlı yükte bekleme | Sunumda ve yük testinde Apache (WAMP) kullanılmalı |
+>>>>>>> origin/main
 | Zamanlanmış işler cron yerine isteklerle tetikleniyor | Hiç istek gelmezse izleme çalışmaz | `bin/sla-monitor.php` ile elle ya da cron ile çalıştırılabilir |
 | Giriş deneme sınırı hesap bazlı; deneme kayıtları budanmıyor | İstemci bazlı kısıt yok, tablo büyür | Kayıtta küçük bulgu |
 | Yedekten geri yüklemede diğer kullanıcıların oturumu kapanmıyor | Eski oturum yeni tablodaki aynı kimliğe bağlanabilir | Kayıtta karar; yöneticinin hesabı değiştiyse onun oturumu kapanır |
@@ -69,14 +107,22 @@ Her test metodu, içeriğine bakılarak türlere ayrıldı: birim (tek sınıf),
 | Ek dosyalar | 29 | 23 | 6 | 6 | 16 | 6 | 5 | 10 | 3 |
 | Bildirimler | 5 | – | 5 | 5 | 3 | 1 | 2 | – | – |
 | Raporlama | 8 | 3 | 6 | 5 | 2 | 3 | 2 | – | – |
+<<<<<<< HEAD
+| Veri katmanı (Aşama 2: JSON) | 26 | 26 | 17 | – | 13 | 1 | – | 1 | – |
+=======
 | Veri katmanı (JSON) | 26 | 26 | 17 | – | 13 | 1 | – | 1 | – |
+>>>>>>> origin/main
 | Yedek ve geri yükleme | 5 | – | 5 | 5 | 3 | – | 4 | – | – |
 | Yönetim ve ayarlar | 41 | 15 | 26 | 26 | 22 | 12 | 5 | 1 | – |
 | Çekirdek (yönlendirme, hata, saat) | 14 | 6 | 8 | 8 | 8 | 5 | 6 | – | – |
 | Senaryo ve performans testleri | 36 | – | 36 | 36 | 19 | 11 | 6 | – | 7 |
 | **Toplam** | **413** | **202** | **242** | **211** | **205** | **78** | **88** | **30** | **11** |
 
+<<<<<<< HEAD
+413 test metodu, veri sağlayıcılı vakalarla birlikte 449 test çalışır. Ayrı birim testi olmayan sınıflar (modeller, State sınıfları, depoların çoğu, `EscalationService`, `BackupService`, `SlaMonitorService`, gözlemciler) uçtan uca testlerle sınanır.
+=======
 413 test metodu, veri sağlayıcılı vakalarla birlikte 449 test çalışır. Ayrı birim testi olmayan sınıflar (modeller, State sınıfları, JSON depolarının çoğu, `EscalationService`, `BackupService`, `SlaMonitorService`, gözlemciler) uçtan uca testlerle sınanır.
+>>>>>>> origin/main
 
 ## 3. Test otomasyonu
 
@@ -89,9 +135,15 @@ Her test metodu, içeriğine bakılarak türlere ayrıldı: birim (tek sınıf),
 
 ## 4. Testlerin çalıştırılması
 
+<<<<<<< HEAD
+Aşama 2 (24.11.2026): `php vendor/bin/phpunit` → **449 test, 2718 doğrulama, 449 PASS, 0 FAIL** (yaklaşık 3 dakika). `php vendor/bin/phpstan analyse` → hata yok. Test başına sonuç ve kanıt: `docs/test-sonuclari.md`.
+
+**Testin gerçekten hata yakaladığının kanıtı:** Aşama 2'de `JsonStore`'daki dosya kilidi geçici olarak kapatılıp `ConcurrencyTest` üç kez çalıştırıldı. Sonuçlar:
+=======
 `php vendor/bin/phpunit` → **449 test, 2718 doğrulama, 449 PASS, 0 FAIL** (yaklaşık 3 dakika). `php vendor/bin/phpstan analyse` → hata yok. Test başına sonuç ve kanıt: `docs/test-sonuclari.md`.
 
 **Testin gerçekten hata yakaladığının kanıtı:** `JsonStore`'daki dosya kilidi geçici olarak kapatılıp `ConcurrencyTest` üç kez çalıştırıldı. Sonuçlar:
+>>>>>>> origin/main
 
 | Çalıştırma | Aynı talebi "alan" personel (beklenen 1) | Kapasitesi 3 olan personelde başarılı alma (beklenen tam 3) |
 |---|---|---|
@@ -105,7 +157,11 @@ Kilit geri açılınca iki test de geçti.
 
 | Saldırı | Sonuç | Kanıt |
 |---|---|---|
+<<<<<<< HEAD
+| SQL Injection | Aşama 2'de uygulanamadı (SQL yoktu). Aşama 3'te tüm sorgular PDO hazır ifadeleriyle çalışır (`docs/guvenlik.md`) | Aşama 3'te sağlandı |
+=======
 | SQL Injection | Test edilemez: Aşama 2'de SQL yok, veri JSON dosyalarında | Aşama 3 (MySQL, parametreli sorgu) |
+>>>>>>> origin/main
 | XSS | PASS: talep, yanıt, ana sayfa metni ve form değerleri kaçışlı | `TicketDetailTest::test_reply_is_escaped`, `ScenarioCoverageTest::test_script_and_event_attributes_are_shown_harmless`, `TicketCreateTest::test_invalid_form_keeps_values_422` |
 | CSRF | PASS: anahtarsız ya da yanlış anahtarlı istek 403 (50 ms altında); girişte anahtar yenilenir | `KernelTest::test_post_without_csrf_returns_403`, `CsrfTest`, `KanbanApiTest::test_missing_csrf_header_403`, `PerformanceScenarioTest::test_invalid_csrf_is_rejected_quickly` |
 | IDOR | PASS: başka müşterinin talebi, eki, bildirimi ve onay işlemi 403 | `TicketDetailTest::test_other_customer_gets_403_and_no_content`, `AttachmentAccessTest::test_other_customers_attachment_403`, `NotificationTest::test_opening_notification_marks_read_and_others_cannot_open_it`, `ScenarioCoverageTest::test_other_customer_cannot_approve_and_double_approval_is_refused` |
@@ -133,7 +189,11 @@ OWASP ZAP ve Burp Suite ile otomatik tarama yapılmadı.
 | Ek dosyalar | Biçim, boyut, sayı, 1920×1080 küçültme, yetkili indirme |
 | Bildirimler | Atama, yanıt, çözüm, %80 uyarı (bir kez), eskalasyon, yönetici müdahalesi, okundu/okunmadı, kapatılan bildirim türü |
 | Raporlama | Durum ve öncelik dağılımı, SLA uyumu (ilk bitişe göre, duraklama düşülür), puan, filtreler, CSV (Türkçe karakter, formül koruması), eskalasyon kayıtları, sayfalama |
+<<<<<<< HEAD
+| Veri katmanı | Ekleme, güncelleme, silme, bozuk dosya, karşılaştır-yaz, kilitli işlem (MySQL için Aşama 3 bölümüne bakınız) |
+=======
 | Veri katmanı | Ekleme, güncelleme, silme, bozuk dosya, karşılaştır-yaz, kilitli işlem (MySQL Aşama 3) |
+>>>>>>> origin/main
 | Yedek ve geri yükleme | Zip indirme, geri yükleme, otomatik ön yedek, bozuk, eksik ya da tehlikeli yedeğin reddi |
 
 ## 7. Performans
@@ -175,7 +235,11 @@ OWASP ZAP ve Burp Suite ile otomatik tarama yapılmadı.
 | Giriş sayfası | 233 ms | 954 ms |
 | Çıkış | 165 ms | 547 ms |
 
+<<<<<<< HEAD
+En pahalı adım giriştir: şifre `password_hash` ile doğrulanır (bilerek yavaş bir algoritma) ve kullanıcı tablosuna son giriş zamanı yazılır. Aşama 2'de liste sayfalarında her istek ilgili JSON tablosunun tamamını okuyordu; yazmalar tablo kilidiyle sıraya girer. Aşama 3'te MySQL'e geçişle (dizinli sorgu, satır kilidi) liste sayfalarının bu yükte hızlanması beklenir; şifre doğrulamasının maliyeti güvenlik gereğidir.
+=======
 En pahalı adım giriştir: şifre `password_hash` ile doğrulanır (bilerek yavaş bir algoritma) ve kullanıcı tablosuna son giriş zamanı yazılır. Liste sayfalarında her istek ilgili JSON tablosunun tamamını okur; yazmalar tablo kilidiyle sıraya girer. Aşama 3'te MySQL'e geçişle (dizinli sorgu, satır kilidi) liste sayfalarının bu yükte hızlanması beklenir; şifre doğrulamasının maliyeti güvenlik gereğidir.
+>>>>>>> origin/main
 
 ## 8. Bulunan hatalar
 
@@ -194,13 +258,57 @@ Bu aşamada bulunan ve düzeltilen hatalar; her biri için önce hatayı göster
 | Yeniden aktif yapılan personel bir dakika içinde yine pasif oluyordu | Kod incelemesi | `ReviewFixesTest::test_reactivated_staff_is_not_deactivated_again` |
 | Devralan personelin puanı öncekinin retleriyle düşüyordu | Kod incelemesi | `ReviewFixesTest::test_score_of_receiving_agent_ignores_previous_rejections` |
 | Geri yükleme kilitsizdi ve yöneticisiz ya da çok büyük yedeği kabul ediyordu | Kod incelemesi | `ReviewFixesTest::test_restore_rejects_*` |
+<<<<<<< HEAD
+| İzleme ve giriş, aradaki başka değişikliği eski veriyle ezebiliyordu | Kod incelemesi | `MysqlUserRepositoryTest::test_record_login_writes_only_last_login` |
+=======
 | İzleme ve giriş, aradaki başka değişikliği eski veriyle ezebiliyordu | Kod incelemesi | `JsonUserRepositoryTest::test_record_login_writes_only_last_login` |
+>>>>>>> origin/main
 
 Açık kalan küçük bulgular: giriş kilidinin istemci bazlı olmaması ve deneme kayıtlarının budanmaması; takvim dosyasında yalnız ilk molanın alınması; personel güncellemesinde kapasite hatası olsa da ad değişikliğinin kaydedilmesi; yöneticinin pasif müşteri adına talep açabilmesi.
 
 ## 9. Test edilemeyenler
 
+<<<<<<< HEAD
+- SQL Injection, veritabanı bağlantısı, migration ve JSON'dan MySQL'e aktarım: Aşama 2 sonunda kapsam dışıydı; Aşama 3'te yapıldı (aşağıdaki Aşama 3 bölümü ve `docs/guvenlik.md`).
+- OWASP ZAP ve Burp Suite taraması: yapılmadı.
+- Firefox ve Safari: denenmedi; Chromium tabanlı tarayıcıda 375, 768 ve 1920 piksel genişlikte 20 ekran denetlendi, yatay taşma yok.
+- 5 kullanıcılı kullanılabilirlik denemesi (NFR-36): yapılmamıştır.
+
+---
+
+## Aşama 3 — MySQL/MariaDB test sonuçları
+
+**Ortam:** PHP 8.3.6, MariaDB 10.11, PHPUnit 11.5. Testler canlı veritabanından ayrı olan `destek_talebi_test` veritabanında çalışır; her testten önce tablolar boşaltılır (`tests/Support/TestDatabase.php`).
+
+| Çalıştırma | Sonuç |
+|---|---|
+| `php vendor/bin/phpunit` (Unit + Feature) | **447 test, 2723 doğrulama: 446 geçti, 1 atlandı, 0 hata, 0 başarısız** (yaklaşık 2 dk 33 sn) |
+| `php vendor/bin/phpstan analyse` | Hata yok |
+| Uçtan uca elle deneme: veritabanı silinip `php bin/kur.php` ile sıfırdan kurulum, ardından `php -S` ile çalıştırma | Yönetici (`/yonetici`, `/yonetici/rapor`, `/yonetici/ozet`, `/kanban`), personel (`/personel/talepler`, `/havuz`, `/kanban`) ve müşteri (`/talepler`, `/talepler/yeni`) girişleri 302 ile yönlendirdi; dokuz sayfanın hepsi 200 döndü |
+
+**Eşzamanlılık (yarış durumu) denemeleri:** `ConcurrencyTest`, ayrı PHP süreçlerini aynı anda başlatarak gerçek MySQL üzerinde çalışır.
+- On personel aynı talebi aynı anda alır: yalnız biri başarılı olur, diğerleri `ConflictException` alır (NFR-04).
+- Kapasitesi 3 olan personel on talebi aynı anda almaya çalışır: tam 3 talep atanır, 7 talep havuzda kalır (NFR-26).
+- `MysqlTicketRepositoryTest`: `assignIfUnassigned` ikinci çağrıda başarısız olur; kapasite aşımı engellenir.
+- PERF-012: 10.000 talepli veritabanında rapor filtreleme ve personel istatistiği 5 saniye sınırı içinde tamamlanır.
+
+**Çapraz testte bulunan hatalar ve düzeltmeleri**
+1. Yedek indirme ve geri yükleme denetim kaydı `entity_id` alanını boş yazıyordu; şemada `NOT NULL` olduğundan veritabanı hata verirdi → `admin_audit_logs.entity_id` boş değer kabul eder yapıldı.
+2. Molasız bir çalışma günü içeren takvim dosyasının içe aktarılması 500 hatası veriyordu (`work_hours.break_start` boş) → mola ve mesai saati alanları boş değer kabul eder yapıldı.
+3. `tickets.code`, `tickets.original_deadline` ve `ticket_logs.old_status` alanları bazı kayıtlarda boş geliyordu → şemada boş değer kabul eder yapıldı (`code` için `UNIQUE` kısıtı korunur).
+4. `TicketServiceTest` içinde aynı müşteri numarası (`Y000001`) iki kez oluşturuluyordu; JSON deposu bunu fark etmiyordu, `UNIQUE` kısıtı yakaladı → test düzeltildi.
+5. Yabancı anahtar kısıtı, gerçekte var olmayan kimliklerle talep ve eskalasyon kaydı yazan dört özellik testini ortaya çıkardı → testler gerçek kullanıcılarla çalışacak biçimde düzeltildi.
+6. Aşama 2'den kalan tutarsızlıklar: son kod değişikliğinde (30.11.2026) ek dosya türlerinden PDF çıkarılmıştı; iki test ve bazı arayüz etiketleri hâlâ PDF'ten söz ediyordu → testler ve etiketler koda (SRS FR-02) uyarlandı. PHPStan'ın bildirdiği bir eksik tür bildirimi (`PriorityService::build`) giderildi.
+
+**Bilinen eksikler**
+- `SubcategoryAndFieldTypesTest::test_subcategory_is_created_under_parent_and_listed_with_path` **atlanmıştır**: alt kategori oluşturma özelliği yönetici ekranından kaldırılmıştır (son kod değişikliği). Özellik geri açılırsa test yeniden etkinleştirilmelidir.
+- Depo birim testlerinde (`tests/Unit`) yabancı anahtar denetimi kapalıdır, çünkü bu testler sahte kimlikli kayıt yazar. Yabancı anahtarlar özellik testlerinde (`tests/Feature`, denetim açık), şema kurulumunda ve uçtan uca denemede çalışır.
+- Testler MariaDB 10.11 üzerinde çalıştırılmıştır; MySQL 8 üzerinde ayrıca denenmemiştir.
+- Ağ üzerinden eşzamanlı kullanıcı yükü (k6/JMeter) ve OWASP ZAP gibi güvenlik tarayıcıları Aşama 3'te çalıştırılmamıştır.
+- Firefox ve Safari'de arayüz denemesi yapılmamıştır (yukarıdaki Aşama 2 bölümüyle aynı).
+=======
 - SQL Injection, veritabanı bağlantısı, migration ve JSON'dan MySQL'e aktarım: Aşama 3.
 - OWASP ZAP ve Burp Suite taraması: yapılmadı.
 - Firefox ve Safari: denenmedi; Chromium tabanlı tarayıcıda 375, 768 ve 1920 piksel genişlikte 20 ekran denetlendi, yatay taşma yok.
 - 5 kullanıcılı kullanılabilirlik denemesi (NFR-36): sunumda yapılabilir.
+>>>>>>> origin/main

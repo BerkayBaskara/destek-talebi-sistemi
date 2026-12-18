@@ -8,8 +8,13 @@ use App\Model\Enum\Role;
 use App\Model\Enum\TicketStatus;
 use App\Model\Ticket;
 use App\Model\User;
+<<<<<<< HEAD
+use App\Repository\Mysql\MysqlTicketRepository;
+use App\Repository\Mysql\MysqlUserRepository;
+=======
 use App\Repository\Json\JsonTicketRepository;
 use App\Repository\Json\JsonUserRepository;
+>>>>>>> origin/main
 use App\Service\AssignmentService;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
@@ -20,17 +25,29 @@ final class AssignmentServiceTest extends TestCase
 {
     use TempStoreTrait;
 
+<<<<<<< HEAD
+    private MysqlUserRepository $users;
+    private MysqlTicketRepository $tickets;
+    private AssignmentService $service;
+    private \App\Core\Storage\PdoStore $store;
+=======
     private JsonUserRepository $users;
     private JsonTicketRepository $tickets;
     private AssignmentService $service;
     private \App\Core\Storage\JsonStore $store;
+>>>>>>> origin/main
 
     protected function setUp(): void
     {
         $store = $this->makeStore();
         $this->store = $store;
+<<<<<<< HEAD
+        $this->users = new MysqlUserRepository($store);
+        $this->tickets = new MysqlTicketRepository($store);
+=======
         $this->users = new JsonUserRepository($store);
         $this->tickets = new JsonTicketRepository($store);
+>>>>>>> origin/main
         $this->service = new AssignmentService($this->users, $this->tickets);
     }
 
@@ -98,8 +115,13 @@ final class AssignmentServiceTest extends TestCase
 
     private function capacityService(): AssignmentService
     {
+<<<<<<< HEAD
+        $logger = new \App\Service\AuditLogger(new \App\Repository\Mysql\MysqlAuditLogRepository($this->store), new \App\Core\Clock\FixedClock(new DateTimeImmutable('2026-11-24 10:00')));
+        $settings = new \App\Service\SettingsService(new \App\Repository\Mysql\MysqlSettingsRepository($this->store), $logger);
+=======
         $logger = new \App\Service\AuditLogger(new \App\Repository\Json\JsonAuditLogRepository($this->store), new \App\Core\Clock\FixedClock(new DateTimeImmutable('2026-11-24 10:00')));
         $settings = new \App\Service\SettingsService(new \App\Repository\Json\JsonSettingsRepository($this->store), $logger);
+>>>>>>> origin/main
         $staff = new \App\Service\StaffService($this->users, new \App\Service\AuthService($this->users), $settings, $logger);
 
         return new AssignmentService($this->users, $this->tickets, $staff);
@@ -139,16 +161,26 @@ final class AssignmentServiceTest extends TestCase
 
     private function hierarchyService(?\App\Core\Clock\FixedClock $clock = null): AssignmentService
     {
+<<<<<<< HEAD
+        $logger = new \App\Service\AuditLogger(new \App\Repository\Mysql\MysqlAuditLogRepository($this->store), new \App\Core\Clock\FixedClock(new DateTimeImmutable('2026-11-24 10:00')));
+        $settings = new \App\Service\SettingsService(new \App\Repository\Mysql\MysqlSettingsRepository($this->store), $logger);
+=======
         $logger = new \App\Service\AuditLogger(new \App\Repository\Json\JsonAuditLogRepository($this->store), new \App\Core\Clock\FixedClock(new DateTimeImmutable('2026-11-24 10:00')));
         $settings = new \App\Service\SettingsService(new \App\Repository\Json\JsonSettingsRepository($this->store), $logger);
+>>>>>>> origin/main
         $staff = new \App\Service\StaffService($this->users, new \App\Service\AuthService($this->users), $settings, $logger);
 
         return new AssignmentService(
             $this->users,
             $this->tickets,
             $staff,
+<<<<<<< HEAD
+            new \App\Repository\Mysql\MysqlHierarchyRepository($this->store),
+            new \App\Repository\Mysql\MysqlLeaveRepository($this->store),
+=======
             new \App\Repository\Json\JsonHierarchyRepository($this->store),
             new \App\Repository\Json\JsonLeaveRepository($this->store),
+>>>>>>> origin/main
             $clock ?? new \App\Core\Clock\FixedClock(new DateTimeImmutable('2026-11-24 10:00', new \DateTimeZone('Europe/Istanbul'))),
         );
     }
@@ -166,7 +198,11 @@ final class AssignmentServiceTest extends TestCase
         $senior = $this->agent('P000001');
         $junior = $this->agent('P000002');
         $outsider = $this->agent('P000003');
+<<<<<<< HEAD
+        $hierarchy = new \App\Repository\Mysql\MysqlHierarchyRepository($this->store);
+=======
         $hierarchy = new \App\Repository\Json\JsonHierarchyRepository($this->store);
+>>>>>>> origin/main
         $hierarchy->setLevel(1, $junior, 1);
         $hierarchy->setLevel(1, $senior, 2);
 
@@ -187,7 +223,11 @@ final class AssignmentServiceTest extends TestCase
         $l1 = $this->agent('P000001');
         $l2 = $this->agent('P000002');
         $l3 = $this->agent('P000003');
+<<<<<<< HEAD
+        $hierarchy = new \App\Repository\Mysql\MysqlHierarchyRepository($this->store);
+=======
         $hierarchy = new \App\Repository\Json\JsonHierarchyRepository($this->store);
+>>>>>>> origin/main
         $hierarchy->setLevel(1, $l1, 1);
         $hierarchy->setLevel(1, $l2, 2);
         $hierarchy->setLevel(1, $l3, 3);
@@ -205,7 +245,11 @@ final class AssignmentServiceTest extends TestCase
     {
         $a = $this->agent('P000001');
         $b = $this->agent('P000002');
+<<<<<<< HEAD
+        $leaves = new \App\Repository\Mysql\MysqlLeaveRepository($this->store);
+=======
         $leaves = new \App\Repository\Json\JsonLeaveRepository($this->store);
+>>>>>>> origin/main
         $leaves->add($a, '2026-11-23', '2026-11-25', 'Yıllık izin');
 
         self::assertSame($b, $this->hierarchyService()->pickAgent()?->id);

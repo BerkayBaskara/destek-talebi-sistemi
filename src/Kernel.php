@@ -13,7 +13,13 @@ use App\Core\Http\Response;
 use App\Core\Http\Router;
 use App\Core\Session\NativeSession;
 use App\Core\Session\SessionInterface;
+<<<<<<< HEAD
+use App\Core\Storage\Database;
+use App\Core\Storage\PdoStore;
+use App\Core\Storage\StoreInterface;
+=======
 use App\Core\Storage\JsonStore;
+>>>>>>> origin/main
 use App\Core\Storage\StorageException;
 use App\Core\View;
 use App\Exception\AuthorizationException;
@@ -23,15 +29,33 @@ use App\Model\Enum\Role;
 use App\Model\User;
 use App\Repository\AttachmentRepositoryInterface;
 use App\Repository\AuditLogRepositoryInterface;
+<<<<<<< HEAD
+use App\Repository\Mysql\MysqlAuditLogRepository;
+use App\Repository\Mysql\MysqlSettingsRepository;
+use App\Repository\Mysql\MysqlPriorityRepository;
+use App\Repository\Mysql\MysqlWorkCalendarRepository;
+=======
 use App\Repository\Json\JsonAuditLogRepository;
 use App\Repository\Json\JsonSettingsRepository;
 use App\Repository\Json\JsonPriorityRepository;
 use App\Repository\Json\JsonWorkCalendarRepository;
+>>>>>>> origin/main
 use App\Repository\WorkCalendarRepositoryInterface;
 use App\Service\CalendarService;
 use App\Service\CatalogService;
 use App\Repository\PriorityRepositoryInterface;
 use App\Repository\CategoryRepositoryInterface;
+<<<<<<< HEAD
+use App\Repository\Mysql\MysqlAttachmentRepository;
+use App\Service\AttachmentService;
+use App\Repository\Json\JsonCalendarRepository;
+use App\Repository\Mysql\MysqlCategoryRepository;
+use App\Repository\Mysql\MysqlReplyRepository;
+use App\Repository\Mysql\MysqlSlaPolicyRepository;
+use App\Repository\Mysql\MysqlTicketLogRepository;
+use App\Repository\Mysql\MysqlTicketRepository;
+use App\Repository\Mysql\MysqlUserRepository;
+=======
 use App\Repository\Json\JsonAttachmentRepository;
 use App\Service\AttachmentService;
 use App\Repository\Json\JsonCalendarRepository;
@@ -41,11 +65,16 @@ use App\Repository\Json\JsonSlaPolicyRepository;
 use App\Repository\Json\JsonTicketLogRepository;
 use App\Repository\Json\JsonTicketRepository;
 use App\Repository\Json\JsonUserRepository;
+>>>>>>> origin/main
 use App\Repository\ReplyRepositoryInterface;
 use App\Repository\SlaPolicyRepositoryInterface;
 use App\Repository\TicketLogRepositoryInterface;
 use App\Repository\TicketActivityRepositoryInterface;
+<<<<<<< HEAD
+use App\Repository\Mysql\MysqlTicketActivityRepository;
+=======
 use App\Repository\Json\JsonTicketActivityRepository;
+>>>>>>> origin/main
 use App\Service\Observer\TicketActivityObserver;
 use App\Repository\TicketRepositoryInterface;
 use App\Repository\UserRepositoryInterface;
@@ -57,12 +86,28 @@ use App\Service\HierarchyService;
 use App\Service\BackupService;
 use App\Service\DetailedReportService;
 use App\Repository\CategoryFieldRepositoryInterface;
+<<<<<<< HEAD
+use App\Repository\Mysql\MysqlCategoryFieldRepository;
+=======
 use App\Repository\Json\JsonCategoryFieldRepository;
+>>>>>>> origin/main
 use App\Service\NotificationService;
 use App\Service\EscalationService;
 use App\Service\SlaMonitorService;
 use App\Service\Observer\EscalationObserver;
 use App\Repository\EscalationRepositoryInterface;
+<<<<<<< HEAD
+use App\Repository\Mysql\MysqlEscalationRepository;
+use App\Repository\Mysql\MysqlRuntimeStateRepository;
+use App\Service\Observer\NotificationObserver;
+use App\Repository\NotificationRepositoryInterface;
+use App\Repository\Mysql\MysqlNotificationRepository;
+use App\Service\LeaveService;
+use App\Repository\HierarchyRepositoryInterface;
+use App\Repository\LeaveRepositoryInterface;
+use App\Repository\Mysql\MysqlHierarchyRepository;
+use App\Repository\Mysql\MysqlLeaveRepository;
+=======
 use App\Repository\Json\JsonEscalationRepository;
 use App\Repository\Json\JsonRuntimeStateRepository;
 use App\Service\Observer\NotificationObserver;
@@ -73,6 +118,7 @@ use App\Repository\HierarchyRepositoryInterface;
 use App\Repository\LeaveRepositoryInterface;
 use App\Repository\Json\JsonHierarchyRepository;
 use App\Repository\Json\JsonLeaveRepository;
+>>>>>>> origin/main
 use App\Service\SettingsService;
 use App\Service\StaffService;
 use App\Service\Observer\TicketLogObserver;
@@ -96,7 +142,11 @@ final class Kernel
 
     private readonly ClockInterface $clock;
     private readonly SessionInterface $session;
+<<<<<<< HEAD
+    private readonly StoreInterface $store;
+=======
     private readonly JsonStore $store;
+>>>>>>> origin/main
     private readonly Csrf $csrf;
     private readonly View $view;
     private readonly Router $router;
@@ -138,14 +188,49 @@ final class Kernel
         private readonly string $rootDir,
         ?ClockInterface $clock = null,
         ?SessionInterface $session = null,
+<<<<<<< HEAD
+        ?StoreInterface $store = null,
+    ) {
+        $this->clock = $clock ?? new SystemClock();
+        $this->session = $session ?? new NativeSession();
+        $this->store = $store ?? new PdoStore(Database::connect(Database::config($this->rootDir)));
+=======
     ) {
         $this->clock = $clock ?? new SystemClock();
         $this->session = $session ?? new NativeSession();
         $this->store = new JsonStore($this->rootDir . '/storage/data');
+>>>>>>> origin/main
         $this->csrf = new Csrf($this->session);
         $this->view = new View($this->rootDir . '/views');
         $this->router = new Router();
 
+<<<<<<< HEAD
+        $this->auditLogRepository = new MysqlAuditLogRepository($this->store);
+        $this->auditLogger = new AuditLogger($this->auditLogRepository, $this->clock);
+        $this->settingsService = new SettingsService(new MysqlSettingsRepository($this->store), $this->auditLogger);
+        $this->brandingService = new BrandingService($this->rootDir . '/public/branding', $this->settingsService, $this->auditLogger);
+
+        $this->userRepository = new MysqlUserRepository($this->store);
+        $this->authService = new AuthService($this->userRepository, $this->settingsService, new \App\Repository\Mysql\MysqlAttemptRepository($this->store), $this->clock);
+        $this->staffService = new StaffService($this->userRepository, $this->authService, $this->settingsService, $this->auditLogger, $this->clock);
+
+        $this->ticketRepository = new MysqlTicketRepository($this->store);
+        $this->categoryRepository = new MysqlCategoryRepository($this->store);
+        $this->slaPolicyRepository = new MysqlSlaPolicyRepository($this->store);
+        $this->priorityRepository = new MysqlPriorityRepository($this->store);
+        $this->priorityService = new PriorityService($this->priorityRepository, $this->auditLogger);
+        $this->replyRepository = new MysqlReplyRepository($this->store);
+        $this->ticketLogRepository = new MysqlTicketLogRepository($this->store);
+
+        $config = $this->rootDir . '/storage/config';
+        $this->workCalendarRepository = new MysqlWorkCalendarRepository($this->store, null, new JsonCalendarRepository($config . '/calendar.json'));
+        $this->calendarService = new CalendarService($this->workCalendarRepository, $this->auditLogger, new \App\Service\OpenTicketRecalculator($this->ticketRepository, new \App\Service\SlaCalculatorService($this->workCalendarRepository), $this->settingsService, $this->clock));
+        $this->hierarchyRepository = new MysqlHierarchyRepository($this->store);
+        $this->leaveRepository = new MysqlLeaveRepository($this->store);
+        $this->hierarchyService = new HierarchyService($this->hierarchyRepository, $this->categoryRepository, $this->userRepository, $this->auditLogger);
+        $this->leaveService = new LeaveService($this->leaveRepository, $this->userRepository, $this->auditLogger);
+        $this->categoryFieldRepository = new MysqlCategoryFieldRepository($this->store);
+=======
         $this->auditLogRepository = new JsonAuditLogRepository($this->store);
         $this->auditLogger = new AuditLogger($this->auditLogRepository, $this->clock);
         $this->settingsService = new SettingsService(new JsonSettingsRepository($this->store), $this->auditLogger);
@@ -172,6 +257,7 @@ final class Kernel
         $this->hierarchyService = new HierarchyService($this->hierarchyRepository, $this->categoryRepository, $this->userRepository, $this->auditLogger);
         $this->leaveService = new LeaveService($this->leaveRepository, $this->userRepository, $this->auditLogger);
         $this->categoryFieldRepository = new JsonCategoryFieldRepository($this->store);
+>>>>>>> origin/main
         $this->catalogService = new CatalogService($this->categoryRepository, $this->priorityRepository, $this->slaPolicyRepository, $this->auditLogger, $this->categoryFieldRepository);
         $this->slaCalculator = new SlaCalculatorService($this->workCalendarRepository);
         $this->slaStatusService = new SlaStatusService($this->slaCalculator, $this->clock);
@@ -189,12 +275,21 @@ final class Kernel
             new \App\Service\QuestionPolicy($this->settingsService, $this->slaCalculator),
         );
         $this->ticketService->attachObserver(new TicketLogObserver($this->ticketLogRepository, $this->clock));
+<<<<<<< HEAD
+        $this->ticketActivityRepository = new MysqlTicketActivityRepository($this->store);
+        $this->ticketService->attachObserver(new TicketActivityObserver($this->ticketActivityRepository, $this->clock));
+        $this->notificationRepository = new MysqlNotificationRepository($this->store);
+        $this->notificationService = new NotificationService($this->notificationRepository, $this->userRepository, $this->clock, $this->settingsService);
+        $this->ticketService->attachObserver(new NotificationObserver($this->notificationService));
+        $this->escalationRepository = new MysqlEscalationRepository($this->store);
+=======
         $this->ticketActivityRepository = new JsonTicketActivityRepository($this->store);
         $this->ticketService->attachObserver(new TicketActivityObserver($this->ticketActivityRepository, $this->clock));
         $this->notificationRepository = new JsonNotificationRepository($this->store);
         $this->notificationService = new NotificationService($this->notificationRepository, $this->userRepository, $this->clock, $this->settingsService);
         $this->ticketService->attachObserver(new NotificationObserver($this->notificationService));
         $this->escalationRepository = new JsonEscalationRepository($this->store);
+>>>>>>> origin/main
         $this->escalationService = new EscalationService(
             $this->ticketRepository,
             $this->ticketService,
@@ -206,9 +301,15 @@ final class Kernel
             $this->clock,
         );
         $this->ticketService->attachObserver(new EscalationObserver($this->escalationService));
+<<<<<<< HEAD
+        $this->slaMonitor = new SlaMonitorService($this->ticketRepository, $this->escalationService, $this->ticketService, $this->staffService, $this->notificationService, $this->slaStatusService, new MysqlRuntimeStateRepository($this->store), $this->clock);
+
+        $this->attachmentRepository = new MysqlAttachmentRepository($this->store);
+=======
         $this->slaMonitor = new SlaMonitorService($this->ticketRepository, $this->escalationService, $this->ticketService, $this->staffService, $this->notificationService, $this->slaStatusService, new JsonRuntimeStateRepository($this->store), $this->clock);
 
         $this->attachmentRepository = new JsonAttachmentRepository($this->store);
+>>>>>>> origin/main
 
         $registerRoutes = require __DIR__ . '/routes.php';
         $registerRoutes($this->router, $this);
@@ -230,7 +331,11 @@ final class Kernel
             }
 
             if ($isWrite && $request->post === [] && $request->files === [] && (int) $request->header('Content-Length') > self::postMaxBytes()) {
+<<<<<<< HEAD
+                // post_max_size aşılınca PHP tüm formu atar; CSRF anahtarı da gelmez. Kullanıcıya doğru neden gösterilir.
+=======
                 // post_max_size aşılınca PHP tüm formu atar; CSRF anahtarı da gelmez. Doğru nedeni söyle.
+>>>>>>> origin/main
                 throw new HttpException(413, 'Gönderilen dosyalar toplamda çok büyük. Daha küçük dosyalarla tekrar deneyin.');
             }
 
@@ -382,7 +487,11 @@ final class Kernel
         return $this->session;
     }
 
+<<<<<<< HEAD
+    public function store(): StoreInterface
+=======
     public function store(): JsonStore
+>>>>>>> origin/main
     {
         return $this->store;
     }
@@ -479,7 +588,11 @@ final class Kernel
 
     public function backupService(): BackupService
     {
+<<<<<<< HEAD
+        return new BackupService($this->rootDir . '/storage', $this->auditLogger, $this->store);
+=======
         return new BackupService($this->rootDir . '/storage/data', $this->auditLogger, $this->store);
+>>>>>>> origin/main
     }
 
     public function hierarchyRepository(): HierarchyRepositoryInterface

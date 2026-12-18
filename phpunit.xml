@@ -16,6 +16,10 @@
     </testsuites>
     <php>
         <ini name="date.timezone" value="Europe/Istanbul"/>
+<<<<<<< HEAD
+        <env name="DB_NAME" value="destek_talebi_test" force="true"/>
+=======
+>>>>>>> origin/main
     </php>
     <source>
         <include>

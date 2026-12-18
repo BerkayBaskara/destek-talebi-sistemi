@@ -13,9 +13,15 @@ use App\Repository\TicketRepositoryInterface;
 use App\Repository\UserRepositoryInterface;
 
 /**
+<<<<<<< HEAD
+ * Özet rapor: durum ve öncelik dağılımı, şu an SLA uyarısındaki ve aşılmış talepler,
+ * personel iş yükü, ortalama çözüm süresi (iş saatiyle) ve süresinde çözülme oranı.
+ * (Personel bazlı ayrıntılı rapor DetailedReportService içindedir, FR-12.)
+=======
  * Aşama 2 özet raporu: durum ve öncelik dağılımı, şu an SLA uyarısındaki ve aşılmış talepler,
  * personel iş yükü, ortalama çözüm süresi (iş saatiyle) ve süresinde çözülme oranı.
  * (Personel bazlı ayrıntılı SLA raporu FR-12, Aşama 3.)
+>>>>>>> origin/main
  */
 final class ReportService
 {

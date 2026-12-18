@@ -25,7 +25,11 @@ Aşağıdaki özellikler **kapsam dışı** bırakılmıştır:
 * **Teknik Kısıtlama (Çatı Bağımsızlığı):** Proje, Laravel veya Symfony gibi harici hazır framework'ler kullanılmadan, PHP, PDO ve Nesne Yönelimli Programlama prensipleriyle (PSR-4 standartlarında) geliştirilmek zorundadır.
 * **Mimari Kısıtlama:** Sistem kesinlikle katmanlı mimariyle (Controller, Service, Repository, Model) inşa edilmeli; durum geçişleri State deseniyle, eskalasyon uyarıları ise Observer deseniyle yönetilmelidir.
 * **Veritabanı Kısıtlaması:** Veritabanı tasarımı zorunlu olarak en az 3NF (Üçüncü Normal Form) kurallarına uygun şekilde normalize edilmelidir.
+<<<<<<< HEAD
+* **Dosya Kısıtlaması:** Müşteriler tarafından yüklenecek olan sorun gösterge ekleri güvenlik sebebiyle görsel olarak sadece JPG ve PNG, video olarak ise MP4 ve WebM formatlarıyla kısıtlanmış olup, dosya başına maksimum yükleme boyutu yönetici tarafından belirlenecektir.
+=======
 * **Dosya Kısıtlaması:** Müşteriler tarafından yüklenecek olan sorun gösterge ekleri güvenlik sebebiyle görsel olarak sadece JPG ve PDF video olarak ise MP4 ve WebM formatlarıyla kısıtlanmış olup, dosya başına maksimum yükleme boyutu yönetici tarafından belirlenecektir.
+>>>>>>> origin/main
 
 ## 6. Tanımlar ve Kısaltmalar
 * **SLA (Service Level Agreement):** Hizmet Seviyesi Anlaşması. Müşterinin açtığı bir destek talebinin, işletmenin mesai saatlerine göre maksimum kaç saat/gün içinde çözülmesi gerektiğini belirleyen taahhüt süresi.
@@ -150,7 +154,11 @@ Aşağıdaki özellikler **kapsam dışı** bırakılmıştır:
 
 ## 9. İşlevsel Gereksinimler (Functional Requirements - FR)
 
+<<<<<<< HEAD
+*   **FR-01 - Talep oluşturma:** Sistem, müşteri veya yönetici "Yeni Talep" butonuna bastığında; zorunlu alanlardan olan Kategori, Öncelik Seviyesi, Konu Başlığı, Açıklama'nın yanında kategoriye bağlı ve/veya yönetici tarafından istenen diğer ek alanları (Örn. Adres, doğum tarihi, id vb.) içeren dinamik yapıda bir form sunmalıdır. (US-01, US-05)
+=======
 *   **FR-01 - Talep oluşturma:** Sistem, müşteri veya yönetici "Yeni Talep" botonuna bastığında; zorunlu alanlardan olan Kategori, Öncelik Seviyesi, Konu Başlığı, Açıklama'nın yanında kategoriye bağlı ve/veya yönetici tarafından istenen diğer ek alanları (Örn. Adres, doğum tarihi, id vb.) içeren dinamik yapıda bir form sunmalıdır. (US-01, US-05)
+>>>>>>> origin/main
 
 *   **FR-02 - Dosya ekleme:** Sistem, müşterilerin ve yetkili personelin destek taleplerine dosya eklemesine izin vermelidir. Sistem yalnızca PNG, JPG, MP4 ve WEBM formatlarını kabul etmelidir. Yüklenen dosyaların uzantısı, MIME türü, gerçek dosya içeriği ve boyutu doğrulanmalıdır. İzin verilen formatlar dışındaki dosyalar reddedilmeli ve dosya yükleme sınırları yönetici tarafından değiştirilebilir olmalıdır. (varsayılan yükleme sınırı en fazla 1 MB görsel ve 5 MB video, varsayılan adet sınırı en fazla 3 görsel ve 1 video). (US-02)
 

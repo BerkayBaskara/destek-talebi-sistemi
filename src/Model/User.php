@@ -8,7 +8,11 @@ use App\Model\Enum\Role;
 
 /**
  * Kullanıcı (müşteri, personel veya yönetici). Alan adları ER diyagramındaki users tablosuyla aynı;
+<<<<<<< HEAD
+ * `surname`: kayıtta ad ve soyad ayrı alınır. `active`: pasif kullanıcı giriş yapamaz ve
+=======
  * `surname` Aşama 2'de eklendi (kayıtta ad ve soyad ayrı alınıyor). `active`: pasif kullanıcı giriş yapamaz ve
+>>>>>>> origin/main
  * talep atanmaz; `capacity`: personelin aynı anda üstlenebileceği aktif talep sayısı (boş = genel varsayılan).
  */
 final class User

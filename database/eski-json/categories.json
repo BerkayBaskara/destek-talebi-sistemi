@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "name": "Donanım",
+        "active": true,
+        "parent_id": null
+    },
+    {
+        "id": 2,
+        "name": "Yazılım",
+        "active": true,
+        "parent_id": null
+    },
+    {
+        "id": 3,
+        "name": "Mobilya",
+        "active": true,
+        "parent_id": null
+    },
+    {
+        "id": 4,
+        "name": "Hesap",
+        "active": true,
+        "parent_id": null
+    }
+]

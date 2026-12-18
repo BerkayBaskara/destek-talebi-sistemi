@@ -6,7 +6,11 @@ namespace App\Repository;
 
 use App\Model\Priority;
 
+<<<<<<< HEAD
+/** Öncelik listesine erişim. Uygulama: MysqlPriorityRepository. */
+=======
 /** Öncelik listesine erişim. Aşama 2: JsonPriorityRepository, Aşama 3: MySqlPriorityRepository. */
+>>>>>>> origin/main
 interface PriorityRepositoryInterface
 {
     /** @return list<Priority> küçükten büyüğe (rank) */

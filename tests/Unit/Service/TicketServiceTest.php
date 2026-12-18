@@ -17,6 +17,18 @@ use App\Model\Ticket;
 use App\Model\TicketLog;
 use App\Model\User;
 use App\Repository\Json\JsonCalendarRepository;
+<<<<<<< HEAD
+use App\Repository\Mysql\MysqlCategoryRepository;
+use App\Repository\Mysql\MysqlReplyRepository;
+use App\Repository\Mysql\MysqlSlaPolicyRepository;
+use App\Repository\Mysql\MysqlTicketLogRepository;
+use App\Repository\Mysql\MysqlTicketRepository;
+use App\Repository\Mysql\MysqlUserRepository;
+use App\Service\AssignmentService;
+use App\Service\Observer\TicketLogObserver;
+use App\Service\Observer\TicketObserver;
+use App\Repository\Mysql\MysqlPriorityRepository;
+=======
 use App\Repository\Json\JsonCategoryRepository;
 use App\Repository\Json\JsonReplyRepository;
 use App\Repository\Json\JsonSlaPolicyRepository;
@@ -27,6 +39,7 @@ use App\Service\AssignmentService;
 use App\Service\Observer\TicketLogObserver;
 use App\Service\Observer\TicketObserver;
 use App\Repository\Json\JsonPriorityRepository;
+>>>>>>> origin/main
 use App\Service\PriorityService;
 use App\Service\SlaCalculatorService;
 use App\Service\TicketService;
@@ -40,10 +53,17 @@ final class TicketServiceTest extends TestCase
     use TempStoreTrait;
 
     private FixedClock $clock;
+<<<<<<< HEAD
+    private MysqlUserRepository $users;
+    private MysqlTicketRepository $tickets;
+    private MysqlTicketLogRepository $logs;
+    private MysqlReplyRepository $replies;
+=======
     private JsonUserRepository $users;
     private JsonTicketRepository $tickets;
     private JsonTicketLogRepository $logs;
     private JsonReplyRepository $replies;
+>>>>>>> origin/main
     private TicketService $service;
     private User $customer;
     private User $otherCustomer;
@@ -53,6 +73,15 @@ final class TicketServiceTest extends TestCase
     {
         $store = $this->makeStore();
         $this->clock = new FixedClock(self::at('2026-11-13 17:30'));
+<<<<<<< HEAD
+        $this->users = new MysqlUserRepository($store);
+        $this->tickets = new MysqlTicketRepository($store);
+        $this->logs = new MysqlTicketLogRepository($store);
+        $this->replies = new MysqlReplyRepository($store);
+        $categories = new MysqlCategoryRepository($store);
+        $policies = new MysqlSlaPolicyRepository($store);
+        $priorities = new MysqlPriorityRepository($store);
+=======
         $this->users = new JsonUserRepository($store);
         $this->tickets = new JsonTicketRepository($store);
         $this->logs = new JsonTicketLogRepository($store);
@@ -60,6 +89,7 @@ final class TicketServiceTest extends TestCase
         $categories = new JsonCategoryRepository($store);
         $policies = new JsonSlaPolicyRepository($store);
         $priorities = new JsonPriorityRepository($store);
+>>>>>>> origin/main
         foreach (PriorityService::defaults() as $priority) {
             $priorities->save($priority);
         }
@@ -86,9 +116,15 @@ final class TicketServiceTest extends TestCase
         $this->admin = $this->user('Y000001', Role::Admin);
     }
 
+<<<<<<< HEAD
+    private function tempStore(): \App\Core\Storage\PdoStore
+    {
+        return \Tests\Support\TestDatabase::connect();
+=======
     private function tempStore(): \App\Core\Storage\JsonStore
     {
         return new \App\Core\Storage\JsonStore($this->tempDir);
+>>>>>>> origin/main
     }
 
     private static function at(string $s): DateTimeImmutable
@@ -385,7 +421,11 @@ final class TicketServiceTest extends TestCase
         $stale = new class ($this->tickets) implements \App\Repository\TicketRepositoryInterface {
             private ?Ticket $snapshot;
 
+<<<<<<< HEAD
+            public function __construct(private readonly MysqlTicketRepository $inner)
+=======
             public function __construct(private readonly JsonTicketRepository $inner)
+>>>>>>> origin/main
             {
                 $this->snapshot = $inner->findById(1);
             }
@@ -409,8 +449,13 @@ final class TicketServiceTest extends TestCase
         };
         $this->tickets->assignIfUnassigned(1, (int) $agent->id);
 
+<<<<<<< HEAD
+        $service = new TicketService($stale, $this->replies, new MysqlCategoryRepository($this->tempStore()), new MysqlSlaPolicyRepository($this->tempStore()),
+            new SlaCalculatorService(new JsonCalendarRepository(__DIR__ . '/../../fixtures/calendar.json')), new MysqlPriorityRepository($this->tempStore()),
+=======
         $service = new TicketService($stale, $this->replies, new JsonCategoryRepository($this->tempStore()), new JsonSlaPolicyRepository($this->tempStore()),
             new SlaCalculatorService(new JsonCalendarRepository(__DIR__ . '/../../fixtures/calendar.json')), new JsonPriorityRepository($this->tempStore()),
+>>>>>>> origin/main
             new AssignmentService($this->users, $this->tickets), $this->clock);
 
         try {
@@ -465,11 +510,19 @@ final class TicketServiceTest extends TestCase
     private function capacityService(): TicketService
     {
         $store = $this->tempStore();
+<<<<<<< HEAD
+        $logger = new \App\Service\AuditLogger(new \App\Repository\Mysql\MysqlAuditLogRepository($store), $this->clock);
+        $staff = new \App\Service\StaffService($this->users, new \App\Service\AuthService($this->users),
+            new \App\Service\SettingsService(new \App\Repository\Mysql\MysqlSettingsRepository($store), $logger), $logger);
+        $service = new TicketService($this->tickets, $this->replies, new MysqlCategoryRepository($store), new MysqlSlaPolicyRepository($store),
+            new SlaCalculatorService(new JsonCalendarRepository(__DIR__ . '/../../fixtures/calendar.json')), new MysqlPriorityRepository($store),
+=======
         $logger = new \App\Service\AuditLogger(new \App\Repository\Json\JsonAuditLogRepository($store), $this->clock);
         $staff = new \App\Service\StaffService($this->users, new \App\Service\AuthService($this->users),
             new \App\Service\SettingsService(new \App\Repository\Json\JsonSettingsRepository($store), $logger), $logger);
         $service = new TicketService($this->tickets, $this->replies, new JsonCategoryRepository($store), new JsonSlaPolicyRepository($store),
             new SlaCalculatorService(new JsonCalendarRepository(__DIR__ . '/../../fixtures/calendar.json')), new JsonPriorityRepository($store),
+>>>>>>> origin/main
             new AssignmentService($this->users, $this->tickets, $staff), $this->clock);
         $service->attachObserver(new TicketLogObserver($this->logs, $this->clock));
 
@@ -551,7 +604,11 @@ final class TicketServiceTest extends TestCase
     public function test_agent_cannot_reply_to_breached_or_resolved(): void
     {
         $agent = $this->user('P000001', Role::Agent);
+<<<<<<< HEAD
+        $admin = $this->admin;
+=======
         $admin = $this->user('Y000001', Role::Admin);
+>>>>>>> origin/main
         $id = (int) $this->create()->id;
         $this->service->addReply($id, $agent, 'Süre içinde yazıyorum.');
         $this->clock->advance('+30 days'); // SLA çoktan aşıldı
@@ -594,7 +651,11 @@ final class TicketServiceTest extends TestCase
 
     public function test_assignment_and_reply_are_recorded_as_activity(): void
     {
+<<<<<<< HEAD
+        $activities = new \App\Repository\Mysql\MysqlTicketActivityRepository($this->tempStore());
+=======
         $activities = new \App\Repository\Json\JsonTicketActivityRepository($this->tempStore());
+>>>>>>> origin/main
         $this->service->attachObserver(new \App\Service\Observer\TicketActivityObserver($activities, $this->clock));
         $agent = $this->user('P000001', Role::Agent);
 

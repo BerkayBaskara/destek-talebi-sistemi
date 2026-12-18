@@ -8,7 +8,11 @@
     RewriteRule ^ index.php [L]
 </IfModule>
 
+<<<<<<< HEAD
+# SRS'teki ek dosya sınırlarının (görsel 5 MB, video 50 MB, talep başına 3 dosya) PHP tarafından da kabul edilmesi için.
+=======
 # Spec'teki ek sınırları (görsel/PDF 5 MB, video 50 MB, talep başına 3 dosya) PHP'nin de kabul etmesi için.
+>>>>>>> origin/main
 # WAMP'ın varsayılanı upload_max_filesize=2M, post_max_size=8M'dir. (Yalnız mod_php ile çalışır.)
 <IfModule php_module>
     php_value upload_max_filesize 50M

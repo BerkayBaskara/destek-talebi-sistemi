@@ -42,7 +42,11 @@ final class SlaCalculatorServiceTest extends TestCase
             'ogle_arasi_atlanir' => ['2026-11-09 11:00', 2, '2026-11-09 14:00'],
             'molada_acilan' => ['2026-11-09 12:30', 1, '2026-11-09 14:00'],
             'gun_sonu_devri' => ['2026-11-09 17:00', 2, '2026-11-10 10:00'],
+<<<<<<< HEAD
+            'cuma_1730_hafta_sonu_atlama' => ['2026-11-13 17:30', 4, '2026-11-16 13:30'],
+=======
             'cuma_1730_hocanin_ornegi' => ['2026-11-13 17:30', 4, '2026-11-16 13:30'],
+>>>>>>> origin/main
             'hafta_sonu_acilan' => ['2026-11-14 10:00', 1, '2026-11-16 10:00'],
             'mesai_sonrasi_acilan' => ['2026-11-09 20:00', 1, '2026-11-10 10:00'],
             'tatil_oncesi_gun' => ['2026-10-28 17:00', 2, '2026-10-30 10:00'],

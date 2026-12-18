@@ -1,4 +1,8 @@
+<<<<<<< HEAD
+# Süreç Raporu (Aşama 2 ve Aşama 3)
+=======
 # Aşama 2 Süreç Raporu
+>>>>>>> origin/main
 
 **Proje:** Destek Talebi ve Dinamik SLA Yönetim Sistemi
 **Depo:** https://github.com/BerkayBaskara/destek-talebi-sistemi
@@ -8,9 +12,15 @@
 
 Sistem, müşterilerin destek talebi açtığı, personelin bu talepleri ortak havuzdan alıp Kanban panosunda ilerlettiği ve yöneticinin genel durumu izlediği bir web uygulamasıdır. Her talep için bir SLA (Hizmet Seviyesi Anlaşması) bitiş zamanı hesaplanır ve süre dolmaya yaklaşan talepler renkli uyarılarla gösterilir.
 
+<<<<<<< HEAD
+Çekirdek problem, SLA bitiş zamanının **iş saatine göre** hesaplanmasıdır. Süre takvim saati olarak değil, yalnızca mesai saatleri içinde işler: akşamlar, hafta sonları, öğle arası ve resmi tatiller sayılmaz. Örneğin Cuma 17:30'da açılan 4 saatlik bir talebin bitiş zamanı Cuma'dan kalan 30 dakika, Pazartesi 09:00–12:00 arası 3 saat ve öğle arasından sonraki 30 dakika toplanarak Pazartesi 13:30 olarak bulunur. Çalışma saatleri ve tatiller veritabanından (`work_hours`, `holidays`, `special_days` tabloları) okunur; tablolar boşken `storage/config/calendar.json` ilk değer olarak kullanılır, o da okunamazsa sistem çökmeden varsayılan mesai saatleriyle devam eder.
+
+Aşama 2'de veriler veritabanı yerine `storage/data/` altındaki JSON dosyalarında tutulmuştur; Aşama 3'te MySQL/MariaDB'ye taşınmıştır (bu belgenin sonundaki Aşama 3 bölümüne bakınız).
+=======
 Çekirdek problem, SLA bitiş zamanının **iş saatine göre** hesaplanmasıdır. Süre takvim saati olarak değil, yalnızca mesai saatleri içinde işler: akşamlar, hafta sonları, öğle arası ve resmi tatiller sayılmaz. Örneğin Cuma 17:30'da açılan 4 saatlik bir talebin bitiş zamanı Cuma'dan kalan 30 dakika, Pazartesi 09:00–12:00 arası 3 saat ve öğle arasından sonraki 30 dakika toplanarak Pazartesi 13:30 olarak bulunur. Çalışma saatleri ve tatiller `storage/config/calendar.json` dosyasından okunur; dosya bozuk veya eksikse sistem çökmeden varsayılan mesai saatleriyle devam eder.
 
 Aşama 2'de veriler veritabanı yerine `storage/data/` altındaki JSON dosyalarında tutulur.
+>>>>>>> origin/main
 
 ## 2. Aşama 2 boyunca yapılan işler
 
@@ -89,12 +99,41 @@ Kod incelemesinde tespit edilen sorunlar ve düzeltmeleri:
 | PHP yükleme sınırında yanıltıcı CSRF mesajı | Doğru mesaj ve 50 MB sınır | #59 |
 | Yönetici listesinde filtreleme kodunun controller'da olması | Filtreleme servise taşındı | #60 |
 
+<<<<<<< HEAD
+**Eleştirmen grubun geri bildirimleri:** Bu rapor hazırlanırken eleştirmen grubun geri bildirimi kayda alınmamıştır; bu nedenle kabul edilen ya da reddedilen bir eleştirmen önerisi bulunmamaktadır. Geri bildirim geldiğinde öneriler GitHub issue'su olarak açılır ve düzeltmeler ilgili pull request'lerle bağlanır.
+=======
 **Eleştirmen grubun geri bildirimleri:** Bu rapor hazırlandığı tarihte projemizi inceleyen bir eleştirmen gruptan henüz geri bildirim almadık; bu nedenle kabul ettiğimiz veya katılmadığımız bir eleştirmen önerisi bulunmamaktadır. Geri bildirim geldiğinde öneriler GitHub issue'su olarak açılacak, yapılan düzeltmeler ilgili pull request'lerle bağlanacaktır.
+>>>>>>> origin/main
 
 ## 8. Grup üyelerinin katkıları
 
 - **Berkay Başkara:** Aşama 1 belgelerinin büyük bölümü (SRS, tasarım belgesi, UML ve ER diyagramları, ekran taslakları, README iskeleti; #1–#49). GitHub issue'larının ve kilometre taşlarının açılması. Aşama 2 pull request'lerinin `main` dalına birleştirilmesi.
 - **Yusuf Taha Aydın:** Aşama 2 prototipinin pull request'leri (#50–#62): tasarım belgesi ve uygulama planı, altyapı, SLA algoritması, kimlik doğrulama, durum geçişleri, talep açma, dosya yükleme, talep detayı, Kanban, özet rapor, örnek veri, testler ve belgeler.
+<<<<<<< HEAD
+- **Boran Koç:** SRS'te kısıtlamalar, bağımlılıklar ve tanımlar bölümü (#5). Aşama 2 issue'larına atanan üyelerden biri. `aşama-3` etiketli issue'ların (MySQL geçişi) sorumlusu olarak atanmıştır.
+
+## 9. Aşama 3: MySQL'e geçiş
+
+**Yapılan iş:** JSON dosya deposu (`JsonStore`) kaldırılmış, yerine MySQL/MariaDB üzerinde PDO tabanlı bir veri deposu (`PdoStore`) yazılmıştır. Şema (`database/schema.sql`, 21 tablo), hazır veri (`database/seed.sql`), kurulum betiği (`bin/kur.php`), ilk istekte otomatik kurulum (`public/index.php`), JSON → veritabanı taşıma betiği (`bin/json-tasi.php`) ve veritabanı üzerinde çalışan yedekleme / geri yükleme (`BackupService`) hazırlanmıştır.
+
+**JSON → veritabanı geçişi:** `Json*Repository` sınıfları `Mysql*Repository` adını almış ve `StoreInterface` arayüzüne bağlanmıştır; servis, denetleyici ve görünüm kodu değişmemiştir. Aşama 2'nin JSON verisi `database/eski-json/` altında saklanmış, `bin/json-tasi.php` ile kimlikleriyle birlikte tek işlemde MySQL'e aktarılmıştır (10 kullanıcı, 28 talep, 116 bildirim dahil 435 satır). Teslimdeki hazır örnek veri (`database/seed.sql`, 353 satır) ise `bin/seed.php` (DemoSeeder) ile üretilmiş sunum verisidir; kurulum her çalıştırıldığında aynı veriyi tekrar yükler.
+
+**Başlıca kararlar**
+1. Repository arayüzleri korunmuştur; yalnız depo gerçeklemesi değişmiştir.
+2. Eşzamanlılık: dosya kilidi (`flock`) yerine işlem (`BEGIN`) içinde `SELECT … FOR UPDATE`; tablolar alfabetik sırayla kilitlenir, kilit çakışmasında işlem en çok 3 kez yeniden denenir.
+3. Veritabanı kullanıcısı `root`, şifresiz: ödev yönergesi gereği yalnız yerel geliştirme ortamı için; şifre dosyaya yazılmaz, `DB_PASS` ortam değişkeniyle verilir.
+4. Sistem kayıtlarında `user_id = 0` kullanıldığından `ticket_logs` ve `ticket_activities` tablolarında kullanıcı yabancı anahtarı tanımlanmamıştır.
+5. Tarihler `DATETIME` olarak Europe/Istanbul saatinde saklanır, uygulamaya ISO-8601 olarak döner.
+
+**Karşılaşılan sorunlar ve çözümleri**
+- `rank`, `key`, `day`, `date` gibi SQL ayrılmış sözcükleri sütun adı olduğundan tüm sütun adları ters tırnakla yazılır.
+- JSON'daki mantıksal, dizi ve tarih alanlarının dönüşümü `PdoStore` içinde yapılır.
+- Testler sırasında şemada bazı alanların boş değer kabul etmesi gerektiği bulunmuştur: `admin_audit_logs.entity_id` (yedek indirme kaydı), `ticket_logs.old_status` (ilk durum kaydı), `work_hours` mola saatleri (molasız çalışma günü; takvim dosyası içe aktarımı 500 hatası veriyordu), `tickets.code` ve `tickets.original_deadline`. Şema buna göre düzeltilmiştir.
+- Aynı müşteri numarasının iki kez oluşturulması JSON deposunda fark edilmiyordu, `UNIQUE` kısıtı bir test hatasını ortaya çıkarmıştır; test düzeltilmiştir.
+- Aşama 2'den kalan iki test, son kod değişikliklerinin gerisinde kalmıştı (ek dosyada PDF kabulü ve alt kategori oluşturma arayüzden kaldırılmıştı). PDF testleri koda uyarlanmış, alt kategori testi nedeni belirtilerek atlanmıştır (bkz. `docs/test-raporu.md`).
+
+**Üye katkıları:** Aşama 3'ün veritabanı katmanı (şema, PDO deposu, kurulum ve taşıma betikleri, testlerin uyarlanması ve belgeler) ekip tarafından yapay zekâ desteğiyle hazırlanmıştır; kullanılan öneriler ve kararlar `docs/ai-gunlugu.md` dosyasında kayıtlıdır. Üye bazında rol dağılımı 8. bölümde verilmiştir.
+=======
 - **Boran Koç:** SRS'te kısıtlamalar, bağımlılıklar ve tanımlar bölümü (#5). Aşama 2 issue'larına atanan üyelerden biri. Aşama 3'te MySQL geçişi ve `aşama-3` etiketli issue'lardan sorumlu.
 
 ## 9. Aşama 3: MySQL'e geçiş
@@ -120,3 +159,4 @@ Nesneler `src/Kernel.php` içinde oluşturulduğu için bağlantı noktası tek 
 - **Kimlik numaraları:** JSON'da sıra numarasını `_sequences.json` üretiyor; MySQL'de bu iş `AUTO_INCREMENT` ile yapılacak.
 
 **Mimarinin desteği:** Repository arayüzleri, Observer olayları (`ticket_created`, `status_changed` vb.) ve talep modelindeki hazır alanlar (`attempt_count`, `agent_question_count`, `earned_points`) sayesinde eskalasyon, ek süre ve puan sistemi gibi Aşama 3 özellikleri mevcut kodu değiştirmeden eklenebilir.
+>>>>>>> origin/main

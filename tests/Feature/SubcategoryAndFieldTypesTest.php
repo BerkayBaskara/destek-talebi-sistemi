@@ -28,6 +28,10 @@ final class SubcategoryAndFieldTypesTest extends FeatureTestCase
 
     public function test_subcategory_is_created_under_parent_and_listed_with_path(): void
     {
+<<<<<<< HEAD
+        self::markTestSkipped('Alt kategori oluşturma yönetici ekranından kaldırıldı (CatalogController, "aşama 2 mantık hataları düzeltildi" kaydı); bu senaryo özellik geri açılınca yeniden etkinleştirilmelidir.');
+=======
+>>>>>>> origin/main
         self::assertSame(302, $this->post('/yonetici/kategoriler', ['name' => 'Yazıcı', 'parent_id' => '1'])->status);
         $sub = $this->kernel->categoryRepository()->findById(5);
         self::assertSame(1, $sub?->parentId);

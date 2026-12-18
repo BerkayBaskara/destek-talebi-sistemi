@@ -90,6 +90,21 @@ final class PerformanceScenarioTest extends FeatureTestCase
     {
         $repo = $this->kernel->ticketRepository();
         $now = $this->clock->now();
+<<<<<<< HEAD
+        // Veri tek işlemde (tek COMMIT) yazılır: 10.000 ayrı işlem kurulumu ölçümden uzun yapar.
+        $existing = count($repo->findAll());
+        $rows = [];
+        for ($i = 0; $i < 10000; $i++) {
+            $t = new Ticket($existing + $i + 1, (int) $this->other->id, $i % 2 === 0 ? (int) $this->agent->id : (int) $this->other->id, 1 + $i % 4, 'Talep ' . $i,
+                TicketStatus::Closed, 2, 2, $i % 3, $now, $now->modify('+1 day'), $now->modify('+2 hours'));
+            $rows[] = $t->toArray();
+        }
+        $this->store->transaction(['tickets'], function () use ($rows): void {
+            foreach ($rows as $row) {
+                $this->store->insert('tickets', $row);
+            }
+        });
+=======
         // Veri tek seferde yazılır: 10.000 ayrı ekleme dosyayı her seferinde baştan yazar ve kurulum ölçümden uzun sürer.
         $rows = array_map(static fn (Ticket $t): array => $t->toArray(), $repo->findAll());
         for ($i = 0; $i < 10000; $i++) {
@@ -98,6 +113,7 @@ final class PerformanceScenarioTest extends FeatureTestCase
             $rows[] = $t->toArray();
         }
         file_put_contents($this->root . '/storage/data/tickets.json', (string) json_encode($rows, JSON_UNESCAPED_UNICODE));
+>>>>>>> origin/main
         self::assertGreaterThan(10000, count($repo->findAll()));
         $report = $this->kernel->detailedReportService();
 

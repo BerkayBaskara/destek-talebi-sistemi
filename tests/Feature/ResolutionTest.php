@@ -194,7 +194,11 @@ final class ResolutionTest extends FeatureTestCase
         self::assertNotNull($senior);
         $senior->capacity = 1;
         $this->kernel->userRepository()->save($senior);
+<<<<<<< HEAD
+        $this->kernel->ticketRepository()->save(new Ticket(null, $this->creatorId(), (int) $this->senior->id, 2, 'Dolu', TicketStatus::Taken, 2, 2, 0, $this->clock->now(), $this->clock->now()->modify('+1 day'), null));
+=======
         $this->kernel->ticketRepository()->save(new Ticket(null, 99, (int) $this->senior->id, 2, 'Dolu', TicketStatus::Taken, 2, 2, 0, $this->clock->now(), $this->clock->now()->modify('+1 day'), null));
+>>>>>>> origin/main
 
         $this->as($this->admin->customerNo);
         $this->post('/talepler/1/ata', ['personel' => (string) $this->senior->id, 'gerekce' => '']);

@@ -10,8 +10,13 @@ use App\Model\Enum\TicketStatus;
 use App\Model\Ticket;
 use App\Model\User;
 use App\Repository\Json\JsonCalendarRepository;
+<<<<<<< HEAD
+use App\Repository\Mysql\MysqlTicketRepository;
+use App\Repository\Mysql\MysqlUserRepository;
+=======
 use App\Repository\Json\JsonTicketRepository;
 use App\Repository\Json\JsonUserRepository;
+>>>>>>> origin/main
 use App\Service\ReportService;
 use App\Service\SlaCalculatorService;
 use App\Service\SlaStatusService;
@@ -20,13 +25,22 @@ use DateTimeZone;
 use PHPUnit\Framework\TestCase;
 use Tests\Unit\TempStoreTrait;
 
+<<<<<<< HEAD
+/** Özet rapor (ödev yönergesindeki "en az bir özet/istatistik ekranı" şartı). */
+=======
 /** Aşama 2 özet raporu (hocanın "en az bir özet/istatistik ekranı" şartı). */
+>>>>>>> origin/main
 final class ReportServiceTest extends TestCase
 {
     use TempStoreTrait;
 
+<<<<<<< HEAD
+    private MysqlTicketRepository $tickets;
+    private MysqlUserRepository $users;
+=======
     private JsonTicketRepository $tickets;
     private JsonUserRepository $users;
+>>>>>>> origin/main
     private ReportService $service;
     private int $p1;
     private int $p2;
@@ -34,11 +48,19 @@ final class ReportServiceTest extends TestCase
     protected function setUp(): void
     {
         $store = $this->makeStore();
+<<<<<<< HEAD
+        $this->tickets = new MysqlTicketRepository($store);
+        $this->users = new MysqlUserRepository($store);
+        $clock = new FixedClock(self::at('2026-11-10 09:30')); // Salı
+        $calculator = new SlaCalculatorService(new JsonCalendarRepository(__DIR__ . '/../../fixtures/calendar.json'));
+        $priorities = new \App\Repository\Mysql\MysqlPriorityRepository($store);
+=======
         $this->tickets = new JsonTicketRepository($store);
         $this->users = new JsonUserRepository($store);
         $clock = new FixedClock(self::at('2026-11-10 09:30')); // Salı
         $calculator = new SlaCalculatorService(new JsonCalendarRepository(__DIR__ . '/../../fixtures/calendar.json'));
         $priorities = new \App\Repository\Json\JsonPriorityRepository($store);
+>>>>>>> origin/main
         foreach (\App\Service\PriorityService::defaults() as $priority) {
             $priorities->save($priority);
         }

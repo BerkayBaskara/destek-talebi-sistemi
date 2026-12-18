@@ -1,6 +1,17 @@
 # Aşama 2 Tasarımı — Veritabanısız (JSON) Geliştirme
 
 **Tarih:** 2026-11-09 · **Sorumlu:** Yusuf Taha Aydın · **Teslim:** 11 Kasım 2026
+<<<<<<< HEAD
+**Dayanak:** `docs/srs.md`, `docs/tasarim.md`, `docs/images/*`, `docs/wireframes/*`, ödev yönergesi ("Öğrenci Kılavuzu" ve "Proje Konuları ve Beklentiler" belgeleri).
+
+## 1. Amaç ve neden
+
+Ödev takviminde Aşama 2, veritabanı kullanılmadan (JSON ile) geliştirme aşamasıdır: sistem, veriler JSON dosyalarında tutularak uçtan uca çalışır hale gelir. Aşama 3'te yalnız repository sınıfları PDO + MySQL ile değiştirilecek, testler aynı kalacaktır. Bu yüzden Aşama 2'nin asıl hedefi iki şeydir:
+
+1. **Çekirdek problemin çözülmüş ve test edilmiş olması:** mesai saatine, öğle arasına ve resmi tatillere duyarlı SLA hesabı (ödev yönergesindeki örnek: Cuma 17:30'da açılan 4 saatlik talebin son zamanı Pazartesi öğleden sonra).
+2. **Aşama 3'e temiz devir:** katmanlar ve repository arayüzleri öyle kurulur ki Aşama 3'te yalnız `Mysql*Repository` sınıfları yazılır ve Aşama 3 özelliklerini (eskalasyon, raporlar vb.) hazır olay noktalarına takar.
+
+=======
 **Dayanak:** `docs/srs.md`, `docs/tasarim.md`, `docs/images/*`, `docs/wireframes/*`, hocanın "Öğrenci Kılavuzu" ve "Proje Konuları ve Beklentiler" belgeleri (proje 15).
 
 ## 1. Amaç ve neden
@@ -11,6 +22,7 @@ Hocanın takviminde Aşama 2 "veritabanısız geliştirme"dir: sistem, veriler J
 2. **Aşama 3'e temiz devir:** katmanlar ve repository arayüzleri öyle kurulur ki Boran yalnız `MySql*Repository` sınıflarını yazar ve Aşama 3 özelliklerini (eskalasyon, raporlar vb.) hazır olay noktalarına takar.
 
 İş bölümü: Aşama 2'nin tamamı Yusuf'ta, Aşama 3 etiketli işler BoranKoc'ta.
+>>>>>>> origin/main
 
 ## 2. Hedefler
 
@@ -28,19 +40,31 @@ Hocanın takviminde Aşama 2 "veritabanısız geliştirme"dir: sistem, veriler J
 | #31 | FR-09 | AJAX, sürükle-bırak personel Kanban panosu |
 | #41 | FR-19 | Talep detayında kronolojik durum geçmişi |
 
+<<<<<<< HEAD
+**Issue'da olmayan ama gerekli olanlar (ödev yönergesindeki ortak şartlar):**
+=======
 **Issue'da olmayan ama gerekli olanlar (hocanın ortak şartları):**
+>>>>>>> origin/main
 
 - Kayıt, giriş, çıkış, gizli soruyla şifre sıfırlama; 3 rol; her işlemde yetki kontrolü.
 - Router, controller, service, repository, view katmanları; tek giriş noktası.
 - Güvenlik: `password_hash`, çıktı kaçışı, CSRF jetonu, `session_regenerate_id`, güvenli dosya yükleme.
 - Müşteri ile personel arasında yanıtlaşma (US-04, US-10).
 - Arama ve filtre (Taleplerim ekranı).
+<<<<<<< HEAD
+- **Aşama 2 özet ekranı** (ödev yönergesindeki şart; genel rapor FR-12 Aşama 3'tedir).
+=======
 - **Aşama 2 özet ekranı** (hocanın "en az bir rapor ekranı" şartı; genel/final rapor FR-12 Boran'da).
+>>>>>>> origin/main
 - Seed betiğiyle yüklenen yeterli örnek veri.
 - 375 px'te yatay kaydırmasız arayüz, anlaşılır başarı/hata mesajları, hatalı formda girilen değerlerin korunması.
 - Çekirdek için en az 10 PHPUnit testi, PHPStan 0 hata, gereksinim-test izlenebilirlik tablosu, kurulum talimatlı README.
 
+<<<<<<< HEAD
+## 3. Hedef dışı (Aşama 3)
+=======
 ## 3. Hedef dışı (Aşama 3, Boran)
+>>>>>>> origin/main
 
 MySQL/PDO repository'leri, migration ve seed SQL; FR-08 otomatik eskalasyon; FR-10 SLA kural yönetimi ekranı; FR-11 tatil takvimi ekranı; FR-12 genel SLA raporu; FR-13 mesai saatlerinin yönetici ekranından düzenlenmesi; FR-14 ek süre; FR-15 puan sistemi; FR-16 yöneticinin talep açması; FR-17 3 iş günü oto-kapanış; FR-18 bildirimler; FR-20 izinli personeli atamadan çıkarma; FR-21 ret sayacı ve 3 hak kuralı; FR-22 personel soru hakkı.
 
@@ -48,7 +72,11 @@ Bu özellikler için Aşama 2'de yalnız **takılma noktaları** bırakılır: a
 
 ## 4. Anti-hedefler (çalışsa bile başarısızlık sayılacaklar)
 
+<<<<<<< HEAD
+- İş mantığının controller'a veya görünüme sızması.
+=======
 - İş mantığının controller'a veya görünüme sızması (hoca bunu yapay zekânın sık hatası olarak sayıyor).
+>>>>>>> origin/main
 - Aşama 3'e geçişte servislerin veya testlerin değişmesini gerektiren bir repository tasarımı.
 - Sunumda açıklanamayacak karmaşıklıkta kod. Kod sade, yorumları yerinde Türkçe olmalı.
 - Herhangi bir framework veya framework'e özgü kod (Laravel, Symfony vb.).
@@ -58,25 +86,43 @@ Bu özellikler için Aşama 2'de yalnız **takılma noktaları** bırakılır: a
 
 - PHP 8.2+ (geliştirme ortamı WAMP PHP 8.3.28), Composer PSR-4 (`App\` → `src/`), PSR-12, namespace.
 - Framework yok. Harici çalışma zamanı kütüphanesi yok; yalnız geliştirme bağımlılıkları PHPUnit 11 ve PHPStan 2.
+<<<<<<< HEAD
+- Klasör yapısı ödev yönergesindeki şablondur: `public/`, `src/{Controller,Service,Repository,Model}`, `views/`, `database/`, `tests/`, `docs/`, ek olarak mevcut `storage/`.
+- Tarayıcıdan yalnız `public/` erişilebilir.
+- Saat dilimi sabit `Europe/Istanbul` (SRS risk listesi).
+- Durum akışı SRS'teki gibi; ödev yönergesindeki adlara yalnız eşleme yapılır.
+=======
 - Klasör yapısı hocanın şablonu: `public/`, `src/{Controller,Service,Repository,Model}`, `views/`, `database/`, `tests/`, `docs/`, ek olarak mevcut `storage/`.
 - Tarayıcıdan yalnız `public/` erişilebilir.
 - Saat dilimi sabit `Europe/Istanbul` (SRS risk listesi).
 - Durum akışı SRS'teki gibi; hocanın adlarına yalnız eşleme yapılır.
+>>>>>>> origin/main
 - İzinli ek türleri: JPG, PNG, PDF, MP4, WebM.
 - Kayıt: ad, soyad, şifre, gizli soru ve cevabı; e-posta/SMS yok.
 
 ## 6. Yaklaşımlar
 
+<<<<<<< HEAD
+Ödev şartlarına uymak kaydıyla değerlendirilen seçenekler ve seçilenler:
+=======
 Hocanın şartlarına uymak kaydıyla değerlendirilen seçenekler ve seçilenler:
+>>>>>>> origin/main
 
 ### 6.1 Arayüz
 
 | Seçenek | Artı | Eksi |
 |---|---|---|
+<<<<<<< HEAD
+| **A. Sunucuda üretilen PHP görünümleri + yalnız gereken yerde küçük JavaScript (seçildi)** | Ödevdeki "view katmanı" şartına birebir uyar; PRG ve form değerlerinin korunması kolay; az JavaScript, açıklaması kolay | Kanban dışındaki sayfalar tam sayfa yenilenir |
+| B. JSON API + tek sayfalık JavaScript uygulaması | Akıcı arayüz | View katmanı boşalır; JavaScript yükü ve JavaScript yükü ve zaman planı açısından riskli; CSRF/oturum işleri karmaşıklaşır |
+
+AJAX yalnız ödev yönergesinin ve SRS'in istediği yerde kullanılır: Kanban sürükle-bırak (FR-09) ve SLA geri sayımının yenilenmesi.
+=======
 | **A. Sunucuda üretilen PHP görünümleri + yalnız gereken yerde küçük JavaScript (seçildi)** | Hocanın "view katmanı" şartına birebir uyar; PRG ve form değerlerinin korunması kolay; az JavaScript, açıklaması kolay | Kanban dışındaki sayfalar tam sayfa yenilenir |
 | B. JSON API + tek sayfalık JavaScript uygulaması | Akıcı arayüz | View katmanı boşalır; JavaScript yükü ve süre riski 11 Kasım için fazla; CSRF/oturum işleri karmaşıklaşır |
 
 AJAX yalnız hocanın ve SRS'in istediği yerde kullanılır: Kanban sürükle-bırak (FR-09) ve SLA geri sayımının yenilenmesi.
+>>>>>>> origin/main
 
 ### 6.2 JSON depolama
 
@@ -104,7 +150,11 @@ public/index.php  →  Router  →  Controller  →  Service  →  Repository (a
 - **`App\Core\Request` / `Response`, `Session`, `Csrf`, `View`:** küçük yardımcılar. `View::render('tickets/show', [...])` çıktıyı `htmlspecialchars` ile kaçıran `e()` yardımcısını kullanır.
 - **Controller'lar** (`src/Controller`): `HomeController`, `AuthController`, `TicketController`, `AttachmentController`, `AgentController` (ortak havuz ve personel listesi), `KanbanController` (JSON döner), `AdminController` (yönetici listesi ve özet rapor).
 - **Servisler** (`src/Service`): `AuthService`, `TicketService`, `SlaCalculatorService`, `SlaStatusService` (yüzde/renk/kalan süre), `AssignmentService`, `PriorityDetector`, `AttachmentService`, `ReportService`.
+<<<<<<< HEAD
+- **Repository arayüzleri** (`src/Repository`): `UserRepositoryInterface`, `TicketRepositoryInterface`, `CategoryRepositoryInterface`, `SlaPolicyRepositoryInterface`, `ReplyRepositoryInterface`, `AttachmentRepositoryInterface`, `TicketLogRepositoryInterface`, `CalendarRepositoryInterface`. JSON uygulamaları `src/Repository/Json/` altında. (`escalations` ve `agent_leaves` arayüzleri Aşama 3'te eklenir.)
+=======
 - **Repository arayüzleri** (`src/Repository`): `UserRepositoryInterface`, `TicketRepositoryInterface`, `CategoryRepositoryInterface`, `SlaPolicyRepositoryInterface`, `ReplyRepositoryInterface`, `AttachmentRepositoryInterface`, `TicketLogRepositoryInterface`, `CalendarRepositoryInterface`. JSON uygulamaları `src/Repository/Json/` altında. (`escalations` ve `agent_leaves` arayüzleri Aşama 3'te Boran'a ait.)
+>>>>>>> origin/main
 - **Modeller** (`src/Model`): `User`, `Ticket`, `Category`, `SlaPolicy`, `Reply`, `Attachment`, `TicketLog`, `CalendarConfig`; enum'lar `Role`, `TicketStatus`, `Priority`.
 - **Zaman:** `App\Core\Clock\ClockInterface` (`SystemClock`, testlerde `FixedClock`). Hiçbir servis doğrudan `new DateTime()` çağırmaz; böylece SLA ve uyarı testleri tekrarlanabilir.
 
@@ -114,7 +164,11 @@ Sınıf diyagramındaki adlar korunur (`TicketService`, `SlaCalculatorService::c
 
 `storage/data/` altında ER diyagramındaki tablo adlarıyla dosyalar: `users.json`, `tickets.json`, `categories.json`, `sla_policies.json`, `replies.json`, `attachments.json`, `ticket_logs.json` ve sayaçlar için `_sequences.json`. Alan adları ER diyagramıyla aynıdır (snake_case), böylece Aşama 3'te sütunlara birebir karşılık gelir. Tarihler ISO 8601 (`2026-11-13T17:30:00+03:00`). Öncelik ER'deki gibi tam sayı: 1 Düşük, 2 Normal, 3 Yüksek, 4 Acil.
 
+<<<<<<< HEAD
+**ER diyagramına eklenen alanlar (Aşama 3 migration dosyalarında da yer almalıdır):**
+=======
 **ER diyagramına eklenen alanlar (Boran'ın Aşama 3 migration'ında da eklemesi gerekir):**
+>>>>>>> origin/main
 
 | Tablo | Alan | Neden |
 |---|---|---|
@@ -158,7 +212,11 @@ Talebin açıklaması ayrı bir sütunda tutulmaz: müşterinin ilk mesajı olar
 
 Karmaşıklık: aşılan gün sayısıyla doğrusal; yüzlerce yıllık tatil verisinde bile milisaniyeler (NFR-01). Tatiller `isset` ile sabit zamanda bakılan bir küme olarak tutulur. Sonsuz döngüye karşı en fazla 3 yıl ileri bakılır, aşılırsa istisna atılır (takvimde hiç iş günü yoksa).
 
+<<<<<<< HEAD
+**SLA saati ne zaman başlar ve durur:** SLA, talebin açıldığı anda başlar (FR-05; havuzda beklemek de süreye sayılır). Bitiş zamanı (`deadline`) açılışta bir kez hesaplanır ve Aşama 2'de değişmez (ek süre FR-14, Aşama 3). Talep `resolved` olunca sayaç durur ve `resolved_at` yazılır. "SLA'ya uyuldu mu" sorusu `resolved_at <= deadline` ile cevaplanır. Müşteri çözümü reddederse talep `in_review`'a döner ve sayaç aynı `deadline`'a göre devam eder (çözümde geçen süre için ayrıca duraklatma yapılmaz). `closed` ve `cancelled` taleplerde sayaç gösterilmez.
+=======
 **SLA saati ne zaman başlar ve durur:** SLA, talebin açıldığı anda başlar (FR-05; havuzda beklemek de süreye sayılır). Bitiş zamanı (`deadline`) açılışta bir kez hesaplanır ve Aşama 2'de değişmez (ek süre FR-14 Boran). Talep `resolved` olunca sayaç durur ve `resolved_at` yazılır. "SLA'ya uyuldu mu" sorusu `resolved_at <= deadline` ile cevaplanır. Müşteri çözümü reddederse talep `in_review`'a döner ve sayaç aynı `deadline`'a göre devam eder (çözümde geçen süre için ayrıca duraklatma yapılmaz). `closed` ve `cancelled` taleplerde sayaç gösterilmez.
+>>>>>>> origin/main
 
 **SLA süresi:** `sla_policies` dosyasından `(category_id, priority)` çiftine göre saat cinsinden; bulunamazsa önceliğin varsayılan süresi (Acil 4 sa, Yüksek 8 sa, Normal 16 sa, Düşük 24 sa — iş saati).
 
@@ -172,7 +230,11 @@ Karmaşıklık: aşılan gün sayısıyla doğrusal; yüzlerce yıllık tatil ve
 | 2 | Pzt 11:00 | 2 sa | Pzt 14:00 | Öğle arası atlanır |
 | 3 | Pzt 12:30 (molada) | 1 sa | Pzt 14:00 | Molada açılan talep moladan sonra başlar |
 | 4 | Pzt 17:00 | 2 sa | Sal 10:00 | Gün sonu devri |
+<<<<<<< HEAD
+| 5 | **Cum 17:30** | **4 sa** | **Pzt 13:30** | Ödev yönergesindeki örnek: hafta sonu atlanır (Cuma 30 dk + Pzt 09:00–12:00 3 sa + 13:00–13:30) |
+=======
 | 5 | **Cum 17:30** | **4 sa** | **Pzt 13:30** | Hocanın örneği: hafta sonu atlanır (Cuma 30 dk + Pzt 09:00–12:00 3 sa + 13:00–13:30) |
+>>>>>>> origin/main
 | 6 | Cmt 10:00 | 1 sa | Pzt 10:00 | Hafta sonunda açılan talep |
 | 7 | Pzt 20:00 | 1 sa | Sal 10:00 | Mesai sonrası açılan talep |
 | 8 | Tatil öncesi gün 17:00 | 2 sa | Tatil sonrası ilk iş günü 10:00 | Resmi tatil atlanır |
@@ -187,7 +249,11 @@ Tarihler testlerde sabit (ör. Kasım 2026 haftaları ve 29 Ekim gibi gerçek ta
 
 `TicketStatus` (backed enum, değerleri ER'deki ENUM ile aynı):
 
+<<<<<<< HEAD
+| Değer | Ekranda | Yönergedeki ad | State sınıfı |
+=======
 | Değer | Ekranda | Hocanın adı | State sınıfı |
+>>>>>>> origin/main
 |---|---|---|---|
 | `pending` | Beklemede | Açık | `PendingState` |
 | `taken` | Atandı | İşlemde | `TakenState` |
@@ -204,7 +270,11 @@ Tarihler testlerde sabit (ör. Kasım 2026 haftaları ve 29 Ekim gibi gerçek ta
 - `taken → in_review` (personel incelemeye başlar)
 - `in_review → resolved` (personel çözüm gönderir)
 - `resolved → closed` (müşteri çözümü onaylar)
+<<<<<<< HEAD
+- `resolved → in_review` (müşteri çözümü reddeder; `attempt_count` bir artar. 3 hak sınırı ve eskalasyon FR-21/FR-08, Aşama 3)
+=======
 - `resolved → in_review` (müşteri çözümü reddeder; `attempt_count` bir artar. 3 hak sınırı ve eskalasyon FR-21/FR-08, Boran)
+>>>>>>> origin/main
 - `closed` ve `cancelled` son durumlardır; hiçbir geçişe izin vermez ("kapatılmış bilet yeniden İşlemde'ye alınamaz").
 
 Her geçiş `TicketService` üzerinden yapılır, `ticket_logs`'a kayıt düşer (FR-19) ve `status_changed` olayı yayınlanır.
@@ -214,7 +284,11 @@ Her geçiş `TicketService` üzerinden yapılır, `ticket_logs`'a kayıt düşer
 `TicketObserver::update(Ticket $ticket, string $eventType): void` (sınıf diyagramı). `TicketService` gözlemcileri tutar ve olayları yayar: `ticket_created`, `ticket_assigned`, `status_changed`, `customer_replied`, `agent_replied`.
 
 - Aşama 2'de çalışan gözlemci: `TicketLogObserver` (durum geçmişini yazar, FR-19). Böylece desen sunumda gerçekten çalışırken gösterilebilir.
+<<<<<<< HEAD
+- Aşama 3'te eklenecek: `EscalationObserver`, `SlaExtensionObserver` (sınıf diyagramındaki adlar). `src/Kernel.php`'de `attachObserver` ile tek satırla eklenirler.
+=======
 - Aşama 3'te Boran'ın ekleyeceği: `EscalationObserver`, `SlaExtensionObserver` (sınıf diyagramındaki adlar). `src/Kernel.php`'de `attachObserver` ile tek satırla eklenirler.
+>>>>>>> origin/main
 
 ## 12. Özellik ayrıntıları
 
@@ -223,6 +297,16 @@ Her geçiş `TicketService` üzerinden yapılır, `ticket_logs`'a kayıt düşer
 - **CSRF (NFR-06):** her POST formunda gizli alan, AJAX'ta `X-CSRF-Token` başlığı; eksik/yanlışsa 403.
 - **Talep açma (FR-01, FR-03, FR-04, FR-05):** form alanları kategori, öncelik (Düşük, Normal, Yüksek, Acil), başlık, açıklama, en fazla 3 ek dosya. `PriorityDetector` başlık + açıklamada anahtar kelime arar (`storage/config/priority_keywords.json`, ör. "acil, çöktü, erişilemiyor, çalışmıyor, kritik" → Acil); sonuç müşterinin seçtiğinden yüksekse **etkin öncelik** odur, müşterinin seçimi ayrıca saklanır ve ekranda "Sistem önceliği yükseltti" notu görünür. SLA etkin önceliğe göre hesaplanır. Talep önce sıralama diyagramındaki gibi `pending` olarak kaydedilir. Aynı istekte `AssignmentService` aktif iş yükü (durumu `taken` veya `in_review` olan talep sayısı) en az olan personeli seçer; eşitlikte en küçük kullanıcı numaralı personel seçilir (öngörülebilir, test edilebilir). Talep o personele atanır ve `taken` olur. Hiç personel yoksa talep havuzda `pending` kalır. Başarıda PRG ile "Talebiniz alındı" mesajı.
 - **Ortak havuz:** sahipsiz `pending` talepler; personel "Üzerime al" ile alır (kilitli kontrol, bkz. 8).
+<<<<<<< HEAD
+- **Ek dosya (FR-02, NFR-03, NFR-08):** izinli MIME türleri `finfo` ile gerçek içerikten kontrol edilir: `image/jpeg`, `image/png`, `application/pdf`, `video/mp4`, `video/webm`. Uzantıya güvenilmez. Boyut sınırı `storage/config/settings.json`'da (görsel 5 MB, video 50 MB; yönetici ekranı Aşama 3). Dosyalar `storage/uploads/` altında rastgele adla (`bin2hex(random_bytes(16))`) saklanır, yalnız yetkili kullanıcıya `AttachmentController` üzerinden verilir. JPG/PNG en fazla 1920×1080'e GD ile küçültülür; PDF ve video olduğu gibi saklanır.
+- **Yanıtlaşma (US-04, US-10):** talep detay sayfasında kronolojik mesajlar; müşteri ve atanan personel yanıt yazabilir. `is_question` alanı her zaman `false` yazılır (soru hakkı FR-22, Aşama 3).
+- **Çözüm onayı:** `resolved` talebin detayında müşteri "Çözümü onayla" (→ `closed`) veya "Reddet" (→ `in_review`, `attempt_count` +1) düğmelerini görür. Personel detay sayfasından da durum ilerletebilir (`taken → in_review → resolved`), Kanban'a mecbur değildir.
+- **SLA görünümü (FR-07, US-11):** `SlaStatusService` geçen iş dakikası / toplam iş dakikası oranını hesaplar: %80 altı normal, %80–99 sarı, %100 ve üstü kırmızı ("Süre aşıldı"). Kalan süre iş saatine göre "3 sa 20 dk" biçiminde. Kanban ve listelerde rozet olarak; sayfa açıkken `GET /api/sla` her 60 saniyede bir yenilenir. `closed`, `cancelled`, `resolved` taleplerde sayaç durur. (Eskalasyon tetiklemesi FR-08, Aşama 3.)
+- **Kanban (FR-09):** personelin kendi talepleri üç sütunda: Talep Alındı, Talep İnceleniyor, Talep Çözüldü. Kart sürüklenince `POST /api/talepler/{id}/durum` (JSON); sunucu State ile doğrular, geçersizse kart eski yerine döner ve neden gösterilir. Geçerli hedefler: `taken → in_review`, `in_review → resolved`. Mobilde her kartta durum menüsü.
+- **Durum geçmişi (FR-19):** talep detayında `ticket_logs` kronolojik listesi: tarih, kim, eski → yeni durum.
+- **Taleplerim + arama/filtre:** müşteri listesi; durum filtresi ve başlık/numara araması; sayfa başına 10, sayfalama.
+- **Aşama 2 özet ekranı (yönetici):** durumlara göre talep sayıları, etkin önceliğe göre dağılım, şu an sarı ve kırmızı durumdaki talepler (liste), personel başına aktif iş yükü, çözülmüş talepler için ortalama çözüm süresi (iş saati). Personel bazında ihlal oranı yok (FR-12, Aşama 3).
+=======
 - **Ek dosya (FR-02, NFR-03, NFR-08):** izinli MIME türleri `finfo` ile gerçek içerikten kontrol edilir: `image/jpeg`, `image/png`, `application/pdf`, `video/mp4`, `video/webm`. Uzantıya güvenilmez. Boyut sınırı `storage/config/settings.json`'da (görsel/PDF 5 MB, video 50 MB; yönetici ekranı Aşama 3). Dosyalar `storage/uploads/` altında rastgele adla (`bin2hex(random_bytes(16))`) saklanır, yalnız yetkili kullanıcıya `AttachmentController` üzerinden verilir. JPG/PNG en fazla 1920×1080'e GD ile küçültülür; PDF ve video olduğu gibi saklanır.
 - **Yanıtlaşma (US-04, US-10):** talep detay sayfasında kronolojik mesajlar; müşteri ve atanan personel yanıt yazabilir. `is_question` alanı her zaman `false` yazılır (soru hakkı FR-22 Boran).
 - **Çözüm onayı:** `resolved` talebin detayında müşteri "Çözümü onayla" (→ `closed`) veya "Reddet" (→ `in_review`, `attempt_count` +1) düğmelerini görür. Personel detay sayfasından da durum ilerletebilir (`taken → in_review → resolved`), Kanban'a mecbur değildir.
@@ -231,6 +315,7 @@ Her geçiş `TicketService` üzerinden yapılır, `ticket_logs`'a kayıt düşer
 - **Durum geçmişi (FR-19):** talep detayında `ticket_logs` kronolojik listesi: tarih, kim, eski → yeni durum.
 - **Taleplerim + arama/filtre:** müşteri listesi; durum filtresi ve başlık/numara araması; sayfa başına 10, sayfalama.
 - **Aşama 2 özet ekranı (yönetici):** durumlara göre talep sayıları, etkin önceliğe göre dağılım, şu an sarı ve kırmızı durumdaki talepler (liste), personel başına aktif iş yükü, çözülmüş talepler için ortalama çözüm süresi (iş saati). Personel bazında ihlal oranı yok (FR-12, Boran).
+>>>>>>> origin/main
 - **Sayfalar:** sayfa haritasındaki Aşama 2'ye düşen sayfalar: Giriş, Kayıt, Şifremi Unuttum; Müşteri ana paneli, Yeni Talep, Taleplerim, Talep Detayı; Personel ana paneli, Ortak Havuz, Kanban, Talep Yönetimi (detay); Yönetici ana paneli, Özet raporu, tüm talepler listesi. Wireframe'ler görsel referanstır.
 - **Arayüz:** sade, kendi yazdığımız tek CSS dosyası; 375–1920 px arası yatay kaydırma yok (NFR-05). Hatalı form gönderiminde değerler korunur.
 
@@ -247,7 +332,11 @@ Her geçiş `TicketService` üzerinden yapılır, `ticket_logs`'a kayıt düşer
 
 ## 15. Süreç
 
+<<<<<<< HEAD
+- Her parça kendi dalında, ekibin `tür/konu` adlandırmasıyla (`ozellik/tasarim-belgesi`, `ozellik/altyapi`, `ozellik/sla-hesaplama`, `ozellik/durum-gecisleri` …). Her dal anlamlı commit'ler içerir ve bir pull request olur; PR açıklamasında ilgili issue `Closes #27` biçiminde bağlanır. Parçalar birbirine dayandığı için her dal bir öncekinin ucundan açılır ve PR'lar sırayla birleştirilir (ödev yönergesi pull request ile çalışmayı şart koşar).
+=======
 - Her parça kendi dalında, ekibin `tür/konu` adlandırmasıyla (`ozellik/tasarim-belgesi`, `ozellik/altyapi`, `ozellik/sla-hesaplama`, `ozellik/durum-gecisleri` …). Her dal anlamlı commit'ler içerir ve bir pull request olur; PR açıklamasında ilgili issue `Closes #27` biçiminde bağlanır. Parçalar birbirine dayandığı için her dal bir öncekinin ucundan açılır ve PR'lar sırayla birleştirilir (hoca PR ile çalışma istiyor).
+>>>>>>> origin/main
 - Yerel çalıştırma: `composer install`, `php bin/seed.php`, `php -S localhost:8000 -t public`. WAMP ile de çalışır (sanal host `public/`'i göstermeli). README'ye yazılır.
 - Yapay zekâ kullanımı `docs/ai-gunlugu.md`'ye işlenir.
 
@@ -263,7 +352,11 @@ Sınıf içi ayrıntılar, CSS görünümü, hata mesajlarının tam metni, seed
 4. Eşit iş yükünde en küçük numaralı personel seçilir.
 5. Müşterinin çözümü reddetmesi Aşama 2'de çalışır (sayaç artar), ama 3 hak kuralı ve eskalasyon Aşama 3'te.
 6. Kanban'da yalnız ileri geçişler (Alındı → İnceleniyor → Çözüldü).
+<<<<<<< HEAD
+7. Dosya sınırları: görsel 5 MB, video 50 MB, talep başına en fazla 3 dosya.
+=======
 7. Dosya sınırları: görsel/PDF 5 MB, video 50 MB, talep başına en fazla 3 dosya.
+>>>>>>> origin/main
 8. Personel ve yönetici hesapları yalnız seed ile; kullanıcı yönetimi ekranı yok.
 9. Yeni talep, açıldığı anda en az iş yüklü personele otomatik atanır; havuzda yalnız personel bulunamayan talepler kalır.
 10. SLA havuzda beklerken de işler; çözümde durur; ret sonrası aynı bitiş zamanıyla devam eder.
@@ -271,7 +364,11 @@ Sınıf içi ayrıntılar, CSS görünümü, hata mesajlarının tam metni, seed
 
 ## 18. Yapılandırma güncellemesi
 
+<<<<<<< HEAD
+Gözden geçirmeden sonra Aşama 2 aşağıdaki değişikliklerle genişletildi. Veri yine JSON dosyalarında; Aşama 3'te yalnız repository sınıfları MySQL karşılıklarıyla değişir. Bu bölüm, yukarıdaki 2, 8, 9 ve 12. maddelerle çeliştiği yerde geçerlidir.
+=======
 Ekip içi gözden geçirmeden sonra Aşama 2 aşağıdaki değişikliklerle genişletildi. Veri yine JSON dosyalarında; Aşama 3'te yalnız repository sınıfları MySQL karşılıklarıyla değişir. Bu bölüm, yukarıdaki 2, 8, 9 ve 12. maddelerle çeliştiği yerde geçerlidir.
+>>>>>>> origin/main
 
 **Yeni tablolar (`storage/data/`):**
 
@@ -294,9 +391,15 @@ Ekip içi gözden geçirmeden sonra Aşama 2 aşağıdaki değişikliklerle geni
 - Çözüldü durumundaki talebe personel ve yönetici yanıt yazamaz (müşterinin onayı ya da reddi beklenir); SLA süresi aşılmış talebe yazmak serbesttir.
 - Arayüz: herkese açık ana sayfa, logo ve site başlığı ayardan, durum simgeleri, iki sütunlu talep detayı ("Günlük" bölümü), durum değişikliklerinde onay penceresi, talep oluşturulunca 5 saniyelik geri sayımlı başarı ekranı, kayıt sonunda otomatik yönlendirmesiz başarı ekranı.
 
+<<<<<<< HEAD
+## 19. Hiyerarşi, eskalasyon ve bildirimler
+
+**SLA aşımı kuralı (tasarım kararı):** SLA aşıldığında talep hemen devredilmez. Talep personelden alınır, Görev Havuzu'nda "müşteri kararı bekleniyor" olarak durur ve müşteriye sorulur. Bekleme süresi iş günüyle ölçülür (varsayılan 1, yönetici ayarı; 0 = hemen eskalasyon).
+=======
 ## 19. 2. grup: hiyerarşi, eskalasyon ve bildirimler
 
 **SLA aşımı kuralı (ekip kararı):** SLA aşıldığında talep hemen devredilmez. Talep personelden alınır, Görev Havuzu'nda "müşteri kararı bekleniyor" olarak durur ve müşteriye sorulur. Bekleme süresi iş günüyle ölçülür (varsayılan 1, yönetici ayarı; 0 = hemen eskalasyon).
+>>>>>>> origin/main
 
 - Müşteri "aynı personelle devam" derse talep o personele döner ve ek SLA alır. Ek SLA, ilk SLA süresinin ayardaki oranıdır (varsayılan %33).
 - Müşteri "sorun çözüldü" derse talep Tamamlandı olur, kapanış nedeni "Müşteri tarafından çözüldü".

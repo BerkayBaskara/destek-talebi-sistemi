@@ -10,7 +10,11 @@ use DateTimeImmutable;
 use DateTimeZone;
 
 /**
+<<<<<<< HEAD
+ * Destek talebi. Alan adları ER diyagramındaki tickets tablosuyla aynı; sonradan eklenen alanlar:
+=======
  * Destek talebi. Alan adları ER diyagramındaki tickets tablosuyla aynı; Aşama 2'de eklenenler:
+>>>>>>> origin/main
  * title, customer_priority (müşterinin seçtiği öncelik), resolved_at (son çözüm zamanı).
  * `priority` sistemin etkin önceliğinin id'sidir (anahtar kelimeyle yükseltilmiş olabilir, FR-03).
  */
@@ -86,7 +90,11 @@ final class Ticket
         $this->status = $status;
     }
 
+<<<<<<< HEAD
+    /** Müşteri çözümü reddettiğinde çözüm deneme sayacı artar (en çok 3 hak kuralı çözüm onayında uygulanır). */
+=======
     /** Müşteri çözümü reddettiğinde çözüm deneme sayacı artar (3 hak kuralı Aşama 3'te). */
+>>>>>>> origin/main
     public function incrementAttempt(): void
     {
         $this->attemptCount++;
